@@ -1,11 +1,11 @@
 {
   "schema": 1,
   "repo": "raidoudou/raidtech-edge-modules",
-  "generated": "2026-12-04T21:37:02.917Z",
+  "generated": "2026-12-04T22:05:59.573Z",
   "modules": [
     {
       "id": "discord",
-      "version": "1.0.2",
+      "version": "1.0.3",
       "verified": true,
       "path": "modules/discord",
       "files": {
@@ -22,7 +22,7 @@
           "size": 8983
         },
         "manifest.json": {
-          "sha256": "27dd6dc0ed248a3178a62f598ffc336530cdaa1cbfd67c77a10a5eee9e61c167",
+          "sha256": "a3d0b7feabcc3012bc0d03bfa2adf5be0bc2800c3f868e83eeeaa2a7b5670b64",
           "size": 449
         },
         "view.css": {
@@ -30,14 +30,14 @@
           "size": 53684
         },
         "view.js": {
-          "sha256": "d983f80e5ec8e506c928e06350f555313260b04ffcec02740637b7fcb26651c0",
-          "size": 62126
+          "sha256": "64a6c0d2ac19dc136b850ea19b0c40a6611fff4d331df504e6026bbc0d2b4a69",
+          "size": 62272
         }
       },
       "manifest": {
         "id": "discord",
         "name": "Discord",
-        "version": "1.0.2",
+        "version": "1.0.3",
         "description": {
           "en": "Your voice channel, chat, DMs, soundboard and notifications by touch, with the Edge Island.",
           "fr": "Ton salon vocal, le chat, les MP, la soundboard et les notifications au doigt, avec l'Edge Island."
@@ -50,7 +50,7 @@
         "style": "view.css",
         "icon": "icon.svg"
       },
-      "commit": "81ccc14fb607a6fc3d9bfdc8838a3c481f36ec9e"
+      "commit": "739e927f800a6a44aecabc8ee0587a6973b487bf"
     }
   ],
   "revoked": []
