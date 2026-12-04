@@ -1,42 +1,42 @@
 {
   "schema": 1,
   "repo": "raidoudou/raidtech-edge-modules",
-  "generated": "2026-12-04T23:43:25.194Z",
+  "generated": "2026-12-04T23:58:36.063Z",
   "modules": [
     {
       "id": "arc-raiders",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "verified": true,
       "path": "modules/arc-raiders",
       "files": {
         "hub.js": {
-          "sha256": "ac2608a0dd2454435a186af3596ca6221286482a556576c192312d38419de1d8",
-          "size": 10364
+          "sha256": "6e158f1ef805067a74de89a3e7736cd6e670ba400a0accca06c9c634dc2a9232",
+          "size": 16665
         },
         "icon.svg": {
           "sha256": "5e35fdec1292d5f7bb74c1dbdc9eba56c0c681ef22b7d1ab4787376f2d9d8bb3",
           "size": 387
         },
         "manifest.json": {
-          "sha256": "476cca6ee0339870768b5d410c5912aaf420393fb899d6d2a7b3e34ae88e2adc",
-          "size": 582
+          "sha256": "b9bf60ab0aa62935b83aededbbcc9dbeb37fb746b2287ea036a4a8bc8a74e6fc",
+          "size": 676
         },
         "view.css": {
-          "sha256": "6a6d76474d797447c00083e21037cab642fb6277b5cd89031a3aba910eb5484d",
-          "size": 5986
+          "sha256": "5b8edefe38e1223c3a989a817a6b01414d634df10ea9fafa9e5e88290977dbf7",
+          "size": 6212
         },
         "view.js": {
-          "sha256": "b86affa426f67b08ea6439f43473e29560f513bb26080bcbc24d5847a5b0c784",
-          "size": 10184
+          "sha256": "d55c1986d4ffb826effa2d4053b16a343528f2e36ba899b9751b5d33eacc6796",
+          "size": 10504
         }
       },
       "manifest": {
         "id": "arc-raiders",
         "name": "ARC Raiders",
-        "version": "1.0.0",
+        "version": "1.1.0",
         "description": {
-          "en": "ARC Raiders map conditions for your region, now and over the next hours, with a reminder before your favorites start. Data from MetaForge. Unofficial.",
-          "fr": "Les conditions des cartes d'ARC Raiders dans ta région, en cours et pour les prochaines heures, avec un rappel avant tes favoris. Données MetaForge. Non officiel."
+          "en": "ARC Raiders map conditions for your region, now and over the next hours, with a reminder before your favorites start, in the game's names. Data from ARC Tracker (MetaForge as a backup). Unofficial.",
+          "fr": "Les conditions des cartes d'ARC Raiders dans ta région, en cours et pour les prochaines heures, avec un rappel avant tes favoris, sous les noms du jeu. Données ARC Tracker (MetaForge en secours). Non officiel."
         },
         "author": "raidoudou",
         "sdk": 1,
@@ -46,7 +46,7 @@
         "style": "view.css",
         "icon": "icon.svg"
       },
-      "commit": "d4b5799ec4558a606c8aae9f7900a872b421784f"
+      "commit": "24656f7ef25e483edd819712e58238e226517c85"
     },
     {
       "id": "discord",
@@ -95,7 +95,7 @@
         "style": "view.css",
         "icon": "icon.svg"
       },
-      "commit": "d4b5799ec4558a606c8aae9f7900a872b421784f"
+      "commit": "24656f7ef25e483edd819712e58238e226517c85"
     }
   ],
   "revoked": []
