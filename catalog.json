@@ -1,11 +1,11 @@
 {
   "schema": 1,
   "repo": "raidoudou/raidtech-edge-modules",
-  "generated": "2026-12-04T17:21:39.368Z",
+  "generated": "2026-12-04T21:37:02.917Z",
   "modules": [
     {
       "id": "discord",
-      "version": "1.0.0",
+      "version": "1.0.2",
       "verified": true,
       "path": "modules/discord",
       "files": {
@@ -22,22 +22,22 @@
           "size": 8983
         },
         "manifest.json": {
-          "sha256": "3c9ea6b6aaf2028db7e4dae9a597750a910464426c9836fa1c33abf1d1fcf34e",
+          "sha256": "27dd6dc0ed248a3178a62f598ffc336530cdaa1cbfd67c77a10a5eee9e61c167",
           "size": 449
         },
         "view.css": {
-          "sha256": "01f2a0f03a1f6011e1ea54b4b40734e0c3f42cb2618c0a8c8d9f596d2165deac",
-          "size": 53231
+          "sha256": "4b885312255abe47b22945e1bd851bda7ee71a33f7e4d56d1a234880f8c16387",
+          "size": 53684
         },
         "view.js": {
-          "sha256": "788df086652fdcb31724cc9e106b390b3875d16ecb543401975d471d99918c51",
-          "size": 61200
+          "sha256": "d983f80e5ec8e506c928e06350f555313260b04ffcec02740637b7fcb26651c0",
+          "size": 62126
         }
       },
       "manifest": {
         "id": "discord",
         "name": "Discord",
-        "version": "1.0.0",
+        "version": "1.0.2",
         "description": {
           "en": "Your voice channel, chat, DMs, soundboard and notifications by touch, with the Edge Island.",
           "fr": "Ton salon vocal, le chat, les MP, la soundboard et les notifications au doigt, avec l'Edge Island."
@@ -50,7 +50,7 @@
         "style": "view.css",
         "icon": "icon.svg"
       },
-      "commit": "f0fffc1d3b17b71f918cc5d9e1ab54bbaee10175"
+      "commit": "81ccc14fb607a6fc3d9bfdc8838a3c481f36ec9e"
     }
   ],
   "revoked": []
