@@ -1,8 +1,53 @@
 {
   "schema": 1,
   "repo": "raidoudou/raidtech-edge-modules",
-  "generated": "2026-12-04T23:13:02.814Z",
+  "generated": "2026-12-04T23:43:25.194Z",
   "modules": [
+    {
+      "id": "arc-raiders",
+      "version": "1.0.0",
+      "verified": true,
+      "path": "modules/arc-raiders",
+      "files": {
+        "hub.js": {
+          "sha256": "ac2608a0dd2454435a186af3596ca6221286482a556576c192312d38419de1d8",
+          "size": 10364
+        },
+        "icon.svg": {
+          "sha256": "5e35fdec1292d5f7bb74c1dbdc9eba56c0c681ef22b7d1ab4787376f2d9d8bb3",
+          "size": 387
+        },
+        "manifest.json": {
+          "sha256": "476cca6ee0339870768b5d410c5912aaf420393fb899d6d2a7b3e34ae88e2adc",
+          "size": 582
+        },
+        "view.css": {
+          "sha256": "6a6d76474d797447c00083e21037cab642fb6277b5cd89031a3aba910eb5484d",
+          "size": 5986
+        },
+        "view.js": {
+          "sha256": "b86affa426f67b08ea6439f43473e29560f513bb26080bcbc24d5847a5b0c784",
+          "size": 10184
+        }
+      },
+      "manifest": {
+        "id": "arc-raiders",
+        "name": "ARC Raiders",
+        "version": "1.0.0",
+        "description": {
+          "en": "ARC Raiders map conditions for your region, now and over the next hours, with a reminder before your favorites start. Data from MetaForge. Unofficial.",
+          "fr": "Les conditions des cartes d'ARC Raiders dans ta région, en cours et pour les prochaines heures, avec un rappel avant tes favoris. Données MetaForge. Non officiel."
+        },
+        "author": "raidoudou",
+        "sdk": 1,
+        "minHub": "0.12.4",
+        "hub": "hub.js",
+        "view": "view.js",
+        "style": "view.css",
+        "icon": "icon.svg"
+      },
+      "commit": "d4b5799ec4558a606c8aae9f7900a872b421784f"
+    },
     {
       "id": "discord",
       "version": "1.0.5",
@@ -50,7 +95,7 @@
         "style": "view.css",
         "icon": "icon.svg"
       },
-      "commit": "66990c41942f30ab64a57144b162b975589e3c64"
+      "commit": "d4b5799ec4558a606c8aae9f7900a872b421784f"
     }
   ],
   "revoked": []
