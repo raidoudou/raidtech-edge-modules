@@ -26,9 +26,8 @@ Brazil, East Asia, Oceania).
   reminder with a countdown drops in at the top of the screen, whatever Edge is shown.
 - The tile in the Edges app shows your raid, else the favorite in progress or the next one.
 - Conditions and maps under the game's own names (English or French), major conditions marked.
-- Data from Embark Studios ([arcraiders.com](https://arcraiders.com) map conditions), with French names from
-  [ARC Tracker](https://arctracker.io); ARC Tracker then [MetaForge](https://metaforge.app/arc-raiders) take over
-  when it is unavailable. Downloaded by Raidtech Edge Hub every 30 minutes and kept in
+- Data from Embark Studios ([arcraiders.com](https://arcraiders.com) map conditions), or from
+  [MetaForge](https://metaforge.app/arc-raiders) when it is unavailable. French names are built into the Edge. Downloaded by Raidtech Edge Hub every 30 minutes and kept in
   `%APPDATA%\RaidtechEdge\modules-data\arc-raiders` with the settings (also after an uninstall).
 
 Unofficial: not affiliated with or endorsed by Embark Studios.
