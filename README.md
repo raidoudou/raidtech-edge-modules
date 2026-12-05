@@ -1,12 +1,12 @@
 # Raidtech Edge modules
 
 The modules you can install from the **Store** of [Raidtech Edge](https://github.com/raidoudou/raidtech-edge), the
-touch hub for the CORSAIR XENEON EDGE. Open the Store in the dock on the Edge, pick a module, tap **Install**.
+touch hub for the CORSAIR XENEON EDGE. Open the Store in the dock on the Xeneon, pick a module, tap **Install**.
 
 | Module | What it does |
 |---|---|
 | [Discord](modules/discord) | Voice channel, chat, DMs, soundboard and notifications by touch, with the Edge Island |
-| [ARC Raiders](modules/arc-raiders) | In a raid: health, ammo, flashlight, voice and emote keys. Between raids: map conditions for your region with a reminder before your favorites |
+| [RaiderFlare](modules/arc-raiders) | Unofficial Edge for ARC Raiders. In a raid: health, shield, ammo, flashlight, voice and emote keys, photo camera. Between raids: map conditions for your region by map or by hour, with a reminder before your favorites |
 
 ## How it works
 
