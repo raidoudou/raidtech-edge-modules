@@ -38,6 +38,8 @@ Oceania). Two views, switched with the TAB key or the button on the card:
   countdown ring (red when less than 15 minutes are left), and a destination card for the chosen map with what is
   on and what comes next.
 - By hour: one card per hour over the next 12 hours, the conditions in progress first with their rings.
+- A star on every condition, in both views, to make it a favorite. When a favorite is on, its map shines: the
+  game's hover sheen runs round its label, or the label turns yellow with a FAVORI tag when the map is picked.
 
 - Tap a condition, or pick favorite maps and conditions in the settings: 5 minutes before a favorite starts, a
   reminder with a countdown drops in at the top of the screen, whatever Edge is shown.
