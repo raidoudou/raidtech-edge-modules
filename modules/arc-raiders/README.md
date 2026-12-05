@@ -39,8 +39,8 @@ Oceania). Two views, switched with the TAB key or the button on the card:
   on and what comes next. In landscape the card takes the width of the screen, the next ten conditions in two
   columns, all in view.
 - By hour: one card per hour over the next 12 hours, the conditions in progress first with their rings.
-- A star on every condition, in both views, to make it a favorite. When a favorite is on, its map shines: the
-  game's hover sheen runs round its label, or the label turns yellow with a FAVORI tag when the map is picked.
+- A star on every condition, in both views, to make it a favorite. The picked map turns yellow, with a star when a
+  favorite is on there; any other map with a favorite on gets the game's hover sheen running round its label.
 
 - Tap a condition, or pick favorite maps and conditions in the settings: 5 minutes before a favorite starts, a
   reminder with a countdown drops in at the top of the screen, whatever Edge is shown.
