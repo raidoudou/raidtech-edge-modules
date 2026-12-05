@@ -234,16 +234,14 @@ var ARC_REGIONS = ["europe", "north-america", "brazil", "east-asia", "oceania"];
 
 // modules/arc-raiders/hub.ts
 var EMBARK = "https://arcraiders.com/external-api/map-conditions";
-var ARCTRACKER = "https://arctracker.io/api/map-events";
 var METAFORGE = "https://metaforge.app/api/arc-raiders/events-schedule";
-var ICON_HOSTS = { "arcraiders.com": "ek", "cdn.arctracker.io": "at", "static.metaforge.app": "mf" };
+var ICON_HOSTS = { "arcraiders.com": "ek", "static.metaforge.app": "mf" };
 var REFRESH_MS = 30 * 6e4;
 var RETRY_MS = 5 * 6e4;
 var HOUR = 36e5;
 var AHEAD_MS = 26 * HOUR;
-var ICON_FILE = /^(ek|at|mf)-[a-z0-9][a-z0-9_.-]{0,80}\.(svg|webp|png|jpe?g)$/i;
+var ICON_FILE = /^(ek|mf)-[a-z0-9][a-z0-9_.-]{0,80}\.(svg|webp|png|jpe?g)$/i;
 var UA = "RaidtechEdge-ARC/1.2";
-var LABELS_MS = 24 * HOUR;
 var BASE_LABELS = {
   maps: {
     "dam-battleground": { en: "Dam Battlegrounds", fr: "Champ de bataille du Barrage" },
@@ -269,7 +267,17 @@ var BASE_LABELS = {
     "Uncovered Caches": { fr: "Caches de raider", category: "minor" },
     "Launch Tower Loot": { fr: "Butin de la tour de lancement", category: "minor" },
     "Bird City": { fr: "Cit\xE9 des Oiseaux", category: "minor" },
-    Redirection: { fr: "Redirection", category: "minor" }
+    Redirection: { fr: "Redirection", category: "minor" },
+    Beachcombing: { fr: "Fouille de plage", category: "minor" },
+    "Lush Blooms": { fr: "Floraisons luxuriantes", category: "minor" },
+    "Prospecting Probes": { fr: "Sondes de prospection", category: "minor" },
+    Sandcombing: { fr: "Chasse aux tr\xE9sors dans le sable", category: "minor" },
+    "Sifting for Trinkets": { fr: "\xC0 la recherche de petits tr\xE9sors", category: "minor" },
+    Derecho: { fr: "Derecho", category: "major" },
+    "High Winds": { fr: "Grand vent", category: "major" },
+    Windswept: { fr: "Battu par le vent", category: "major" },
+    "Lost in Transit": { fr: "Perdu en transit", category: "major" },
+    "Special Delivery": { fr: "Livraison sp\xE9ciale", category: "major" }
   }
 };
 var MAP_IDS = {
@@ -312,46 +320,6 @@ async function getJson(url) {
   return res.json();
 }
 var reason = (err) => err instanceof Error && err.name === "TimeoutError" ? (0, import_i18n.tr)("not responding", "ne r\xE9pond pas") : err instanceof Error ? err.message : String(err);
-function fromArcTracker(raw, labels) {
-  const r = raw;
-  if (r?.scheduleAvailable === false) return [];
-  if (!Array.isArray(r?.fullRotation) || typeof r.currentHour !== "number") throw new Error((0, import_i18n.tr)("unexpected answer", "r\xE9ponse inattendue"));
-  const icons = {};
-  for (const t of Object.values(r.eventTypes ?? {})) {
-    const en = str(t?.displayName);
-    if (!en || en === "None") continue;
-    const icon = str(t.icon, 300);
-    if (icon) icons[en] = icon;
-    const category = t.category === "major" || t.category === "minor" ? t.category : void 0;
-    labels.events[en] = { ...labels.events[en], fr: str(t.localizations?.fr) ?? labels.events[en]?.fr, category: category ?? labels.events[en]?.category, icon };
-  }
-  for (const [id, m] of Object.entries(r.maps ?? {})) {
-    if (!/^[a-z0-9-]{1,40}$/.test(id)) continue;
-    labels.maps[id] = {
-      en: str(m?.localizations?.en) ?? str(m?.displayName) ?? labels.maps[id]?.en,
-      fr: str(m?.localizations?.fr) ?? labels.maps[id]?.fr
-    };
-  }
-  const now = Date.now();
-  let base = Math.floor(now / HOUR) * HOUR;
-  const drift = ((r.currentHour - new Date(base).getUTCHours()) % 24 + 24) % 24;
-  if (drift === 1) base += HOUR;
-  else if (drift === 23) base -= HOUR;
-  const out = [];
-  for (const h of r.fullRotation) {
-    if (typeof h?.hour !== "number" || h.hour < 0 || h.hour > 23 || !h.maps) continue;
-    const start = base + (h.hour - r.currentHour + 24) % 24 * HOUR;
-    for (const [mapId, m] of Object.entries(h.maps)) {
-      if (!/^[a-z0-9-]{1,40}$/.test(mapId)) continue;
-      for (const kind of ["major", "minor"]) {
-        const name = str(m?.[kind]);
-        if (!name || name === "None") continue;
-        out.push({ name, mapId, start, end: start + HOUR, iconUrl: icons[name] ?? null });
-      }
-    }
-  }
-  return out;
-}
 function fromMetaForge(raw) {
   const list = raw?.data;
   if (!Array.isArray(list)) throw new Error((0, import_i18n.tr)("unexpected answer", "r\xE9ponse inattendue"));
@@ -395,6 +363,7 @@ function createArcRaidersModule() {
   let inflight;
   let offLang;
   let game;
+  const untranslated = /* @__PURE__ */ new Set();
   const icons = /* @__PURE__ */ new Map();
   const file = (name) => import_node_path.default.join(ctx.dir, name);
   const eventLabel = (name) => (0, import_i18n.getLang)() === "fr" && labels.events[name]?.fr || name;
@@ -442,13 +411,6 @@ function createArcRaidersModule() {
       if (f && url) icons.set(f, url);
     }
   }
-  async function arcTracker(q) {
-    const learnt = structuredClone(labels);
-    const events = fromArcTracker(await getJson(ARCTRACKER + q), learnt);
-    labels = { ...learnt, at: Date.now() };
-    writeJson(file("labels.json"), labels);
-    return events;
-  }
   async function download(region) {
     const q = `?region=${encodeURIComponent(region)}`;
     const failed = [];
@@ -458,11 +420,8 @@ function createArcRaidersModule() {
         const learnt = structuredClone(labels);
         const events = fromEmbark(await getJson(EMBARK), region, learnt);
         labels = learnt;
-        if (events.length && Date.now() - (labels.at ?? 0) > LABELS_MS) void arcTracker(q).then(() => push(), () => {
-        });
         return events;
       }],
-      ["arctracker", "ARC Tracker", () => arcTracker(q)],
       ["metaforge", "MetaForge", async () => fromMetaForge(await getJson(METAFORGE + q))]
     ];
     for (const [source, label, get] of sources) {
@@ -487,6 +446,11 @@ function createArcRaidersModule() {
         cache = { region, source, fetchedAt: Date.now(), events: sortSlots(events) };
         remember(cache.events);
         writeJson(file("schedule.json"), cache);
+        for (const name of new Set(events.map((e) => e.name)))
+          if (!labels.events[name]?.fr && !untranslated.has(name)) {
+            untranslated.add(name);
+            ctx.log.info(`no French name for the condition "${name}": shown in English`);
+          }
         error = null;
       } catch (err) {
         error = err instanceof Error ? err.message : String(err);
@@ -534,7 +498,7 @@ function createArcRaidersModule() {
     return true;
   }
   return {
-    info: { id: ARC_ID, name: "ARC Raiders", version: "1.2.1" },
+    info: { id: ARC_ID, name: "ARC Raiders", version: "1.2.2" },
     start(context) {
       ctx = context;
       const saved = readJson(file("settings.json"));
@@ -549,7 +513,7 @@ function createArcRaidersModule() {
       const l = readJson(file("labels.json"));
       if (l?.events && l.maps) labels = { events: { ...labels.events, ...l.events }, maps: { ...labels.maps, ...l.maps } };
       const c = readJson(file("schedule.json"));
-      if (c && isRegion(c.region) && Array.isArray(c.events) && c.source && c.events.every((e) => typeof e.mapId === "string")) {
+      if (c && isRegion(c.region) && Array.isArray(c.events) && (c.source === "embark" || c.source === "metaforge") && c.events.every((e) => typeof e.mapId === "string")) {
         cache = c;
         remember(c.events);
       }
