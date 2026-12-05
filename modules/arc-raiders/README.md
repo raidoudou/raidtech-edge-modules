@@ -1,7 +1,8 @@
-# ARC Raiders
+# RaiderFlare
 
-ARC Raiders on the XENEON EDGE: your raid at a glance while you play, the map conditions between raids. Drawn after
-the game's own menus and HUD (no Embark artwork, font or logo is included).
+An unofficial Edge for ARC Raiders on the XENEON EDGE: your raid at a glance while you play, the map conditions
+between raids. Drawn after the game's own menus and HUD (no Embark artwork, font or logo is included). RaiderFlare
+is not affiliated with Embark Studios; ARC Raiders is a trademark of Embark Studios.
 
 ## Raid
 
