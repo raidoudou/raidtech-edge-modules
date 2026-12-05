@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "repo": "raidoudou/raidtech-edge-modules",
-  "generated": "2026-12-05T14:07:35.175Z",
+  "generated": "2026-12-05T15:20:27.918Z",
   "modules": [
     {
       "id": "arc-raiders",
@@ -46,11 +46,11 @@
         "style": "view.css",
         "icon": "icon.svg"
       },
-      "commit": "dc6399ed03502257ca41b1aa658be2c267de8f67"
+      "commit": "c74d18cd618df895f82809c755b27383e639477f"
     },
     {
       "id": "discord",
-      "version": "1.2.0",
+      "version": "1.2.1",
       "verified": true,
       "path": "modules/discord",
       "files": {
@@ -67,22 +67,22 @@
           "size": 8983
         },
         "manifest.json": {
-          "sha256": "61191d0f6ef7a9bf0c6e2e95aadea44053395eb15b765f8e916f275dd58b4587",
+          "sha256": "bb12e33e41c18933b7abbc877ec73742cb40cda40a6fc4534834dce1a46b0cc2",
           "size": 611
         },
         "view.css": {
-          "sha256": "4b885312255abe47b22945e1bd851bda7ee71a33f7e4d56d1a234880f8c16387",
-          "size": 53684
+          "sha256": "005dc502c2fdc70b4ac7eac66c6a414824f4a48a4724cf586435383b4b1d142d",
+          "size": 53798
         },
         "view.js": {
-          "sha256": "87e12bef75503c44e61227e3f45612c452bc999d101e55d1ce325c59e344dfcd",
-          "size": 64457
+          "sha256": "3c72e58e1f64a4454ae021bb1a14c36442afd0031f2deac13b9bfa1a6c2edfc8",
+          "size": 64471
         }
       },
       "manifest": {
         "id": "discord",
         "name": "EdgeCord",
-        "version": "1.2.0",
+        "version": "1.2.1",
         "description": {
           "en": "An unofficial companion for Discord on your Xeneon: your voice channel, chat, DMs, soundboard and notifications by touch, with the Edge Island. Not affiliated with Discord.",
           "fr": "Un compagnon non officiel pour Discord sur ton Xeneon : ton salon vocal, le chat, les MP, la soundboard et les notifications au doigt, avec l'Edge Island. Sans lien avec Discord."
@@ -95,7 +95,7 @@
         "style": "view.css",
         "icon": "icon.svg"
       },
-      "commit": "dc6399ed03502257ca41b1aa658be2c267de8f67"
+      "commit": "c74d18cd618df895f82809c755b27383e639477f"
     }
   ],
   "revoked": []
