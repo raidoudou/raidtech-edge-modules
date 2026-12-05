@@ -1,16 +1,16 @@
 {
   "schema": 1,
   "repo": "raidoudou/raidtech-edge-modules",
-  "generated": "2026-12-05T02:17:06.294Z",
+  "generated": "2026-12-05T02:40:52.281Z",
   "modules": [
     {
       "id": "arc-raiders",
-      "version": "1.4.1",
+      "version": "1.4.2",
       "verified": true,
       "path": "modules/arc-raiders",
       "files": {
         "hub.js": {
-          "sha256": "4466bb3e05a7a00b70b0360ea2390cf67b4b6f091304e053434adb5626c822c2",
+          "sha256": "dea86461b30dd5770c6a2cf75a554e0c1e1738383508af3f6265bcb21ab0b093",
           "size": 24648
         },
         "icon.svg": {
@@ -18,22 +18,22 @@
           "size": 387
         },
         "manifest.json": {
-          "sha256": "0ae02a963cb2fd5bf65ea42d2c978874ae911d81cd23076933f5d113eced7f75",
+          "sha256": "ca07d33005a746730273e401c342c802a0d3d78aafb8c9a2717340c2e1e46df3",
           "size": 918
         },
         "view.css": {
-          "sha256": "968bd54b393c451e6987e509209b5e45a9f6ef58bfcb8fdffeb405b6a93cf385",
-          "size": 23537
+          "sha256": "6e66573fcbb5ff45db4c071490d885afc8134c0cdb3ec4e99150080307b2c3ea",
+          "size": 27061
         },
         "view.js": {
-          "sha256": "ae9b67682d57eb4b6ed41b1f7a645cad992859674d677567076f40796f3270c8",
-          "size": 30540
+          "sha256": "b21f6b6bb9c90405a1b42029ff5c69610e037e780ad4322ce53fadae82445b88",
+          "size": 31268
         }
       },
       "manifest": {
         "id": "arc-raiders",
         "name": "ARC Raiders",
-        "version": "1.4.1",
+        "version": "1.4.2",
         "description": {
           "en": "ARC Raiders on your Xeneon: in a raid, your health, shield, stamina, ammo and carry load, with the flashlight, map, inventory, push-to-talk and emote keys; between raids, the map conditions of your region with a reminder before your favorites. Map conditions from Embark (MetaForge as a backup). Unofficial.",
           "fr": "ARC Raiders sur ton Xeneon : en raid, ta santé, ton bouclier, ton endurance, tes munitions et ton poids porté, avec les touches lampe, carte, inventaire, push-to-talk et emotes ; entre deux raids, les conditions des cartes de ta région avec un rappel avant tes favoris. Conditions des cartes par Embark (MetaForge en secours). Non officiel."
@@ -46,7 +46,7 @@
         "style": "view.css",
         "icon": "icon.svg"
       },
-      "commit": "4649cf16eab25d26060ddadf472a6a325a8179ba"
+      "commit": "16334b95095131feff1944cc6846314e97f03182"
     },
     {
       "id": "discord",
@@ -95,7 +95,7 @@
         "style": "view.css",
         "icon": "icon.svg"
       },
-      "commit": "4649cf16eab25d26060ddadf472a6a325a8179ba"
+      "commit": "16334b95095131feff1944cc6846314e97f03182"
     }
   ],
   "revoked": []
