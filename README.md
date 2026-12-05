@@ -6,7 +6,7 @@ touch hub for the CORSAIR XENEON EDGE. Open the Store in the dock on the Edge, p
 | Module | What it does |
 |---|---|
 | [Discord](modules/discord) | Voice channel, chat, DMs, soundboard and notifications by touch, with the Edge Island |
-| [ARC Raiders](modules/arc-raiders) | In a raid: health, ammo, compass, flashlight, push-to-talk and emote keys. Between raids: map conditions for your region with a reminder before your favorites |
+| [ARC Raiders](modules/arc-raiders) | In a raid: health, ammo, flashlight, voice and emote keys. Between raids: map conditions for your region with a reminder before your favorites |
 
 ## How it works
 

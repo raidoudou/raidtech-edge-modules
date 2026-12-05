@@ -7,10 +7,11 @@ ARC Raiders on the XENEON EDGE: your raid at a glance while you play, the map co
 Shown by itself as soon as a match starts, from the live data ARC Raiders shares with Stream Deck plugins
 (the game's local `arc-raiders` link: nothing leaves your PC).
 
-- Health, shield, stamina and carry load bars, ammo in the magazine and in reserve, a compass with your heading.
+- Health, shield, stamina and carry load bars, ammo in the magazine and in reserve.
 - A red alert while you are downed (time left before bleeding out), and the Edges dot turns red.
-- Keys: flashlight, map, inventory, push to talk (party and proximity, hold the key), HUD mode, ping audience and
-  emote loudness, each showing its current state.
+- Keys: flashlight, map, inventory, HUD mode, ping audience and emote loudness, each showing its current state.
+- Party and proximity voice: tap the key to keep the channel open (tap again to close it), or hold it to talk.
+  An open channel stays open on the other Edges, with a marker on the island, and closes at the end of the match.
 - Your eight equipped emotes, one tap each.
 - On any other Edge, an island at the top of the screen keeps your health, shield and ammo in view.
 - The game talks to one app at a time: while Embark's Stream Deck plugin (or another app using that link) is
