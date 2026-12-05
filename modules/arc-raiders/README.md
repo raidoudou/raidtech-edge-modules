@@ -43,14 +43,14 @@ Oceania). Two views, switched with the TAB key or the button on the card:
 - By hour: one card per hour over the next 12 hours, the conditions in progress first with their rings.
 - A star on every condition, in both views, to make it a favorite. The picked map turns yellow, with a star when a
   favorite is on there; any other map with a favorite on gets the game's hover sheen running round its label.
-
 - Tap a condition, or pick favorite maps and conditions in the settings: 5 minutes before a favorite starts, a
   reminder with a countdown drops in at the top of the screen, whatever Edge is shown.
 - The tile in the Edges app shows your raid, else the favorite in progress or the next one.
 - Conditions and maps under the game's own names (English or French), major conditions marked.
 - Data from Embark Studios ([arcraiders.com](https://arcraiders.com) map conditions), or from
-  [MetaForge](https://metaforge.app/arc-raiders) when it is unavailable. French names are built into the Edge. Downloaded by Raidtech Edge Hub every 30 minutes and kept in
-  `%APPDATA%\RaidtechEdge\modules-data\arc-raiders` with the settings (also after an uninstall).
+  [MetaForge](https://metaforge.app/arc-raiders) when it is unavailable. French names are built into the Edge.
+  Downloaded by Raidtech Edge Hub every 30 minutes and kept in `%APPDATA%\RaidtechEdge\modules-data\arc-raiders`
+  with the settings (also after an uninstall).
 
 ## Radar background
 
@@ -64,7 +64,10 @@ Pages and views slide in, the maps and the rows of the destination card come in 
 picked brings in its card, stars pop when turned on, and the not-in-raid banner points on. Turn them off in either
 settings page (Display > Animations): only what tells you something keeps moving (live dot, downed, empty magazine).
 
-Unofficial: not affiliated with or endorsed by Embark Studios.
+## About the name
+
+RaiderFlare is a fan-made Edge with its own name and logo. It is not affiliated with or endorsed by Embark Studios.
+Its id stays `arc-raiders`, so updates reach those who installed it under its former name.
 
 Source: [`modules/arc-raiders`](https://github.com/raidoudou/raidtech-edge/tree/main/modules/arc-raiders) in the
 Raidtech Edge repository, built with `pnpm modules:build arc-raiders`.
