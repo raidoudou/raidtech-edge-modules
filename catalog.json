@@ -1,16 +1,16 @@
 {
   "schema": 1,
   "repo": "raidoudou/raidtech-edge-modules",
-  "generated": "2026-12-05T00:34:47.672Z",
+  "generated": "2026-12-05T00:57:32.967Z",
   "modules": [
     {
       "id": "arc-raiders",
-      "version": "1.2.0",
+      "version": "1.2.1",
       "verified": true,
       "path": "modules/arc-raiders",
       "files": {
         "hub.js": {
-          "sha256": "b3a994b888d19871ca2d50fe537dd941eb92b6a8928e642b450da7da80f42f8c",
+          "sha256": "cb4ff629851b572a76b3af297f9de245c03e49555c3b874759311b4f66621d3f",
           "size": 24293
         },
         "icon.svg": {
@@ -18,25 +18,25 @@
           "size": 387
         },
         "manifest.json": {
-          "sha256": "f629e888aa39089a12e121bbb13efd53a18d3402a15794c13ec6f844724dd400",
-          "size": 970
+          "sha256": "076767c41a9d9c96331589483e06fa9762975954d671149caf15833d00821f5a",
+          "size": 948
         },
         "view.css": {
-          "sha256": "6eb210726997faac637b7ca95f7d75cb5d13112d8923e36d8041f3316af42b27",
-          "size": 13611
+          "sha256": "d1b92843b4f545f60a0002365eaae994852431b464457ab8ba324721c25a46e6",
+          "size": 12999
         },
         "view.js": {
-          "sha256": "88aed29ae59db423760035b2ebfc3c0afc343b834cd2baf51fcf8ab9c7846d41",
-          "size": 22345
+          "sha256": "85af6effe71eaf497ee95828a6ba2d96b526f158687d7d36d09a8cb2d5d120d0",
+          "size": 22365
         }
       },
       "manifest": {
         "id": "arc-raiders",
         "name": "ARC Raiders",
-        "version": "1.2.0",
+        "version": "1.2.1",
         "description": {
-          "en": "ARC Raiders on your Xeneon: in a raid, your health, shield, stamina, ammo, carry load and compass, with the flashlight, map, inventory, push-to-talk and emote keys; between raids, the map conditions of your region with a reminder before your favorites. Map conditions from Embark (ARC Tracker and MetaForge as backups). Unofficial.",
-          "fr": "ARC Raiders sur ton Xeneon : en raid, ta santé, ton bouclier, ton endurance, tes munitions, ton poids porté et ta boussole, avec les touches lampe, carte, inventaire, push-to-talk et emotes ; entre deux raids, les conditions des cartes de ta région avec un rappel avant tes favoris. Conditions des cartes par Embark (ARC Tracker et MetaForge en secours). Non officiel."
+          "en": "ARC Raiders on your Xeneon: in a raid, your health, shield, stamina, ammo and carry load, with the flashlight, map, inventory, push-to-talk and emote keys; between raids, the map conditions of your region with a reminder before your favorites. Map conditions from Embark (ARC Tracker and MetaForge as backups). Unofficial.",
+          "fr": "ARC Raiders sur ton Xeneon : en raid, ta santé, ton bouclier, ton endurance, tes munitions et ton poids porté, avec les touches lampe, carte, inventaire, push-to-talk et emotes ; entre deux raids, les conditions des cartes de ta région avec un rappel avant tes favoris. Conditions des cartes par Embark (ARC Tracker et MetaForge en secours). Non officiel."
         },
         "author": "raidoudou",
         "sdk": 1,
@@ -46,7 +46,7 @@
         "style": "view.css",
         "icon": "icon.svg"
       },
-      "commit": "97694c9254acf7c64c54a6f085c9470066986fd4"
+      "commit": "9efc613946235d390d72ac9c18ce63fd6cb83c94"
     },
     {
       "id": "discord",
@@ -95,7 +95,7 @@
         "style": "view.css",
         "icon": "icon.svg"
       },
-      "commit": "97694c9254acf7c64c54a6f085c9470066986fd4"
+      "commit": "9efc613946235d390d72ac9c18ce63fd6cb83c94"
     }
   ],
   "revoked": []
