@@ -291,7 +291,7 @@ function verdicts(pub, user, needs) {
     for (const [mat, n] of Object.entries(it.recyclesInto ?? {})) materials += n * (pub.items.get(mat)?.value ?? 0);
     const need = required.get(id);
     const kind = need !== void 0 ? "keep" : it.value >= materials ? "sell" : "recycle";
-    const v = { ...ref(pub, id), kind, qty: q, sell: it.value, materials, stackValue: q * it.value };
+    const v = { ...ref(pub, id), kind, qty: q, sell: it.value, materials, stackValue: q * (kind === "recycle" ? materials : it.value) };
     if (need !== void 0 && q > need) v.spare = q - need;
     out.push(v);
   }
@@ -882,7 +882,7 @@ function buildState(pub, raw, now, warn) {
   const profit = withProfit.reduce((n, r) => n + (r.profit ?? 0), 0);
   const perMap = {};
   for (const r of raids) perMap[r.map] = (perMap[r.map] ?? 0) + 1;
-  const stashValue = user.stash.reduce((n, e) => n + e.qty * (pub.items.get(e.itemId)?.value ?? 0), 0);
+  const stashValue = [...user.stash, ...user.overflow ?? []].reduce((n, e) => n + e.qty * (pub.items.get(e.itemId)?.value ?? 0), 0);
   const state = {
     setup: "ok",
     fetchedAt: now,
@@ -1082,10 +1082,12 @@ function createFlareSyncModule(opts = {}) {
   async function checkRound() {
     if (stopped || !keys || inflight || blockedUntil(1)) return;
     let ids;
+    let synced;
     try {
       const r = await api.getUser("/api/v2/user/rounds?limit=1");
       const rounds = toRounds(r?.data ?? null, pub ?? { items: /* @__PURE__ */ new Map(), quests: [], hideout: [], projects: [] });
       ids = rounds.map((x) => x.id);
+      synced = syncedOf({ rounds: r?.data ?? null });
     } catch (err) {
       ctx.log.warn(`after the match: ${errText(err)}`);
       if (err instanceof ApiError && err.kind !== "unreachable" && err.kind !== "http") cancelMatch();
@@ -1094,6 +1096,11 @@ function createFlareSyncModule(opts = {}) {
     if (ids.length && !ids.includes(matchRound ?? "\0")) {
       cancelMatch();
       await refresh();
+      return;
+    }
+    if (synced !== void 0 && state.setup === "ok" && !inflight && synced > (state.syncedAt ?? -Infinity)) {
+      state = { ...state, syncedAt: synced, popups: [] };
+      push();
     }
   }
   async function serveImage(id, res) {
@@ -1134,7 +1141,7 @@ function createFlareSyncModule(opts = {}) {
     return true;
   }
   return {
-    info: { id: FLARE_ID, name: "FlareSync", version: "1.0.0" },
+    info: { id: FLARE_ID, name: "FlareSync", version: "1.0.1" },
     start(context) {
       ctx = context;
       stopped = false;
