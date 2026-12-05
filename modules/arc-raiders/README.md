@@ -4,6 +4,8 @@ An unofficial Edge for ARC Raiders on the XENEON EDGE: your raid at a glance whi
 between raids. Drawn after the game's own menus and HUD (no Embark artwork, font or logo is included). RaiderFlare
 is not affiliated with Embark Studios; ARC Raiders is a trademark of Embark Studios.
 
+Its page, with screenshots and the changelog: **[raidoudou/raiderflare](https://github.com/raidoudou/raiderflare)**.
+
 ## Raid
 
 From the live data ARC Raiders shares with Stream Deck plugins (the game's local `arc-raiders` link: nothing leaves

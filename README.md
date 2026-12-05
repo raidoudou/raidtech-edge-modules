@@ -3,10 +3,16 @@
 The modules you can install from the **Store** of [Raidtech Edge](https://github.com/raidoudou/raidtech-edge), the
 touch hub for the CORSAIR XENEON EDGE. Open the Store in the dock on the Xeneon, pick a module, tap **Install**.
 
-| Module | What it does |
-|---|---|
-| [Discord](modules/discord) | Voice channel, chat, DMs, soundboard and notifications by touch, with the Edge Island |
-| [RaiderFlare](modules/arc-raiders) | Unofficial Edge for ARC Raiders. In a raid: health, shield, ammo, flashlight, voice and emote keys, photo camera. Between raids: map conditions for your region by map or by hour, with a reminder before your favorites |
+Each Edge has its own page, with screenshots, what it does and its changelog. This repository is the catalogue the
+Store reads: the files it installs, pinned and checked.
+
+| | Edge | For | What it does |
+|---|---|---|---|
+| <img src="modules/discord/icon.svg" width="48" alt=""> | **[EdgeCord](https://github.com/raidoudou/edgecord)** | Discord | Voice channel, who is speaking, chat, DMs, soundboard and notifications by touch, with the Edge Island |
+| <img src="modules/arc-raiders/icon.svg" width="48" alt=""> | **[RaiderFlare](https://github.com/raidoudou/raiderflare)** | ARC Raiders | In a raid: health, shield, stamina, ammo, quick use keys, emote wheel, photo camera. Between raids: map conditions for your region by map or by hour, with a reminder before your favorites |
+
+Both are unofficial companions, not affiliated with Discord Inc. or Embark Studios. Their files here:
+[`modules/discord`](modules/discord) and [`modules/arc-raiders`](modules/arc-raiders) (the Store ids stay the same).
 
 ## How it works
 
