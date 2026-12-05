@@ -1,39 +1,39 @@
 {
   "schema": 1,
   "repo": "raidoudou/raidtech-edge-modules",
-  "generated": "2026-12-05T03:24:03.246Z",
+  "generated": "2026-12-05T03:39:06.302Z",
   "modules": [
     {
       "id": "arc-raiders",
-      "version": "1.5.1",
+      "version": "1.5.2",
       "verified": true,
       "path": "modules/arc-raiders",
       "files": {
         "hub.js": {
-          "sha256": "d55f27f7a02302ae7569003d100d3e2273a66a7161df9149bf3c0f1204f7d925",
-          "size": 24648
+          "sha256": "9c8be577ded44aa5336031b13f0009c66c6d30315f66eb023668f69616540ead",
+          "size": 24823
         },
         "icon.svg": {
           "sha256": "5e35fdec1292d5f7bb74c1dbdc9eba56c0c681ef22b7d1ab4787376f2d9d8bb3",
           "size": 387
         },
         "manifest.json": {
-          "sha256": "b6581ec77a321db917cc4aac603156bff83745e4ad24677d25c86c59c57e0b0a",
+          "sha256": "cf8259c54bb0c08a2e02f5d643b56daefc00f2bbe709f1fa26d7b71735c84ea5",
           "size": 918
         },
         "view.css": {
-          "sha256": "39095158a4294650a93e7fddb4b29df1dbcc241a376e6b4e74277863b598dddd",
-          "size": 35389
+          "sha256": "6d29e408141dae255d56f6aa5e1d9f4c2e670db889e7756e33bf2b7feee9c23a",
+          "size": 37550
         },
         "view.js": {
-          "sha256": "e6e76727161b4c0bc5382594caaa6cf10995ce5fd55706e39ed8bf42b1c9ffd6",
-          "size": 36444
+          "sha256": "2962e31f7bde67809fb4733af524c7d15daf3b4b220056eec5b5627cd97451ab",
+          "size": 38058
         }
       },
       "manifest": {
         "id": "arc-raiders",
         "name": "ARC Raiders",
-        "version": "1.5.1",
+        "version": "1.5.2",
         "description": {
           "en": "ARC Raiders on your Xeneon: in a raid, your health, shield, stamina, ammo and carry load, with the flashlight, map, inventory, push-to-talk and emote keys; between raids, the map conditions of your region with a reminder before your favorites. Map conditions from Embark (MetaForge as a backup). Unofficial.",
           "fr": "ARC Raiders sur ton Xeneon : en raid, ta santé, ton bouclier, ton endurance, tes munitions et ton poids porté, avec les touches lampe, carte, inventaire, push-to-talk et emotes ; entre deux raids, les conditions des cartes de ta région avec un rappel avant tes favoris. Conditions des cartes par Embark (MetaForge en secours). Non officiel."
@@ -46,7 +46,7 @@
         "style": "view.css",
         "icon": "icon.svg"
       },
-      "commit": "93c568c169440dc4824660e4f2071a36fe153061"
+      "commit": "bb9aa24a8eeeeb39c0d2c2d53f3a92c2390c03cb"
     },
     {
       "id": "discord",
@@ -95,7 +95,7 @@
         "style": "view.css",
         "icon": "icon.svg"
       },
-      "commit": "93c568c169440dc4824660e4f2071a36fe153061"
+      "commit": "bb9aa24a8eeeeb39c0d2c2d53f3a92c2390c03cb"
     }
   ],
   "revoked": []
