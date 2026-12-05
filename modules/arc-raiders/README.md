@@ -22,7 +22,8 @@ are not in a raid.
 - Party and proximity voice: tap the key to keep the channel open (tap again to close it), or hold it to talk.
   An open channel stays open on the other Edges, with a marker on the island, and closes at the end of the match.
 - Your eight equipped emotes on a wheel, one tap each.
-- Choose the keys shown (emotes included) in the raid page's settings: the others get bigger.
+- Choose the keys shown (emotes included) in the raid page's settings: the others get bigger. Settings use the
+  game's yellow switches and, in landscape, the whole width of the screen.
 - Photo camera: while it is out, the keys give way to its focal length, focus and aperture, a −/+ dial (hold to go
   faster), the setting it adjusts and autofocus.
 - On any other Edge, an island at the top of the screen keeps your health, shield and ammo in view.
