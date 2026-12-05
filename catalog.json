@@ -1,11 +1,11 @@
 {
   "schema": 1,
   "repo": "raidoudou/raidtech-edge-modules",
-  "generated": "2026-12-05T15:36:47.426Z",
+  "generated": "2026-12-05T16:10:02.499Z",
   "modules": [
     {
       "id": "arc-raiders",
-      "version": "1.6.2",
+      "version": "1.6.3",
       "verified": true,
       "path": "modules/arc-raiders",
       "files": {
@@ -18,22 +18,22 @@
           "size": 970
         },
         "manifest.json": {
-          "sha256": "261b412a0d308b3ed628aa2090ec484d284e0d91c56b32e22bd3275413cebea7",
+          "sha256": "1cb4e221f8b1ee6c90b2e4d3bd52a004006e6d98a40c25c369e6407cf78a14c3",
           "size": 1008
         },
         "view.css": {
-          "sha256": "a2fa228bc0946dc30f266ee07d742a0671a10a1d64bba7dcf640863f158df23a",
-          "size": 45954
+          "sha256": "3c9b89e8caf211f2b8c3181f32bb35cc328b0ad48f5853ac6ff63976606661b4",
+          "size": 46203
         },
         "view.js": {
-          "sha256": "98af33ebde0d8a6191533307997169347f3b6181634d835f269e6828a3fadb45",
-          "size": 43145
+          "sha256": "b08202f8d102c1e68c0601e60da4d47d85bf11fc25a778de810b4ee375b53c70",
+          "size": 43242
         }
       },
       "manifest": {
         "id": "arc-raiders",
         "name": "RaiderFlare",
-        "version": "1.6.2",
+        "version": "1.6.3",
         "description": {
           "en": "An unofficial Edge for ARC Raiders on your Xeneon: in a raid, your health, shield, stamina, ammo and carry load, with the flashlight, map, inventory, push-to-talk and emote keys; between raids, the map conditions of your region with a reminder before your favorites. Map conditions from Embark (MetaForge as a backup). Not affiliated with Embark Studios.",
           "fr": "Un Edge non officiel pour ARC Raiders sur ton Xeneon : en raid, ta santé, ton bouclier, ton endurance, tes munitions et ton poids porté, avec les touches lampe, carte, inventaire, push-to-talk et emotes ; entre deux raids, les conditions des cartes de ta région avec un rappel avant tes favoris. Conditions des cartes par Embark (MetaForge en secours). Sans lien avec Embark Studios."
@@ -46,11 +46,11 @@
         "style": "view.css",
         "icon": "icon.svg"
       },
-      "commit": "795c9fda0c8fdce399cd76fa4f07842fc477698b"
+      "commit": "e37eff2607da1c86fe2981d4d857af6643c1343d"
     },
     {
       "id": "discord",
-      "version": "1.2.1",
+      "version": "1.2.2",
       "verified": true,
       "path": "modules/discord",
       "files": {
@@ -67,7 +67,7 @@
           "size": 8983
         },
         "manifest.json": {
-          "sha256": "bb12e33e41c18933b7abbc877ec73742cb40cda40a6fc4534834dce1a46b0cc2",
+          "sha256": "c6388a180a43740bfd4de69e9803005af646bf8c0eb9494d605fbc74728cc80d",
           "size": 611
         },
         "view.css": {
@@ -75,14 +75,14 @@
           "size": 53798
         },
         "view.js": {
-          "sha256": "3c72e58e1f64a4454ae021bb1a14c36442afd0031f2deac13b9bfa1a6c2edfc8",
-          "size": 64471
+          "sha256": "9af67d521170f926e434c0de699008852c0a1ad8af27bbb407e02978f068d8db",
+          "size": 64569
         }
       },
       "manifest": {
         "id": "discord",
         "name": "EdgeCord",
-        "version": "1.2.1",
+        "version": "1.2.2",
         "description": {
           "en": "An unofficial companion for Discord on your Xeneon: your voice channel, chat, DMs, soundboard and notifications by touch, with the Edge Island. Not affiliated with Discord.",
           "fr": "Un compagnon non officiel pour Discord sur ton Xeneon : ton salon vocal, le chat, les MP, la soundboard et les notifications au doigt, avec l'Edge Island. Sans lien avec Discord."
@@ -95,7 +95,7 @@
         "style": "view.css",
         "icon": "icon.svg"
       },
-      "commit": "795c9fda0c8fdce399cd76fa4f07842fc477698b"
+      "commit": "e37eff2607da1c86fe2981d4d857af6643c1343d"
     }
   ],
   "revoked": []
