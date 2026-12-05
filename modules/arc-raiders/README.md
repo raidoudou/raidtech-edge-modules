@@ -51,6 +51,12 @@ Oceania). Two views, switched with the TAB key or the button on the card:
   [MetaForge](https://metaforge.app/arc-raiders) when it is unavailable. French names are built into the Edge. Downloaded by Raidtech Edge Hub every 30 minutes and kept in
   `%APPDATA%\RaidtechEdge\modules-data\arc-raiders` with the settings (also after an uninstall).
 
+## Animations
+
+Pages and views slide in, the maps and the rows of the destination card come in one after the other, a new map
+picked brings in its card, stars pop when turned on, and the not-in-raid banner points on. Turn them off in either
+settings page (Display > Animations): only what tells you something keeps moving (live dot, downed, empty magazine).
+
 Unofficial: not affiliated with or endorsed by Embark Studios.
 
 Source: [`modules/arc-raiders`](https://github.com/raidoudou/raidtech-edge/tree/main/modules/arc-raiders) in the
