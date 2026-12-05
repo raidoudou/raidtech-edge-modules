@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "repo": "raidoudou/raidtech-edge-modules",
-  "generated": "2026-12-05T13:38:06.751Z",
+  "generated": "2026-12-05T14:07:35.175Z",
   "modules": [
     {
       "id": "arc-raiders",
@@ -46,11 +46,11 @@
         "style": "view.css",
         "icon": "icon.svg"
       },
-      "commit": "1e92e96a44299ba45c1894b63d1c1c9f2b049801"
+      "commit": "dc6399ed03502257ca41b1aa658be2c267de8f67"
     },
     {
       "id": "discord",
-      "version": "1.1.0",
+      "version": "1.2.0",
       "verified": true,
       "path": "modules/discord",
       "files": {
@@ -59,15 +59,15 @@
           "size": 81908
         },
         "icon.svg": {
-          "sha256": "5aa8f3e1dff29b52dca5f97a32e00be27580ea7591f9eadb825307f59a79814e",
-          "size": 885
+          "sha256": "dcc359bb85ef97efda433eecdd1845f61fef82668cdd4b677256733a11e0faf1",
+          "size": 1268
         },
         "keys.ps1": {
           "sha256": "08bf5c17dbc27a537d639226843ecc0acace99df224388ca5006162b7808371c",
           "size": 8983
         },
         "manifest.json": {
-          "sha256": "55836f2d354d4cb052f7950a4ec905359accf8105e3a669d14a59a7ad594cbe9",
+          "sha256": "61191d0f6ef7a9bf0c6e2e95aadea44053395eb15b765f8e916f275dd58b4587",
           "size": 611
         },
         "view.css": {
@@ -75,14 +75,14 @@
           "size": 53684
         },
         "view.js": {
-          "sha256": "32115ea377d0a93f06cf114f939f47117559bf8d736a63ccd2d3f4cc7baa8577",
-          "size": 63163
+          "sha256": "87e12bef75503c44e61227e3f45612c452bc999d101e55d1ce325c59e344dfcd",
+          "size": 64457
         }
       },
       "manifest": {
         "id": "discord",
         "name": "EdgeCord",
-        "version": "1.1.0",
+        "version": "1.2.0",
         "description": {
           "en": "An unofficial companion for Discord on your Xeneon: your voice channel, chat, DMs, soundboard and notifications by touch, with the Edge Island. Not affiliated with Discord.",
           "fr": "Un compagnon non officiel pour Discord sur ton Xeneon : ton salon vocal, le chat, les MP, la soundboard et les notifications au doigt, avec l'Edge Island. Sans lien avec Discord."
@@ -95,7 +95,7 @@
         "style": "view.css",
         "icon": "icon.svg"
       },
-      "commit": "1e92e96a44299ba45c1894b63d1c1c9f2b049801"
+      "commit": "dc6399ed03502257ca41b1aa658be2c267de8f67"
     }
   ],
   "revoked": []
