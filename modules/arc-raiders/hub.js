@@ -266,7 +266,7 @@ var BASE_LABELS = {
     "blue-gate": { en: "Blue Gate", fr: "Portail bleu" },
     "stella-montis": { en: "Stella Montis", fr: "Stella Montis" },
     "riven-tides": { en: "Riven Tides", fr: "Riven Tides" },
-    "pendola-pass": { en: "Pendola Pass", fr: "Pendola Pass" }
+    "pendola-pass": { en: "Pendola Pass", fr: "Col de Pendola" }
   },
   events: {
     "Night Raid": { fr: "Raid nocturne", category: "major" },
@@ -515,7 +515,7 @@ function createArcRaidersModule() {
     return true;
   }
   return {
-    info: { id: ARC_ID, name: "ARC Raiders", version: "1.5.1" },
+    info: { id: ARC_ID, name: "ARC Raiders", version: "1.5.2" },
     start(context) {
       ctx = context;
       const saved = readJson(file("settings.json"));
@@ -530,7 +530,8 @@ function createArcRaidersModule() {
         }
       }
       const l = readJson(file("labels.json"));
-      if (l?.events && l.maps) labels = { events: { ...labels.events, ...l.events }, maps: { ...labels.maps, ...l.maps } };
+      const over = (saved2, base) => Object.fromEntries([.../* @__PURE__ */ new Set([...Object.keys(saved2), ...Object.keys(base)])].map((k) => [k, { ...saved2[k], ...base[k] }]));
+      if (l?.events && l.maps) labels = { events: over(l.events, labels.events), maps: over(l.maps, labels.maps) };
       const c = readJson(file("schedule.json"));
       if (c && isRegion(c.region) && Array.isArray(c.events) && (c.source === "embark" || c.source === "metaforge") && c.events.every((e) => typeof e.mapId === "string")) {
         cache = c;
