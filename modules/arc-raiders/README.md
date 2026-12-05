@@ -51,6 +51,12 @@ Oceania). Two views, switched with the TAB key or the button on the card:
   [MetaForge](https://metaforge.app/arc-raiders) when it is unavailable. French names are built into the Edge. Downloaded by Raidtech Edge Hub every 30 minutes and kept in
   `%APPDATA%\RaidtechEdge\modules-data\arc-raiders` with the settings (also after an uninstall).
 
+## Radar background
+
+Behind every page, blurred: a radar wider than the screen, and one arc at a time in one of the game's four colors
+(red, yellow, green, blue) crossing it from a random direction. On by default; turn it off in either settings page
+(Display > Radar background). With the animations off it stays still.
+
 ## Animations
 
 Pages and views slide in, the maps and the rows of the destination card come in one after the other, a new map
