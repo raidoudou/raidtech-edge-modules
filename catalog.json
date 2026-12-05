@@ -1,11 +1,11 @@
 {
   "schema": 1,
   "repo": "raidoudou/raidtech-edge-modules",
-  "generated": "2026-12-05T15:20:27.918Z",
+  "generated": "2026-12-05T15:36:47.426Z",
   "modules": [
     {
       "id": "arc-raiders",
-      "version": "1.6.1",
+      "version": "1.6.2",
       "verified": true,
       "path": "modules/arc-raiders",
       "files": {
@@ -18,7 +18,7 @@
           "size": 970
         },
         "manifest.json": {
-          "sha256": "ce4d675d106f5f581d083e261440931168f6c72281112d75a1730edac2902a57",
+          "sha256": "261b412a0d308b3ed628aa2090ec484d284e0d91c56b32e22bd3275413cebea7",
           "size": 1008
         },
         "view.css": {
@@ -26,14 +26,14 @@
           "size": 45954
         },
         "view.js": {
-          "sha256": "278048b6832ce57e4366a49aa468fa291495bb5b5c9d6e9fe4699cd4ac244a96",
-          "size": 42604
+          "sha256": "98af33ebde0d8a6191533307997169347f3b6181634d835f269e6828a3fadb45",
+          "size": 43145
         }
       },
       "manifest": {
         "id": "arc-raiders",
         "name": "RaiderFlare",
-        "version": "1.6.1",
+        "version": "1.6.2",
         "description": {
           "en": "An unofficial Edge for ARC Raiders on your Xeneon: in a raid, your health, shield, stamina, ammo and carry load, with the flashlight, map, inventory, push-to-talk and emote keys; between raids, the map conditions of your region with a reminder before your favorites. Map conditions from Embark (MetaForge as a backup). Not affiliated with Embark Studios.",
           "fr": "Un Edge non officiel pour ARC Raiders sur ton Xeneon : en raid, ta santé, ton bouclier, ton endurance, tes munitions et ton poids porté, avec les touches lampe, carte, inventaire, push-to-talk et emotes ; entre deux raids, les conditions des cartes de ta région avec un rappel avant tes favoris. Conditions des cartes par Embark (MetaForge en secours). Sans lien avec Embark Studios."
@@ -46,7 +46,7 @@
         "style": "view.css",
         "icon": "icon.svg"
       },
-      "commit": "c74d18cd618df895f82809c755b27383e639477f"
+      "commit": "795c9fda0c8fdce399cd76fa4f07842fc477698b"
     },
     {
       "id": "discord",
@@ -95,7 +95,7 @@
         "style": "view.css",
         "icon": "icon.svg"
       },
-      "commit": "c74d18cd618df895f82809c755b27383e639477f"
+      "commit": "795c9fda0c8fdce399cd76fa4f07842fc477698b"
     }
   ],
   "revoked": []
