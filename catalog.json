@@ -1,16 +1,16 @@
 {
   "schema": 1,
   "repo": "raidoudou/raidtech-edge-modules",
-  "generated": "2026-12-05T02:08:38.697Z",
+  "generated": "2026-12-05T02:17:06.294Z",
   "modules": [
     {
       "id": "arc-raiders",
-      "version": "1.4.0",
+      "version": "1.4.1",
       "verified": true,
       "path": "modules/arc-raiders",
       "files": {
         "hub.js": {
-          "sha256": "3cedba0f9d62e076094c340e56efbd57641a736ce9f0497b3137d82f3f8fa328",
+          "sha256": "4466bb3e05a7a00b70b0360ea2390cf67b4b6f091304e053434adb5626c822c2",
           "size": 24648
         },
         "icon.svg": {
@@ -18,12 +18,12 @@
           "size": 387
         },
         "manifest.json": {
-          "sha256": "f58e8aa3eaa7fe43f7b7b1d2f7bfa644d4465c2c1fcc23e771b2543c171b1a50",
+          "sha256": "0ae02a963cb2fd5bf65ea42d2c978874ae911d81cd23076933f5d113eced7f75",
           "size": 918
         },
         "view.css": {
-          "sha256": "4c3e366427e5babdc2ee7502511c4ae2b7af6cf0b6491a6c2c93cb150204e248",
-          "size": 23539
+          "sha256": "968bd54b393c451e6987e509209b5e45a9f6ef58bfcb8fdffeb405b6a93cf385",
+          "size": 23537
         },
         "view.js": {
           "sha256": "ae9b67682d57eb4b6ed41b1f7a645cad992859674d677567076f40796f3270c8",
@@ -33,7 +33,7 @@
       "manifest": {
         "id": "arc-raiders",
         "name": "ARC Raiders",
-        "version": "1.4.0",
+        "version": "1.4.1",
         "description": {
           "en": "ARC Raiders on your Xeneon: in a raid, your health, shield, stamina, ammo and carry load, with the flashlight, map, inventory, push-to-talk and emote keys; between raids, the map conditions of your region with a reminder before your favorites. Map conditions from Embark (MetaForge as a backup). Unofficial.",
           "fr": "ARC Raiders sur ton Xeneon : en raid, ta santé, ton bouclier, ton endurance, tes munitions et ton poids porté, avec les touches lampe, carte, inventaire, push-to-talk et emotes ; entre deux raids, les conditions des cartes de ta région avec un rappel avant tes favoris. Conditions des cartes par Embark (MetaForge en secours). Non officiel."
@@ -46,7 +46,7 @@
         "style": "view.css",
         "icon": "icon.svg"
       },
-      "commit": "4610cb3f7425a0482b3ce0aaab35ea99de864221"
+      "commit": "4649cf16eab25d26060ddadf472a6a325a8179ba"
     },
     {
       "id": "discord",
@@ -95,7 +95,7 @@
         "style": "view.css",
         "icon": "icon.svg"
       },
-      "commit": "4610cb3f7425a0482b3ce0aaab35ea99de864221"
+      "commit": "4649cf16eab25d26060ddadf472a6a325a8179ba"
     }
   ],
   "revoked": []
