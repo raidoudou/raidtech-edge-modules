@@ -36,7 +36,8 @@ Oceania). Two views, switched with the TAB key or the button on the card:
 
 - By map, after the game's destination screen: the maps on a relief, each with its conditions in progress and a
   countdown ring (red when less than 15 minutes are left), and a destination card for the chosen map with what is
-  on and what comes next.
+  on and what comes next. In landscape the card takes the width of the screen, the next ten conditions in two
+  columns, all in view.
 - By hour: one card per hour over the next 12 hours, the conditions in progress first with their rings.
 - A star on every condition, in both views, to make it a favorite. When a favorite is on, its map shines: the
   game's hover sheen runs round its label, or the label turns yellow with a FAVORI tag when the map is picked.
