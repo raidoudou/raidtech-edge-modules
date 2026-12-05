@@ -1,42 +1,42 @@
 {
   "schema": 1,
   "repo": "raidoudou/raidtech-edge-modules",
-  "generated": "2026-12-04T23:58:36.063Z",
+  "generated": "2026-12-05T00:34:47.672Z",
   "modules": [
     {
       "id": "arc-raiders",
-      "version": "1.1.0",
+      "version": "1.2.0",
       "verified": true,
       "path": "modules/arc-raiders",
       "files": {
         "hub.js": {
-          "sha256": "6e158f1ef805067a74de89a3e7736cd6e670ba400a0accca06c9c634dc2a9232",
-          "size": 16665
+          "sha256": "b3a994b888d19871ca2d50fe537dd941eb92b6a8928e642b450da7da80f42f8c",
+          "size": 24293
         },
         "icon.svg": {
           "sha256": "5e35fdec1292d5f7bb74c1dbdc9eba56c0c681ef22b7d1ab4787376f2d9d8bb3",
           "size": 387
         },
         "manifest.json": {
-          "sha256": "b9bf60ab0aa62935b83aededbbcc9dbeb37fb746b2287ea036a4a8bc8a74e6fc",
-          "size": 676
+          "sha256": "f629e888aa39089a12e121bbb13efd53a18d3402a15794c13ec6f844724dd400",
+          "size": 970
         },
         "view.css": {
-          "sha256": "5b8edefe38e1223c3a989a817a6b01414d634df10ea9fafa9e5e88290977dbf7",
-          "size": 6212
+          "sha256": "6eb210726997faac637b7ca95f7d75cb5d13112d8923e36d8041f3316af42b27",
+          "size": 13611
         },
         "view.js": {
-          "sha256": "d55c1986d4ffb826effa2d4053b16a343528f2e36ba899b9751b5d33eacc6796",
-          "size": 10504
+          "sha256": "88aed29ae59db423760035b2ebfc3c0afc343b834cd2baf51fcf8ab9c7846d41",
+          "size": 22345
         }
       },
       "manifest": {
         "id": "arc-raiders",
         "name": "ARC Raiders",
-        "version": "1.1.0",
+        "version": "1.2.0",
         "description": {
-          "en": "ARC Raiders map conditions for your region, now and over the next hours, with a reminder before your favorites start, in the game's names. Data from ARC Tracker (MetaForge as a backup). Unofficial.",
-          "fr": "Les conditions des cartes d'ARC Raiders dans ta région, en cours et pour les prochaines heures, avec un rappel avant tes favoris, sous les noms du jeu. Données ARC Tracker (MetaForge en secours). Non officiel."
+          "en": "ARC Raiders on your Xeneon: in a raid, your health, shield, stamina, ammo, carry load and compass, with the flashlight, map, inventory, push-to-talk and emote keys; between raids, the map conditions of your region with a reminder before your favorites. Map conditions from Embark (ARC Tracker and MetaForge as backups). Unofficial.",
+          "fr": "ARC Raiders sur ton Xeneon : en raid, ta santé, ton bouclier, ton endurance, tes munitions, ton poids porté et ta boussole, avec les touches lampe, carte, inventaire, push-to-talk et emotes ; entre deux raids, les conditions des cartes de ta région avec un rappel avant tes favoris. Conditions des cartes par Embark (ARC Tracker et MetaForge en secours). Non officiel."
         },
         "author": "raidoudou",
         "sdk": 1,
@@ -46,7 +46,7 @@
         "style": "view.css",
         "icon": "icon.svg"
       },
-      "commit": "24656f7ef25e483edd819712e58238e226517c85"
+      "commit": "97694c9254acf7c64c54a6f085c9470066986fd4"
     },
     {
       "id": "discord",
@@ -95,7 +95,7 @@
         "style": "view.css",
         "icon": "icon.svg"
       },
-      "commit": "24656f7ef25e483edd819712e58238e226517c85"
+      "commit": "97694c9254acf7c64c54a6f085c9470066986fd4"
     }
   ],
   "revoked": []
