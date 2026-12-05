@@ -1,24 +1,24 @@
 {
   "schema": 1,
   "repo": "raidoudou/raidtech-edge-modules",
-  "generated": "2026-12-05T16:10:02.499Z",
+  "generated": "2026-12-05T23:25:00.315Z",
   "modules": [
     {
       "id": "arc-raiders",
-      "version": "1.6.3",
+      "version": "1.7.0",
       "verified": true,
       "path": "modules/arc-raiders",
       "files": {
         "hub.js": {
-          "sha256": "26a93071fe4aa08cdd8ee1162bb6de38fc92b93ce8db1f267d73695787acdc1f",
-          "size": 25232
+          "sha256": "d39b7aeaf358bf5cfc6b54d6b372024467bc381567eee121e620048fd1952a04",
+          "size": 25350
         },
         "icon.svg": {
           "sha256": "bdb53496a3b007245ddca34d0353d4db41762f4e204befff55b30aaa8b71dc88",
           "size": 970
         },
         "manifest.json": {
-          "sha256": "1cb4e221f8b1ee6c90b2e4d3bd52a004006e6d98a40c25c369e6407cf78a14c3",
+          "sha256": "ba23b12802cae18087e9d5bb21e14785aa9c6aafdf4bb1a7b907e5481c5b2e4c",
           "size": 1008
         },
         "view.css": {
@@ -26,27 +26,27 @@
           "size": 46203
         },
         "view.js": {
-          "sha256": "b08202f8d102c1e68c0601e60da4d47d85bf11fc25a778de810b4ee375b53c70",
-          "size": 43242
+          "sha256": "bfbf58b264faf11f7e6c5c6d54bf53e1bb929592f9d975e2939b81ddc608db39",
+          "size": 44467
         }
       },
       "manifest": {
         "id": "arc-raiders",
         "name": "RaiderFlare",
-        "version": "1.6.3",
+        "version": "1.7.0",
         "description": {
           "en": "An unofficial Edge for ARC Raiders on your Xeneon: in a raid, your health, shield, stamina, ammo and carry load, with the flashlight, map, inventory, push-to-talk and emote keys; between raids, the map conditions of your region with a reminder before your favorites. Map conditions from Embark (MetaForge as a backup). Not affiliated with Embark Studios.",
           "fr": "Un Edge non officiel pour ARC Raiders sur ton Xeneon : en raid, ta santé, ton bouclier, ton endurance, tes munitions et ton poids porté, avec les touches lampe, carte, inventaire, push-to-talk et emotes ; entre deux raids, les conditions des cartes de ta région avec un rappel avant tes favoris. Conditions des cartes par Embark (MetaForge en secours). Sans lien avec Embark Studios."
         },
         "author": "raidoudou",
         "sdk": 1,
-        "minHub": "0.12.4",
+        "minHub": "0.14.0",
         "hub": "hub.js",
         "view": "view.js",
         "style": "view.css",
         "icon": "icon.svg"
       },
-      "commit": "e37eff2607da1c86fe2981d4d857af6643c1343d"
+      "commit": "abce7b8fea7258511034bf97067caccadc1ac35c"
     },
     {
       "id": "discord",
@@ -95,7 +95,54 @@
         "style": "view.css",
         "icon": "icon.svg"
       },
-      "commit": "e37eff2607da1c86fe2981d4d857af6643c1343d"
+      "commit": "abce7b8fea7258511034bf97067caccadc1ac35c"
+    },
+    {
+      "id": "flaresync",
+      "version": "1.0.0",
+      "verified": true,
+      "path": "modules/flaresync",
+      "files": {
+        "hub.js": {
+          "sha256": "67e6670d9dd1109b6044538ea4cd4a3e090eb42082c5c4782a590ef854b65ab4",
+          "size": 53930
+        },
+        "icon.svg": {
+          "sha256": "3d82453878096aab1c7535b9d11510c8aed33b32ae17714db49f9722da6c091a",
+          "size": 860
+        },
+        "manifest.json": {
+          "sha256": "9fee4c76fd376f4eb99fef3b3b36d441aef331faf2047e1d7c84970ceed45b7b",
+          "size": 1203
+        },
+        "view.css": {
+          "sha256": "b30d0f18d57d7970d7f445a5cb25ec961426ced98682ca4a89d9d20c8b064ab1",
+          "size": 18166
+        },
+        "view.js": {
+          "sha256": "4ec70fd1d017276d5b374ab67eddea809ca09653b310bc4f840c59aff4fdad5b",
+          "size": 31858
+        }
+      },
+      "manifest": {
+        "id": "flaresync",
+        "name": "FlareSync",
+        "version": "1.0.0",
+        "description": {
+          "en": "An unofficial add-on to RaiderFlare for ArcTracker users: your ArcTracker account in a FlareSync tab on your Xeneon. Items still needed for quests, workshop and projects, what to sell or recycle, quests in progress, recent raids and workshop levels, with a pop-up when a sync brings progress. Uses your own ArcTracker app and personal keys, kept on your PC. Not affiliated with ArcTracker or Embark Studios.",
+          "fr": "Un module complémentaire non officiel de RaiderFlare pour les utilisateurs d'ArcTracker : ton compte ArcTracker dans un onglet FlareSync sur ton Xeneon. Objets encore à trouver pour les quêtes, l'atelier et les projets, quoi vendre ou recycler, quêtes en cours, derniers raids et niveaux de l'atelier, avec une notification quand une synchro apporte du progrès. Utilise ta propre app et tes clés ArcTracker, gardées sur ton PC. Sans lien avec ArcTracker ni Embark Studios."
+        },
+        "author": "raidoudou",
+        "sdk": 1,
+        "minHub": "0.14.0",
+        "addonOf": "arc-raiders",
+        "addonOfMin": "1.7.0",
+        "hub": "hub.js",
+        "view": "view.js",
+        "style": "view.css",
+        "icon": "icon.svg"
+      },
+      "commit": "abce7b8fea7258511034bf97067caccadc1ac35c"
     }
   ],
   "revoked": []
