@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "repo": "raidoudou/raidtech-edge-modules",
-  "generated": "2026-12-05T05:17:42.119Z",
+  "generated": "2026-12-05T05:21:39.792Z",
   "modules": [
     {
       "id": "arc-raiders",
@@ -46,7 +46,7 @@
         "style": "view.css",
         "icon": "icon.svg"
       },
-      "commit": "e2c89241695157126d0339d6d18c6f08ace62477"
+      "commit": "a318cc3c8d52ccdb13539bdc34f00fe76b32f51b"
     },
     {
       "id": "discord",
@@ -95,7 +95,7 @@
         "style": "view.css",
         "icon": "icon.svg"
       },
-      "commit": "e2c89241695157126d0339d6d18c6f08ace62477"
+      "commit": "a318cc3c8d52ccdb13539bdc34f00fe76b32f51b"
     }
   ],
   "revoked": []
