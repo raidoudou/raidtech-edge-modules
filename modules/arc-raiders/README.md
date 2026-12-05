@@ -1,6 +1,7 @@
 # ARC Raiders
 
-ARC Raiders on the XENEON EDGE: your raid at a glance while you play, the map conditions between raids.
+ARC Raiders on the XENEON EDGE: your raid at a glance while you play, the map conditions between raids. Drawn after
+the game's own menus and HUD (no Embark artwork, font or logo is included).
 
 ## Raid
 
@@ -8,13 +9,16 @@ From the live data ARC Raiders shares with Stream Deck plugins (the game's local
 your PC). When a match starts, the Xeneon switches to this Edge by itself, whatever Edge is shown (can be turned off
 in the raid page's settings).
 
-- Health, shield, stamina and carry load bars, ammo in the magazine and in reserve. The ammo turns orange at a
-  quarter of the magazine and red when it is empty.
-- A red alert while you are downed (time left before bleeding out), and the Edges dot turns red.
+- Shield in four segments over the health bar, like the HUD: what you just lost stays a moment (pink for the
+  shield, red for the health) before it drains. Stamina empties from both ends, between brackets. Carry load too.
+- Ammo in the magazine and in reserve, three digits on a light card. It turns orange at a quarter of the magazine
+  and red when it is empty.
+- While you are downed, the health bar turns red and drains as you bleed out, with a beating heart, and the Edges
+  dot turns red.
 - Keys: flashlight, map, inventory, HUD mode, ping audience and emote loudness, each showing its current state.
 - Party and proximity voice: tap the key to keep the channel open (tap again to close it), or hold it to talk.
   An open channel stays open on the other Edges, with a marker on the island, and closes at the end of the match.
-- Your eight equipped emotes, one tap each.
+- Your eight equipped emotes on a wheel, one tap each.
 - Choose the keys shown (emotes included) in the raid page's settings: the others get bigger.
 - Photo camera: while it is out, the keys give way to its focal length, focus and aperture, a −/+ dial (hold to go
   faster), the setting it adjusts and autofocus.
