@@ -1,16 +1,36 @@
 # ARC Raiders
 
-ARC Raiders map conditions on the XENEON EDGE: what is on now and over the next 12 hours, one column per hour, for
-the region you play in (Europe, North America, Brazil, East Asia, Oceania).
+ARC Raiders on the XENEON EDGE: your raid at a glance while you play, the map conditions between raids.
+
+## Raid
+
+Shown by itself as soon as a match starts, from the live data ARC Raiders shares with Stream Deck plugins
+(the game's local `arc-raiders` link: nothing leaves your PC).
+
+- Health, shield, stamina and carry load bars, ammo in the magazine and in reserve, a compass with your heading.
+- A red alert while you are downed (time left before bleeding out), and the Edges dot turns red.
+- Keys: flashlight, map, inventory, push to talk (party and proximity, hold the key), HUD mode, ping audience and
+  emote loudness, each showing its current state.
+- Your eight equipped emotes, one tap each.
+- On any other Edge, an island at the top of the screen keeps your health, shield and ammo in view.
+- The game talks to one app at a time: while Embark's Stream Deck plugin (or another app using that link) is
+  connected, the raid page says so and connects by itself once it is free.
+
+## Map conditions
+
+What is on now and over the next 12 hours, one column per hour, for the region you play in (Europe, North America,
+Brazil, East Asia, Oceania).
 
 - Tap a condition, or pick favorite maps and conditions in the settings: 5 minutes before a favorite starts, a
   reminder with a countdown drops in at the top of the screen, whatever Edge is shown.
-- The tile in the Edges app shows the favorite in progress or the next one.
+- The tile in the Edges app shows your raid, else the favorite in progress or the next one.
 - Conditions and maps under the game's own names (English or French), major conditions marked.
-- Data from [ARC Tracker](https://arctracker.io) (`map-events`), or from [MetaForge](https://metaforge.app/arc-raiders)
-  (`events-schedule`) when ARC Tracker is unavailable or has no schedule. Downloaded by Raidtech Edge Hub every
-  30 minutes and kept in `%APPDATA%\RaidtechEdge\modules-data\arc-raiders` with the settings (also after an uninstall).
-- Unofficial: not affiliated with or endorsed by Embark Studios.
+- Data from Embark Studios ([arcraiders.com](https://arcraiders.com) map conditions), with French names from
+  [ARC Tracker](https://arctracker.io); ARC Tracker then [MetaForge](https://metaforge.app/arc-raiders) take over
+  when it is unavailable. Downloaded by Raidtech Edge Hub every 30 minutes and kept in
+  `%APPDATA%\RaidtechEdge\modules-data\arc-raiders` with the settings (also after an uninstall).
+
+Unofficial: not affiliated with or endorsed by Embark Studios.
 
 Source: [`modules/arc-raiders`](https://github.com/raidoudou/raidtech-edge/tree/main/modules/arc-raiders) in the
 Raidtech Edge repository, built with `pnpm modules:build arc-raiders`.

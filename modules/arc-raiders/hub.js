@@ -54,20 +54,196 @@ var import_node_path = __toESM(require("node:path"), 1);
 var import_i18n = __toESM(require_i18n(), 1);
 var import_module = __toESM(require_module(), 1);
 
+// modules/arc-raiders/gamelink.ts
+var import_node_net = __toESM(require("node:net"), 1);
+var PIPE = "\\\\.\\pipe\\arc-raiders";
+var T = { ActionEvent: 1, StatQuery: 2, StatStatus: 3, StatStatus16: 4, EmoteEvent: 5, EmoteSlot: 6 };
+var STATS = {
+  1: "health",
+  2: "shield",
+  3: "flashlight",
+  4: "stamina",
+  5: "encumbrance",
+  6: "facing",
+  7: "ammo",
+  8: "ammoReserve",
+  9: "inMatch",
+  10: "flashBlindness",
+  11: "playerStatus",
+  12: "pingAudience",
+  13: "emoteLoudness",
+  14: "partyVoice",
+  15: "partyOpen",
+  16: "proximityVoice",
+  17: "proximityOpen",
+  24: "hud"
+};
+var ACTIONS = {
+  flashlight: 2,
+  map: 3,
+  "ping-audience": 4,
+  "emote-loudness": 5,
+  "party-talk": 6,
+  "proximity-talk": 7,
+  inventory: 11,
+  hud: 12
+};
+var SILENT_MS = 4e3;
+var PUSH_MS = 80;
+var PRESS_MS = 100;
+function emptyRaid() {
+  return { link: "closed", stats: {}, emotes: [] };
+}
+function createGameLink({ onChange, log }) {
+  let raid = emptyRaid();
+  let sock;
+  let buf = Buffer.alloc(0);
+  let retry;
+  let silent;
+  let waitNote;
+  let pushTimer;
+  let delay = 2e3;
+  let stopped = true;
+  const held = /* @__PURE__ */ new Set();
+  function push(now = false) {
+    if (now) {
+      clearTimeout(pushTimer);
+      pushTimer = void 0;
+      onChange(raid);
+      return;
+    }
+    if (pushTimer) return;
+    pushTimer = setTimeout(() => {
+      pushTimer = void 0;
+      onChange(raid);
+    }, PUSH_MS);
+  }
+  function setLink(link) {
+    if (raid.link === link) return;
+    raid = link === "open" ? { ...raid, link } : { link, stats: {}, emotes: [] };
+    push(true);
+  }
+  function frame(type, p) {
+    if (type === T.StatStatus || type === T.StatStatus16) {
+      const key = STATS[p[0]];
+      if (!key) return;
+      const value = type === T.StatStatus16 ? p.length >= 3 ? p.readUInt16LE(1) : void 0 : p[1];
+      if (value === void 0 || raid.stats[key] === value) return;
+      raid = { ...raid, stats: { ...raid.stats, [key]: value } };
+      push(key === "inMatch" || key === "playerStatus");
+    } else if (type === T.EmoteSlot) {
+      const i = p[0];
+      if (i > 7) return;
+      const emotes = raid.emotes.slice();
+      while (emotes.length < 8) emotes.push(null);
+      emotes[i] = p.length > 1 ? p.subarray(1).toString("utf8").slice(0, 60) : null;
+      raid = { ...raid, emotes };
+      push();
+    }
+  }
+  function onData(d) {
+    clearTimeout(silent);
+    if (raid.link !== "open") {
+      log.info("connected to the game");
+      delay = 2e3;
+      setLink("open");
+    }
+    buf = buf.length ? Buffer.concat([buf, d]) : d;
+    while (buf.length >= 2 && buf.length >= 2 + buf[1]) {
+      frame(buf[0], buf.subarray(2, 2 + buf[1]));
+      buf = buf.subarray(2 + buf[1]);
+    }
+  }
+  function connect() {
+    clearTimeout(retry);
+    if (stopped || sock) return;
+    buf = Buffer.alloc(0);
+    const s = import_node_net.default.connect(PIPE);
+    sock = s;
+    waitNote = setTimeout(() => sock === s && raid.link === "closed" && setLink("busy"), 3e3);
+    s.on("connect", () => {
+      clearTimeout(waitNote);
+      for (const id of Object.keys(STATS)) s.write(Buffer.from([T.StatQuery, 1, Number(id)]));
+      silent = setTimeout(() => {
+        log.warn("the game sent nothing: reconnecting");
+        s.destroy();
+      }, SILENT_MS);
+    });
+    s.on("data", onData);
+    s.on("error", () => {
+    });
+    s.on("close", () => {
+      clearTimeout(silent);
+      clearTimeout(waitNote);
+      if (sock !== s) return;
+      sock = void 0;
+      held.clear();
+      if (raid.link === "open") log.info("game link closed");
+      setLink("closed");
+      if (stopped) return;
+      retry = setTimeout(connect, delay);
+      delay = Math.min(delay * 1.5, 8e3);
+    });
+  }
+  function send(bytes) {
+    if (!sock || raid.link !== "open") return false;
+    sock.write(Buffer.from(bytes));
+    return true;
+  }
+  return {
+    get raid() {
+      return raid;
+    },
+    start() {
+      if (!stopped) return;
+      stopped = false;
+      connect();
+    },
+    stop() {
+      stopped = true;
+      clearTimeout(retry);
+      clearTimeout(pushTimer);
+      pushTimer = void 0;
+      for (const id of held) send([T.ActionEvent, 2, id, 0]);
+      held.clear();
+      sock?.destroy();
+      sock = void 0;
+      raid = emptyRaid();
+    },
+    /** "press" = down then up (toggles, cycles); "down" / "up" for the talk keys held on the Edge. */
+    action(name, phase) {
+      const id = ACTIONS[name];
+      if (phase === "press") {
+        if (!send([T.ActionEvent, 2, id, 1])) return false;
+        setTimeout(() => send([T.ActionEvent, 2, id, 0]), PRESS_MS);
+        return true;
+      }
+      if (phase === "down") held.add(id);
+      else held.delete(id);
+      return send([T.ActionEvent, 2, id, phase === "down" ? 1 : 0]);
+    },
+    emote(index) {
+      return send([T.EmoteEvent, 1, index]);
+    }
+  };
+}
+
 // modules/arc-raiders/types.ts
 var ARC_ID = "arc-raiders";
 var ARC_REGIONS = ["europe", "north-america", "brazil", "east-asia", "oceania"];
 
 // modules/arc-raiders/hub.ts
+var EMBARK = "https://arcraiders.com/external-api/map-conditions";
 var ARCTRACKER = "https://arctracker.io/api/map-events";
 var METAFORGE = "https://metaforge.app/api/arc-raiders/events-schedule";
-var ICON_HOSTS = { "cdn.arctracker.io": "at", "static.metaforge.app": "mf" };
+var ICON_HOSTS = { "arcraiders.com": "ek", "cdn.arctracker.io": "at", "static.metaforge.app": "mf" };
 var REFRESH_MS = 30 * 6e4;
 var RETRY_MS = 5 * 6e4;
 var HOUR = 36e5;
 var AHEAD_MS = 26 * HOUR;
-var ICON_FILE = /^(at|mf)-[a-z0-9][a-z0-9_.-]{0,80}\.(webp|png|jpe?g)$/i;
-var UA = "RaidtechEdge-ARC/1.1";
+var ICON_FILE = /^(ek|at|mf)-[a-z0-9][a-z0-9_.-]{0,80}\.(svg|webp|png|jpe?g)$/i;
+var UA = "RaidtechEdge-ARC/1.2";
+var LABELS_MS = 24 * HOUR;
 var BASE_LABELS = {
   maps: {
     "dam-battleground": { en: "Dam Battlegrounds", fr: "Champ de bataille du Barrage" },
@@ -96,9 +272,14 @@ var BASE_LABELS = {
     Redirection: { fr: "Redirection", category: "minor" }
   }
 };
-var METAFORGE_MAPS = { Dam: "dam-battleground", Spaceport: "the-spaceport" };
+var MAP_IDS = {
+  Dam: "dam-battleground",
+  "Dam Battlegrounds": "dam-battleground",
+  Spaceport: "the-spaceport",
+  "The Blue Gate": "blue-gate"
+};
 var slug = (s) => s.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
-var mapIdOf = (name) => METAFORGE_MAPS[name] ?? slug(name);
+var mapIdOf = (name) => MAP_IDS[name] ?? slug(name);
 var isRegion = (v) => typeof v === "string" && ARC_REGIONS.includes(v);
 var str = (v, max = 60) => typeof v === "string" && v.trim() ? v.trim().slice(0, max) : void 0;
 function readJson(file) {
@@ -185,6 +366,24 @@ function fromMetaForge(raw) {
   }
   return out;
 }
+function fromEmbark(raw, region, labels) {
+  const list = raw?.conditions;
+  if (!Array.isArray(list)) throw new Error((0, import_i18n.tr)("unexpected answer", "r\xE9ponse inattendue"));
+  const out = [];
+  for (const c of list) {
+    const name = str(c?.conditionName);
+    const map = str(c?.mapDisplayName);
+    const w = c?.regions?.[region];
+    if (!name || !map || !w) continue;
+    const start = Date.parse(String(w.start));
+    const end = Date.parse(String(w.end));
+    if (!Number.isFinite(start) || !Number.isFinite(end) || end <= start) continue;
+    const iconUrl = str(c.iconUrl, 300) ?? null;
+    if (c.type === "major" || c.type === "minor") labels.events[name] = { ...labels.events[name], category: c.type };
+    out.push({ name, mapId: mapIdOf(map), start, end, iconUrl });
+  }
+  return out;
+}
 var sortSlots = (s) => s.sort((a, b) => a.start - b.start || a.mapId.localeCompare(b.mapId) || a.name.localeCompare(b.name));
 function createArcRaidersModule() {
   let ctx;
@@ -195,6 +394,7 @@ function createArcRaidersModule() {
   let timer;
   let inflight;
   let offLang;
+  let game;
   const icons = /* @__PURE__ */ new Map();
   const file = (name) => import_node_path.default.join(ctx.dir, name);
   const eventLabel = (name) => (0, import_i18n.getLang)() === "fr" && labels.events[name]?.fr || name;
@@ -242,27 +442,40 @@ function createArcRaidersModule() {
       if (f && url) icons.set(f, url);
     }
   }
+  async function arcTracker(q) {
+    const learnt = structuredClone(labels);
+    const events = fromArcTracker(await getJson(ARCTRACKER + q), learnt);
+    labels = { ...learnt, at: Date.now() };
+    writeJson(file("labels.json"), labels);
+    return events;
+  }
   async function download(region) {
     const q = `?region=${encodeURIComponent(region)}`;
-    let first;
-    try {
-      const learnt = structuredClone(labels);
-      const events = fromArcTracker(await getJson(ARCTRACKER + q), learnt);
-      labels = learnt;
-      writeJson(file("labels.json"), labels);
-      if (events.length) return { source: "arctracker", events };
-      first = (0, import_i18n.tr)("no schedule", "pas de planning");
-    } catch (err) {
-      first = reason(err);
+    const failed = [];
+    const empty = (0, import_i18n.tr)("no schedule", "pas de planning");
+    const sources = [
+      ["embark", "Embark", async () => {
+        const learnt = structuredClone(labels);
+        const events = fromEmbark(await getJson(EMBARK), region, learnt);
+        labels = learnt;
+        if (events.length && Date.now() - (labels.at ?? 0) > LABELS_MS) void arcTracker(q).then(() => push(), () => {
+        });
+        return events;
+      }],
+      ["arctracker", "ARC Tracker", () => arcTracker(q)],
+      ["metaforge", "MetaForge", async () => fromMetaForge(await getJson(METAFORGE + q))]
+    ];
+    for (const [source, label, get] of sources) {
+      try {
+        const events = await get();
+        if (events.some((e) => e.end > Date.now() + 6 * HOUR)) return { source, events };
+        failed.push(`${label}: ${empty}`);
+      } catch (err) {
+        failed.push(`${label}: ${reason(err)}`);
+      }
+      ctx.log.warn(failed.at(-1));
     }
-    ctx.log.warn(`ARC Tracker: ${first}; trying MetaForge`);
-    try {
-      const events = fromMetaForge(await getJson(METAFORGE + q));
-      if (events.length) return { source: "metaforge", events };
-      throw new Error((0, import_i18n.tr)("no schedule", "pas de planning"));
-    } catch (err) {
-      throw new Error(`ARC Tracker: ${first} \xB7 MetaForge: ${reason(err)}`);
-    }
+    throw new Error(failed.join(" \xB7 "));
   }
   function fetchSchedule() {
     if (inflight) return inflight;
@@ -303,7 +516,7 @@ function createArcRaidersModule() {
   async function serveIcon(name, res) {
     const url = icons.get(name);
     if (!url) return false;
-    const type = name.endsWith(".png") ? "image/png" : name.endsWith(".webp") ? "image/webp" : "image/jpeg";
+    const type = name.endsWith(".svg") ? "image/svg+xml" : name.endsWith(".png") ? "image/png" : name.endsWith(".webp") ? "image/webp" : "image/jpeg";
     const local = file(import_node_path.default.join("icons", name));
     let body;
     try {
@@ -316,12 +529,12 @@ function createArcRaidersModule() {
       import_node_fs.default.mkdirSync(import_node_path.default.dirname(local), { recursive: true });
       import_node_fs.default.writeFileSync(local, body);
     }
-    res.writeHead(200, { "Content-Type": type, "Cache-Control": "max-age=604800" });
+    res.writeHead(200, { "Content-Type": type, "Cache-Control": "max-age=604800", "Content-Security-Policy": "default-src 'none'; style-src 'unsafe-inline'", "X-Content-Type-Options": "nosniff" });
     res.end(body);
     return true;
   }
   return {
-    info: { id: ARC_ID, name: "ARC Raiders", version: "1.1.0" },
+    info: { id: ARC_ID, name: "ARC Raiders", version: "1.2.0" },
     start(context) {
       ctx = context;
       const saved = readJson(file("settings.json"));
@@ -344,16 +557,35 @@ function createArcRaidersModule() {
       if (fresh) schedule();
       else void fetchSchedule();
       offLang = (0, import_i18n.onLangChange)(push);
+      game = createGameLink({ log: ctx.log, onChange: (raid) => ctx.broadcast("raid", raid) });
+      game.start();
     },
     stop() {
       clearTimeout(timer);
       offLang?.();
+      game?.stop();
     },
     async handle(action, payload) {
       const p = payload ?? {};
       switch (action) {
         case "state":
           return state();
+        case "raid":
+          return game?.raid;
+        case "raid-action": {
+          const name = p.action;
+          const phase = p.phase;
+          if (typeof name !== "string" || !Object.hasOwn(ACTIONS, name) || phase !== "press" && phase !== "down" && phase !== "up")
+            throw new import_module.ModuleError((0, import_i18n.tr)("unknown game action", "action de jeu inconnue"));
+          if (!game?.action(name, phase)) throw new import_module.ModuleError((0, import_i18n.tr)("The game is not connected", "Le jeu n'est pas connect\xE9"));
+          return true;
+        }
+        case "raid-emote": {
+          const i = p.index;
+          if (typeof i !== "number" || !Number.isInteger(i) || i < 0 || i > 7) throw new import_module.ModuleError((0, import_i18n.tr)("unknown emote", "emote inconnue"));
+          if (!game?.emote(i)) throw new import_module.ModuleError((0, import_i18n.tr)("The game is not connected", "Le jeu n'est pas connect\xE9"));
+          return true;
+        }
         case "refresh":
           await fetchSchedule();
           return state();
