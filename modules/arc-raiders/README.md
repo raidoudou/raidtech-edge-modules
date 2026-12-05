@@ -7,7 +7,8 @@ the game's own menus and HUD (no Embark artwork, font or logo is included).
 
 From the live data ARC Raiders shares with Stream Deck plugins (the game's local `arc-raiders` link: nothing leaves
 your PC). When a match starts, the Xeneon switches to this Edge by itself, whatever Edge is shown (can be turned off
-in the raid page's settings).
+in the raid page's settings). Between raids, a large yellow banner in the style of the game's PLAY button says you
+are not in a raid.
 
 - Shield in four segments over the health bar, like the HUD: what you just lost stays red while you take hits,
   then drains. Stamina empties from both ends, between brackets. Carry load too.
