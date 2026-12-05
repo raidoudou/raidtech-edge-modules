@@ -515,7 +515,7 @@ function createArcRaidersModule() {
     return true;
   }
   return {
-    info: { id: ARC_ID, name: "ARC Raiders", version: "1.5.4" },
+    info: { id: ARC_ID, name: "ARC Raiders", version: "1.5.5" },
     start(context) {
       ctx = context;
       const saved = readJson(file("settings.json"));
