@@ -15,8 +15,8 @@ in the raid page's settings).
   and red when it is empty.
 - While you are downed, the health bar turns red and drains as you bleed out, with a beating heart, and the Edges
   dot turns red.
-- Raider and Quick use as rounded windows like the game's system menu: a profile card with the time in raid, framed
-  rows, and the menu's switch for the flashlight and the voice channels.
+- Raider and Quick use as rounded windows like the game's system menu: a profile card with the time in raid and
+  framed bars; the keys as inventory slots, outlined in white with a sheen running round them while held or on.
 - Keys: flashlight, map, inventory, HUD mode, ping audience and emote loudness, each showing its current state.
 - Party and proximity voice: tap the key to keep the channel open (tap again to close it), or hold it to talk.
   An open channel stays open on the other Edges, with a marker on the island, and closes at the end of the match.
