@@ -56,8 +56,9 @@ var import_module = __toESM(require_module(), 1);
 
 // modules/arc-raiders/gamelink.ts
 var import_node_net = __toESM(require("node:net"), 1);
-var PIPE = "\\\\.\\pipe\\arc-raiders";
-var T = { ActionEvent: 1, StatQuery: 2, StatStatus: 3, StatStatus16: 4, EmoteEvent: 5, EmoteSlot: 6 };
+var PIPE = process.env.RAIDTECH_ARC_PIPE || "\\\\.\\pipe\\arc-raiders";
+var T = { ActionEvent: 1, StatQuery: 2, StatStatus: 3, StatStatus16: 4, EmoteEvent: 5, EmoteSlot: 6, DialEvent: 7 };
+var DIAL_LENS = 1;
 var STATS = {
   1: "health",
   2: "shield",
@@ -76,6 +77,12 @@ var STATS = {
   15: "partyOpen",
   16: "proximityVoice",
   17: "proximityOpen",
+  18: "cameraActive",
+  19: "cameraLens",
+  20: "cameraAutoFocus",
+  21: "cameraFocal",
+  22: "cameraAperture",
+  23: "cameraFocus",
   24: "hud"
 };
 var ACTIONS = {
@@ -86,7 +93,10 @@ var ACTIONS = {
   "party-talk": 6,
   "proximity-talk": 7,
   inventory: 11,
-  hud: 12
+  hud: 12,
+  "camera-next": 8,
+  "camera-prev": 9,
+  "camera-autofocus": 10
 };
 var SILENT_MS = 4e3;
 var PUSH_MS = 80;
@@ -130,7 +140,7 @@ function createGameLink({ onChange, log }) {
       const value = type === T.StatStatus16 ? p.length >= 3 ? p.readUInt16LE(1) : void 0 : p[1];
       if (value === void 0 || raid.stats[key] === value) return;
       raid = { ...raid, stats: { ...raid.stats, [key]: value } };
-      push(key === "inMatch" || key === "playerStatus");
+      push(key === "inMatch" || key === "playerStatus" || key === "cameraActive");
     } else if (type === T.EmoteSlot) {
       const i = p[0];
       if (i > 7) return;
@@ -224,6 +234,10 @@ function createGameLink({ onChange, log }) {
     },
     emote(index) {
       return send([T.EmoteEvent, 1, index]);
+    },
+    /** Turns the camera's dial by `delta` notches (−128 to 127). */
+    dial(delta) {
+      return send([T.DialEvent, 2, DIAL_LENS, delta & 255]);
     }
   };
 }
@@ -231,6 +245,7 @@ function createGameLink({ onChange, log }) {
 // modules/arc-raiders/types.ts
 var ARC_ID = "arc-raiders";
 var ARC_REGIONS = ["europe", "north-america", "brazil", "east-asia", "oceania"];
+var RAID_KEYS = ["flashlight", "map", "inventory", "party-talk", "proximity-talk", "hud", "ping-audience", "emote-loudness", "emotes"];
 
 // modules/arc-raiders/hub.ts
 var EMBARK = "https://arcraiders.com/external-api/map-conditions";
@@ -242,6 +257,7 @@ var HOUR = 36e5;
 var AHEAD_MS = 26 * HOUR;
 var ICON_FILE = /^(ek|mf)-[a-z0-9][a-z0-9_.-]{0,80}\.(svg|webp|png|jpe?g)$/i;
 var UA = "RaidtechEdge-ARC/1.2";
+var isRaidKey = (v) => typeof v === "string" && RAID_KEYS.includes(v);
 var BASE_LABELS = {
   maps: {
     "dam-battleground": { en: "Dam Battlegrounds", fr: "Champ de bataille du Barrage" },
@@ -355,7 +371,7 @@ function fromEmbark(raw, region, labels) {
 var sortSlots = (s) => s.sort((a, b) => a.start - b.start || a.mapId.localeCompare(b.mapId) || a.name.localeCompare(b.name));
 function createArcRaidersModule() {
   let ctx;
-  let settings = { region: "europe", favorites: [] };
+  let settings = { region: "europe", favorites: [], autoOpen: true, hidden: [] };
   let cache;
   let labels = structuredClone(BASE_LABELS);
   let error = null;
@@ -400,6 +416,7 @@ function createArcRaidersModule() {
         eventLabel
       ),
       source: mine?.source ?? null,
+      raid: { autoOpen: settings.autoOpen, hidden: settings.hidden },
       fetchedAt: mine?.fetchedAt ?? null,
       error
     };
@@ -498,12 +515,14 @@ function createArcRaidersModule() {
     return true;
   }
   return {
-    info: { id: ARC_ID, name: "ARC Raiders", version: "1.2.2" },
+    info: { id: ARC_ID, name: "ARC Raiders", version: "1.3.0" },
     start(context) {
       ctx = context;
       const saved = readJson(file("settings.json"));
       if (saved) {
         if (isRegion(saved.region)) settings.region = saved.region;
+        if (typeof saved.autoOpen === "boolean") settings.autoOpen = saved.autoOpen;
+        if (Array.isArray(saved.hidden)) settings.hidden = [...new Set(saved.hidden.filter(isRaidKey))];
         if (Array.isArray(saved.favorites)) {
           const favs = saved.favorites.filter((f) => typeof f === "string").map((f) => f.startsWith("map:") && !/^map:[a-z0-9-]+$/.test(f) ? `map:${mapIdOf(f.slice(4))}` : f);
           settings.favorites = [...new Set(favs)].slice(0, 100);
@@ -549,6 +568,19 @@ function createArcRaidersModule() {
           if (typeof i !== "number" || !Number.isInteger(i) || i < 0 || i > 7) throw new import_module.ModuleError((0, import_i18n.tr)("unknown emote", "emote inconnue"));
           if (!game?.emote(i)) throw new import_module.ModuleError((0, import_i18n.tr)("The game is not connected", "Le jeu n'est pas connect\xE9"));
           return true;
+        }
+        case "raid-dial": {
+          const d = p.delta;
+          if (typeof d !== "number" || !Number.isInteger(d) || d < -20 || d > 20 || d === 0) throw new import_module.ModuleError((0, import_i18n.tr)("invalid dial turn", "rotation invalide"));
+          if (!game?.dial(d)) throw new import_module.ModuleError((0, import_i18n.tr)("The game is not connected", "Le jeu n'est pas connect\xE9"));
+          return true;
+        }
+        case "raid-options": {
+          if (typeof p.autoOpen === "boolean") settings.autoOpen = p.autoOpen;
+          if (Array.isArray(p.hidden)) settings.hidden = [...new Set(p.hidden.filter(isRaidKey))];
+          saveSettings();
+          push();
+          return state();
         }
         case "refresh":
           await fetchSchedule();
