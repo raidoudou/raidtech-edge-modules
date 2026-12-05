@@ -9,8 +9,8 @@ From the live data ARC Raiders shares with Stream Deck plugins (the game's local
 your PC). When a match starts, the Xeneon switches to this Edge by itself, whatever Edge is shown (can be turned off
 in the raid page's settings).
 
-- Shield in four segments over the health bar, like the HUD: what you just lost stays a moment (pink for the
-  shield, red for the health) before it drains. Stamina empties from both ends, between brackets. Carry load too.
+- Shield in four segments over the health bar, like the HUD: what you just lost stays red while you take hits,
+  then drains. Stamina empties from both ends, between brackets. Carry load too.
 - Ammo in the magazine and in reserve, three digits on a light card. It turns orange at a quarter of the magazine
   and red when it is empty.
 - While you are downed, the health bar turns red and drains as you bleed out, with a beating heart, and the Edges
