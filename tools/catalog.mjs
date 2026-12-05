@@ -50,6 +50,10 @@ function checkManifest(id, m) {
     if (m[f] !== undefined && (typeof m[f] !== "string" || !FILE_RE.test(m[f]))) fail(id, `invalid ${f}`);
   if (!m.hub && !m.view) fail(id, "needs hub or view");
   if (!m.icon) fail(id, "an icon is required for the store");
+  // Add-on modules (hub 0.14.0+): addonOf names the parent module, addonOfMin its lowest version.
+  if (m.addonOf !== undefined && (typeof m.addonOf !== "string" || !ID_RE.test(m.addonOf) || m.addonOf === id)) fail(id, "invalid addonOf");
+  if (m.addonOfMin !== undefined && (m.addonOf === undefined || typeof m.addonOfMin !== "string" || !/^\d+\.\d+\.\d+/.test(m.addonOfMin)))
+    fail(id, "addonOfMin needs addonOf and must look like 1.2.3");
 }
 
 const modulesDir = path.join(root, "modules");

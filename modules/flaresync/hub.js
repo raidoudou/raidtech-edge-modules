@@ -1,0 +1,1266 @@
+var __create = Object.create;
+var __defProp = Object.defineProperty;
+var __getOwnPropDesc = Object.getOwnPropertyDescriptor;
+var __getOwnPropNames = Object.getOwnPropertyNames;
+var __getProtoOf = Object.getPrototypeOf;
+var __hasOwnProp = Object.prototype.hasOwnProperty;
+var __commonJS = (cb, mod) => function __require() {
+  return mod || (0, cb[__getOwnPropNames(cb)[0]])((mod = { exports: {} }).exports, mod), mod.exports;
+};
+var __export = (target, all) => {
+  for (var name in all)
+    __defProp(target, name, { get: all[name], enumerable: true });
+};
+var __copyProps = (to, from, except, desc) => {
+  if (from && typeof from === "object" || typeof from === "function") {
+    for (let key2 of __getOwnPropNames(from))
+      if (!__hasOwnProp.call(to, key2) && key2 !== except)
+        __defProp(to, key2, { get: () => from[key2], enumerable: !(desc = __getOwnPropDesc(from, key2)) || desc.enumerable });
+  }
+  return to;
+};
+var __toESM = (mod, isNodeMode, target) => (target = mod != null ? __create(__getProtoOf(mod)) : {}, __copyProps(
+  // If the importer is in node compatibility mode or this is not an ESM
+  // file that has been converted to a CommonJS file using a Babel-
+  // compatible transform (i.e. "__esModule" has not been set), then set
+  // "default" to the CommonJS "module.exports" for node compatibility.
+  isNodeMode || !mod || !mod.__esModule ? __defProp(target, "default", { value: mod, enumerable: true }) : target,
+  mod
+));
+var __toCommonJS = (mod) => __copyProps(__defProp({}, "__esModule", { value: true }), mod);
+
+// hub-lib:x:\dev\raidtech edge\.claude\worktrees\flaresync\apps\hub\src\i18n.ts
+var require_i18n = __commonJS({
+  "hub-lib:x:\\dev\\raidtech edge\\.claude\\worktrees\\flaresync\\apps\\hub\\src\\i18n.ts"(exports2, module2) {
+    module2.exports = globalThis.RaidtechEdgeHub.i18n;
+  }
+});
+
+// hub-lib:x:\dev\raidtech edge\.claude\worktrees\flaresync\apps\hub\src\module.ts
+var require_module = __commonJS({
+  "hub-lib:x:\\dev\\raidtech edge\\.claude\\worktrees\\flaresync\\apps\\hub\\src\\module.ts"(exports2, module2) {
+    module2.exports = globalThis.RaidtechEdgeHub.module;
+  }
+});
+
+// modules/flaresync/hub.ts
+var hub_exports = {};
+__export(hub_exports, {
+  SCOPES: () => SCOPES,
+  default: () => createFlareSyncModule
+});
+module.exports = __toCommonJS(hub_exports);
+var import_node_child_process = require("node:child_process");
+var import_node_fs = __toESM(require("node:fs"), 1);
+var import_node_path = __toESM(require("node:path"), 1);
+var import_i18n2 = __toESM(require_i18n(), 1);
+var import_module = __toESM(require_module(), 1);
+
+// modules/flaresync/api.ts
+var import_i18n = __toESM(require_i18n(), 1);
+var API_BASE = "https://arctracker.io";
+var UA = "RaidtechEdge-FlareSync/1.0";
+var HOUR = 36e5;
+var APP_PREFIX = "arc_k1_";
+var USER_PREFIX = "arc_u1_";
+function cleanKey(v) {
+  if (typeof v !== "string") return "";
+  let s = v.trim();
+  for (let prev = ""; prev !== s; ) {
+    prev = s;
+    s = s.replace(/^["'`“”‘’\s]+|["'`“”‘’\s]+$/g, "");
+  }
+  return s;
+}
+function parseKeys(raw) {
+  const text2 = raw.replace(/^﻿/, "").trim();
+  if (!text2) return { setup: "keys-missing" };
+  let v;
+  try {
+    v = JSON.parse(text2);
+  } catch {
+    return { setup: "keys-invalid", detail: { en: "keys.json is not valid JSON: keep the quotes and commas of the template.", fr: "keys.json n'est pas du JSON valide : garde les guillemets et les virgules du mod\xE8le." } };
+  }
+  if (!v || typeof v !== "object" || Array.isArray(v))
+    return { setup: "keys-invalid", detail: { en: 'keys.json must look like { "appKey": "\u2026", "userKey": "\u2026" }.', fr: 'keys.json doit ressembler \xE0 { "appKey": "\u2026", "userKey": "\u2026" }.' } };
+  const o = v;
+  const appKey = cleanKey(o.appKey);
+  const userKey = cleanKey(o.userKey);
+  if (!appKey && !userKey) return { setup: "keys-missing" };
+  if (!appKey) return { setup: "keys-missing", detail: { en: `The app key (${APP_PREFIX}\u2026) is missing.`, fr: `La cl\xE9 d'application (${APP_PREFIX}\u2026) manque.` } };
+  if (!userKey) return { setup: "keys-missing", detail: { en: `Your personal key (${USER_PREFIX}\u2026) is missing.`, fr: `Ta cl\xE9 personnelle (${USER_PREFIX}\u2026) manque.` } };
+  if (appKey.startsWith(USER_PREFIX) && userKey.startsWith(APP_PREFIX))
+    return { setup: "keys-invalid", detail: { en: "The two keys are swapped: appKey takes arc_k1_\u2026, userKey takes arc_u1_\u2026.", fr: "Les deux cl\xE9s sont invers\xE9es : appKey prend arc_k1_\u2026, userKey prend arc_u1_\u2026." } };
+  if (!appKey.startsWith(APP_PREFIX))
+    return { setup: "keys-invalid", detail: { en: `appKey must start with ${APP_PREFIX} (your app's key from the Developer Dashboard).`, fr: `appKey doit commencer par ${APP_PREFIX} (la cl\xE9 de ton app, Developer Dashboard).` } };
+  if (!userKey.startsWith(USER_PREFIX))
+    return { setup: "keys-invalid", detail: { en: `userKey must start with ${USER_PREFIX} (Settings \u2192 Developer access).`, fr: `userKey doit commencer par ${USER_PREFIX} (Settings \u2192 Developer access).` } };
+  if (/\s/.test(appKey) || /\s/.test(userKey))
+    return { setup: "keys-invalid", detail: { en: "A key contains spaces: copy it again.", fr: "Une cl\xE9 contient des espaces : copie-la de nouveau." } };
+  return { keys: { appKey, userKey }, setup: "ok" };
+}
+var ApiError = class extends Error {
+  kind;
+  status;
+  /** Scopes named by a 403. */
+  scopes;
+  /** Rate limited until then (ms). */
+  retryAt;
+  constructor(kind, message, extra = {}) {
+    super(message);
+    this.name = "ApiError";
+    this.kind = kind;
+    this.status = extra.status;
+    this.scopes = extra.scopes ?? [];
+    this.retryAt = extra.retryAt;
+  }
+};
+function resetAt(h, now) {
+  const reset = Number(h.get("x-ratelimit-reset") ?? NaN);
+  let at;
+  if (Number.isFinite(reset) && reset > 0) at = reset > 1e12 ? reset : reset > 1e9 ? reset * 1e3 : now + reset * 1e3;
+  else {
+    const ra = h.get("retry-after");
+    if (ra) {
+      const s = Number(ra);
+      at = Number.isFinite(s) ? now + s * 1e3 : Date.parse(ra);
+    }
+  }
+  if (at === void 0 || !Number.isFinite(at)) return void 0;
+  return Math.min(Math.max(at, now), now + 2 * HOUR);
+}
+var unreachable = (err) => new ApiError("unreachable", err instanceof Error && err.name === "TimeoutError" ? (0, import_i18n.tr)("ArcTracker is not responding", "ArcTracker ne r\xE9pond pas") : (0, import_i18n.tr)("ArcTracker is unreachable", "ArcTracker est injoignable"));
+async function errorOf(res) {
+  try {
+    const b = await res.json();
+    return { code: typeof b?.error?.code === "string" ? b.error.code : "", message: typeof b?.error?.message === "string" ? b.error.message : "" };
+  } catch {
+    return { code: "", message: "" };
+  }
+}
+function createApi(opts) {
+  const base = opts.base ?? API_BASE;
+  const timeout = opts.timeoutMs ?? 2e4;
+  let limitedUntil;
+  const sent = [];
+  const get = (path2, headers) => opts.fetch(base + path2, { headers: { Accept: "application/json", "User-Agent": UA, ...headers }, signal: AbortSignal.timeout(timeout) });
+  const prune = () => {
+    const from = opts.now() - HOUR;
+    while (sent.length && sent[0] <= from) sent.shift();
+  };
+  return {
+    async getPublic(path2) {
+      let res;
+      try {
+        res = await get(path2, {});
+      } catch (err) {
+        throw unreachable(err);
+      }
+      if (!res.ok) throw new ApiError("http", (0, import_i18n.tr)(`ArcTracker answered ${res.status}`, `ArcTracker a r\xE9pondu ${res.status}`), { status: res.status });
+      try {
+        return await res.json();
+      } catch {
+        throw new ApiError("http", (0, import_i18n.tr)("ArcTracker: unexpected answer", "ArcTracker : r\xE9ponse inattendue"), { status: res.status });
+      }
+    },
+    async getUser(path2) {
+      const keys = opts.keys();
+      if (!keys) throw new ApiError("user-key-rejected", (0, import_i18n.tr)("No keys", "Pas de cl\xE9s"));
+      const now = opts.now();
+      if (limitedUntil !== void 0 && limitedUntil > now)
+        throw new ApiError("rate-limited", (0, import_i18n.tr)("ArcTracker rate limit reached", "Limite de requ\xEAtes ArcTracker atteinte"), { retryAt: limitedUntil });
+      sent.push(now);
+      let res;
+      try {
+        res = await get(path2, { "X-App-Key": keys.appKey, Authorization: `Bearer ${keys.userKey}` });
+      } catch (err) {
+        throw unreachable(err);
+      }
+      const after = opts.now();
+      if (res.status === 429) {
+        limitedUntil = resetAt(res.headers, after) ?? after + 15 * 6e4;
+        throw new ApiError("rate-limited", (0, import_i18n.tr)("ArcTracker rate limit reached", "Limite de requ\xEAtes ArcTracker atteinte"), { status: 429, retryAt: limitedUntil });
+      }
+      if (res.headers.get("x-ratelimit-remaining") === "0") limitedUntil = resetAt(res.headers, after) ?? after + 15 * 6e4;
+      if (res.status === 404) return null;
+      if (res.status === 401) {
+        const e = await errorOf(res);
+        const said = `${e.code} ${e.message}`;
+        const kind = /user|personal|bearer/i.test(said) ? "user-key-rejected" : /app/i.test(said) ? "app-key-rejected" : "user-key-rejected";
+        throw new ApiError(kind, e.message || `HTTP 401`, { status: 401 });
+      }
+      if (res.status === 403) {
+        const e = await errorOf(res);
+        const scopes = [...new Set(e.message.match(/\b[a-z_]+:(?:read|write)\b/g) ?? [])];
+        if (!scopes.length && /suspend|app key|app_key|INVALID_APP/i.test(`${e.code} ${e.message}`))
+          throw new ApiError("app-key-rejected", e.message || "HTTP 403", { status: 403 });
+        throw new ApiError("scope-missing", e.message || "HTTP 403", { status: 403, scopes });
+      }
+      if (!res.ok) throw new ApiError("http", (0, import_i18n.tr)(`ArcTracker answered ${res.status}`, `ArcTracker a r\xE9pondu ${res.status}`), { status: res.status });
+      let body;
+      try {
+        body = await res.json();
+      } catch {
+        throw new ApiError("http", (0, import_i18n.tr)("ArcTracker: unexpected answer", "ArcTracker : r\xE9ponse inattendue"), { status: res.status });
+      }
+      const b = body && typeof body === "object" && !Array.isArray(body) ? body : void 0;
+      return b && "data" in b ? { data: b.data, meta: b.meta } : { data: body, meta: void 0 };
+    },
+    retryAt() {
+      return limitedUntil !== void 0 && limitedUntil > opts.now() ? limitedUntil : void 0;
+    },
+    budgetFreeAt(budget, need) {
+      prune();
+      const over = sent.length + need - budget;
+      return over > 0 ? sent[over - 1] + HOUR : void 0;
+    }
+  };
+}
+
+// modules/flaresync/types.ts
+var FLARE_ID = "flaresync";
+var SCOPES = ["profile:read", "stash:read", "loadout:read", "quests:read", "hideout:read", "projects:read", "rounds:read"];
+
+// modules/flaresync/compute.ts
+function itemRef(pub, id) {
+  const it = pub.items.get(id);
+  if (!it) return { id, name: { en: id } };
+  const r = { id, name: it.name };
+  if (it.rarity !== void 0) r.rarity = it.rarity;
+  if (it.image) r.img = `/m/${FLARE_ID}/img/${encodeURIComponent(id)}`;
+  return r;
+}
+var ref = itemRef;
+function haveMap(user) {
+  const have = /* @__PURE__ */ new Map();
+  for (const e of [...user.stash, ...user.overflow ?? [], ...user.loadout]) have.set(e.itemId, (have.get(e.itemId) ?? 0) + e.qty);
+  return have;
+}
+function neededItems(pub, user) {
+  const have = haveMap(user);
+  const byId = /* @__PURE__ */ new Map();
+  const add = (req, reason) => {
+    if (req.qty <= 0) return;
+    let n = byId.get(req.itemId);
+    if (!n) {
+      n = { ...ref(pub, req.itemId), need: 0, have: have.get(req.itemId) ?? 0, reasons: [] };
+      byId.set(req.itemId, n);
+    }
+    n.need += req.qty;
+    n.reasons.push({ ...reason, qty: req.qty });
+  };
+  const known = new Set(pub.quests.map((q) => q.id));
+  for (const q of pub.quests) {
+    if (user.questsDone.has(q.id)) continue;
+    const open = (q.previous ?? []).every((p) => user.questsDone.has(p) || !known.has(p));
+    for (const r of q.requiredItemIds) add(r, { kind: "quest", label: q.name, step: open ? 1 : 2 });
+  }
+  for (const st of pub.hideout) {
+    const cur = user.stations.get(st.id) ?? 0;
+    for (const lv of st.levels) {
+      if (lv.level <= cur) continue;
+      const label = { en: `${st.name.en} ${lv.level}`, ...st.name.fr !== void 0 ? { fr: `${st.name.fr} ${lv.level}` } : {} };
+      for (const r of lv.requirements) add(r, { kind: "workshop", label, step: lv.level - cur });
+    }
+  }
+  for (const pr of pub.projects) {
+    const done = user.projectPhasesDone.get(pr.id) ?? 0;
+    const sub = user.projectSubmitted?.get(pr.id);
+    for (const ph of pr.phases) {
+      if (ph.phase <= done) continue;
+      const label = { en: `${pr.name.en} ${ph.phase}`, ...pr.name.fr !== void 0 ? { fr: `${pr.name.fr} ${ph.phase}` } : {} };
+      const given = sub?.phase === ph.phase ? sub.items : void 0;
+      for (const r of ph.requirements) add({ itemId: r.itemId, qty: r.qty - (given?.get(r.itemId) ?? 0) }, { kind: "project", label, step: ph.phase - done });
+    }
+  }
+  for (const n of byId.values()) n.reasons.sort((a, b) => a.step - b.step || KIND_RANK[a.kind] - KIND_RANK[b.kind]);
+  const needed = [];
+  const owned = [];
+  for (const n of byId.values()) (n.need <= n.have ? owned : needed).push(n);
+  return { needed, owned };
+}
+function verdicts(pub, user, needs) {
+  const required = /* @__PURE__ */ new Map();
+  for (const n of [...needs.needed, ...needs.owned]) if (n.need > 0) required.set(n.id, n.need);
+  const qty = haveMap(user);
+  const out = [];
+  for (const [id, q] of qty) {
+    const it = pub.items.get(id);
+    if (!it || q <= 0) continue;
+    let materials = 0;
+    for (const [mat, n] of Object.entries(it.recyclesInto ?? {})) materials += n * (pub.items.get(mat)?.value ?? 0);
+    const need = required.get(id);
+    const kind = need !== void 0 ? "keep" : it.value >= materials ? "sell" : "recycle";
+    const v = { ...ref(pub, id), kind, qty: q, sell: it.value, materials, stackValue: q * it.value };
+    if (need !== void 0 && q > need) v.spare = q - need;
+    out.push(v);
+  }
+  return out.sort((a, b) => b.stackValue - a.stackValue);
+}
+var KIND_RANK = { quest: 0, workshop: 1, project: 2 };
+function newestRaid(raids) {
+  let best;
+  for (const r of raids) if (!best || r.at > best.at) best = r;
+  return best;
+}
+function popupsBetween(prev, next) {
+  if (!prev) return [];
+  const out = [];
+  const before = new Map(prev.quests.map((q) => [q.id, q]));
+  for (const q of next.quests) {
+    const p = before.get(q.id);
+    if (!p) continue;
+    if (q.done > p.done) {
+      out.push({
+        key: `quest-step:${q.id}:${q.done}`,
+        kind: "quest-step",
+        text: { en: `${q.name.en}: ${q.done}/${q.total}`, fr: `${q.name.fr ?? q.name.en} : ${q.done}/${q.total}` }
+      });
+    }
+    if (q.ready && !p.ready) {
+      out.push({
+        key: `quest-ready:${q.id}`,
+        kind: "quest-ready",
+        text: { en: `${q.name.en}: ready to turn in`, fr: `${q.name.fr ?? q.name.en} : pr\xEAte \xE0 rendre` }
+      });
+    }
+  }
+  const lv = new Map(prev.stations.map((s) => [s.id, s.level]));
+  for (const s of next.stations) {
+    const p = lv.get(s.id);
+    if (p !== void 0 && s.level > p) {
+      out.push({
+        key: `station:${s.id}:${s.level}`,
+        kind: "station",
+        text: { en: `${s.name.en} level ${s.level}`, fr: `${s.name.fr ?? s.name.en} niveau ${s.level}` }
+      });
+    }
+  }
+  const was = newestRaid(prev.raids);
+  const now = newestRaid(next.raids);
+  if (now && now.id !== was?.id) {
+    const where = now.mapLabel ?? now.map;
+    out.push({
+      key: `raid:${now.id}`,
+      kind: "raid",
+      map: now.map,
+      ...now.mapLabel ? { mapLabel: now.mapLabel } : {},
+      text: { en: `New raid on ${where}`, fr: `Nouveau raid sur ${where}` }
+    });
+  }
+  return out;
+}
+
+// modules/flaresync/normalize.ts
+var isObj = (v) => !!v && typeof v === "object" && !Array.isArray(v);
+var str = (v, max = 200) => typeof v === "string" && v.trim() ? v.trim().slice(0, max) : typeof v === "number" && Number.isFinite(v) ? String(v) : void 0;
+var num = (v) => {
+  const n = typeof v === "string" && v.trim() ? Number(v) : v;
+  return typeof n === "number" && Number.isFinite(n) ? n : void 0;
+};
+function pick(o, keys) {
+  for (const k of keys) if (o[k] !== void 0 && o[k] !== null) return o[k];
+  return void 0;
+}
+function text(v) {
+  if (typeof v === "string") return v.trim() ? { en: v.trim() } : void 0;
+  if (!isObj(v)) return void 0;
+  const en = str(v.en) ?? Object.values(v).map((x) => str(x)).find(Boolean);
+  if (!en) return void 0;
+  const fr = str(v.fr);
+  return fr ? { en, fr } : { en };
+}
+function entries(v) {
+  if (Array.isArray(v)) return v.map((x) => [void 0, x]);
+  if (isObj(v)) return Object.entries(v);
+  return [];
+}
+var values = (v) => entries(v).map(([, x]) => x);
+function section(v, keys) {
+  if (Array.isArray(v)) return v;
+  if (!isObj(v)) return void 0;
+  for (const k of keys) if (v[k] !== void 0 && v[k] !== null) return v[k];
+  if (v.data !== void 0) return section(v.data, keys);
+  return void 0;
+}
+var key = (s) => s.toLowerCase().replace(/[^a-z0-9]/g, "");
+function reqs(v) {
+  const out = [];
+  for (const r of values(v)) {
+    if (!isObj(r)) continue;
+    const itemId = str(pick(r, ["itemId", "item_id", "id"]));
+    const qty = num(pick(r, ["quantity", "qty", "amount", "count"])) ?? 1;
+    if (itemId && qty > 0) out.push({ itemId, qty });
+  }
+  return out;
+}
+var IMAGE_HOST = "cdn.arctracker.io";
+function imageUrl(v) {
+  const s = str(v, 500);
+  if (!s) return void 0;
+  try {
+    const u = new URL(s);
+    return u.protocol === "https:" && u.hostname === IMAGE_HOST ? u.href : void 0;
+  } catch {
+    return void 0;
+  }
+}
+function time(v) {
+  const n = num(v);
+  if (n !== void 0) return n > 1e12 ? n : n > 0 ? n * 1e3 : void 0;
+  if (typeof v === "string") {
+    const t = Date.parse(v);
+    return Number.isFinite(t) ? t : void 0;
+  }
+  return void 0;
+}
+function toPublicData(raw) {
+  const items = /* @__PURE__ */ new Map();
+  for (const v of values(section(raw.items, ["items"]))) {
+    if (!isObj(v)) continue;
+    const id = str(v.id);
+    const name = text(v.name);
+    if (!id || !name) continue;
+    const it = { id, name, value: Math.max(0, num(v.value) ?? 0) };
+    const rarity = str(v.rarity, 40);
+    if (rarity) it.rarity = rarity;
+    if (isObj(v.recyclesInto)) {
+      const rec = {};
+      for (const [m, q] of Object.entries(v.recyclesInto)) {
+        const n = num(q);
+        if (n !== void 0 && n > 0) rec[m] = n;
+      }
+      if (Object.keys(rec).length) it.recyclesInto = rec;
+    }
+    const image = imageUrl(pick(v, ["imageFilename", "image", "imageUrl"]));
+    if (image) it.image = image;
+    items.set(id, it);
+  }
+  const quests = [];
+  for (const v of values(section(raw.quests, ["quests"]))) {
+    if (!isObj(v)) continue;
+    const id = str(v.id);
+    const name = text(v.name);
+    if (!id || !name) continue;
+    const map = Array.isArray(v.map) ? str(v.map[0]) : str(v.map);
+    const q = {
+      id,
+      name,
+      trader: str(v.trader, 60) ?? "",
+      xp: num(v.xp) ?? 0,
+      objectives: values(v.objectives).map(text).filter((t) => !!t),
+      requiredItemIds: reqs(v.requiredItemIds),
+      rewards: reqs(v.rewardItemIds ?? v.rewards)
+    };
+    if (map) q.map = map;
+    const slug = str(v.slug);
+    if (slug) q.slug = slug;
+    if (Array.isArray(v.previousQuestIds)) q.previous = v.previousQuestIds.map((x) => str(x)).filter((x) => !!x);
+    quests.push(q);
+  }
+  const hideout = [];
+  for (const v of values(section(raw.hideout, ["hideoutModules", "modules", "hideout"]))) {
+    if (!isObj(v)) continue;
+    const id = str(v.id);
+    const name = text(v.name);
+    if (!id || !name) continue;
+    const levels = [];
+    for (const l of values(v.levels)) {
+      if (!isObj(l)) continue;
+      const level = num(l.level);
+      if (level !== void 0 && level >= 1) levels.push({ level, requirements: reqs(l.requirementItemIds ?? l.requirements) });
+    }
+    if (levels.length) hideout.push({ id, name, levels: levels.sort((a, b) => a.level - b.level) });
+  }
+  const projects = [];
+  for (const v of values(section(raw.projects, ["projects"]))) {
+    if (!isObj(v) || v.disabled === true) continue;
+    const id = str(v.id);
+    const name = text(v.name);
+    if (!id || !name) continue;
+    const phases = [];
+    for (const p of values(v.phases)) {
+      if (!isObj(p)) continue;
+      const phase = num(p.phase);
+      if (phase !== void 0 && phase >= 1) phases.push({ phase, requirements: reqs(p.requirementItemIds ?? p.requirements) });
+    }
+    const pr = { id, name, phases: phases.sort((a, b) => a.phase - b.phase) };
+    const s = time(v.startDate);
+    const e = time(v.endDate);
+    if (s !== void 0) pr.startsAt = s;
+    if (e !== void 0) pr.endsAt = e;
+    projects.push(pr);
+  }
+  return { items, quests, hideout, projects };
+}
+var toCache = (p, fetchedAt) => ({ fetchedAt, items: [...p.items.values()], quests: p.quests, hideout: p.hideout, projects: p.projects });
+function fromCache(c) {
+  if (!isObj(c) || !Array.isArray(c.items) || !Array.isArray(c.quests) || !Array.isArray(c.hideout) || !Array.isArray(c.projects)) return void 0;
+  const fetchedAt = num(c.fetchedAt);
+  if (fetchedAt === void 0) return void 0;
+  const items = /* @__PURE__ */ new Map();
+  for (const i of c.items) if (isObj(i) && typeof i.id === "string") items.set(i.id, i);
+  return { pub: { items, quests: c.quests, hideout: c.hideout, projects: c.projects }, fetchedAt };
+}
+function resolver(ids) {
+  const m = /* @__PURE__ */ new Map();
+  for (const [id, alt] of ids) {
+    for (const s of [id, alt]) if (s) {
+      m.set(s, id);
+      m.set(key(s), id);
+    }
+  }
+  return (v) => m.get(v) ?? m.get(key(v)) ?? v;
+}
+var hasContent = (v) => Array.isArray(v) ? v.some(hasContent) : isObj(v) ? Object.values(v).some(hasContent) : v !== void 0 && v !== null;
+var outline = (v) => isObj(v) ? `{${Object.keys(v).slice(0, 12).join(", ")}}` : Array.isArray(v) ? `[${v.length}]` : typeof v;
+var ITEM_ID_KEYS = ["itemId", "item_id", "gameId", "game_id"];
+var QTY_KEYS = ["quantity", "qty", "amount", "count", "stack", "stackCount"];
+function stashOf(v, itemOf, known) {
+  const out = [];
+  for (const e of values(section(v, ["items", "stash", "slots", "inventory"]))) {
+    if (!isObj(e)) continue;
+    let id = str(pick(e, ITEM_ID_KEYS)) ?? (isObj(e.item) ? str(pick(e.item, ["id", ...ITEM_ID_KEYS])) : void 0);
+    if (!id) {
+      const plain = str(e.id);
+      if (plain && known(itemOf(plain))) id = plain;
+    }
+    if (!id) continue;
+    const qty = num(pick(e, QTY_KEYS)) ?? 1;
+    if (qty > 0) out.push({ itemId: itemOf(id), qty });
+  }
+  return out;
+}
+var ITEM_INFO_KEYS = /* @__PURE__ */ new Set(["item", "name", "description", "recipe", "recyclesInto", "salvagesInto", "repairCost", "upgradeCost", "craftCost", "effects", "mechanics", "research", "vendors", "foundIn", "compatibleWith", "upgrades", "upgradesTo", "repairMaterials"]);
+function loadoutOf(v, itemOf, known) {
+  const out = [];
+  const walk = (x, depth) => {
+    if (depth > 6) return;
+    if (Array.isArray(x)) {
+      for (const y of x) walk(y, depth + 1);
+      return;
+    }
+    if (!isObj(x)) return;
+    let id = str(pick(x, ITEM_ID_KEYS)) ?? (isObj(x.item) ? str(pick(x.item, ["id", ...ITEM_ID_KEYS])) : void 0);
+    if (!id) {
+      const plain = str(x.id);
+      if (plain && known(itemOf(plain))) id = plain;
+    }
+    if (id) {
+      const qty = num(pick(x, QTY_KEYS)) ?? 1;
+      if (qty > 0) out.push({ itemId: itemOf(id), qty });
+    }
+    for (const [k, y] of Object.entries(x)) if (!ITEM_INFO_KEYS.has(k) && typeof y === "object") walk(y, depth + 1);
+  };
+  walk(v, 0);
+  return out;
+}
+var DONE_RE = /^(complete|completed|done|finished|turned.?in|handed.?in)$/i;
+function count(v) {
+  if (Array.isArray(v)) return v.length;
+  return num(v);
+}
+function questsOf(v, questOf) {
+  const done = /* @__PURE__ */ new Set();
+  const progress = /* @__PURE__ */ new Map();
+  const d = isObj(v) && isObj(v.data) ? v.data : v;
+  if (isObj(d)) for (const k of ["completed", "completedQuests", "completedQuestIds", "done"]) {
+    if (Array.isArray(d[k])) for (const x of d[k]) {
+      const id = str(x) ?? (isObj(x) ? str(pick(x, ["questId", "quest_id", "id", "slug"])) : void 0);
+      if (id) done.add(questOf(id));
+    }
+  }
+  const list = section(d, ["quests", "progress", "items", "inProgress"]);
+  for (const [k, e] of entries(list)) {
+    if (e === true && k) {
+      done.add(questOf(k));
+      continue;
+    }
+    if (!isObj(e)) continue;
+    const raw = str(pick(e, ["questId", "quest_id", "id", "slug"])) ?? k;
+    if (!raw) continue;
+    const id = questOf(raw);
+    const status = str(pick(e, ["status", "state"]));
+    if (e.completed === true || e.isCompleted === true || e.done === true || status && DONE_RE.test(status)) {
+      done.add(id);
+      continue;
+    }
+    let n = count(pick(e, ["completedObjectives", "objectivesCompleted", "completedSteps", "stepsCompleted", "objectivesDone", "progress"]));
+    if (n === void 0 && Array.isArray(e.objectives))
+      n = e.objectives.filter((o) => isObj(o) && (o.completed === true || o.done === true || o.isCompleted === true)).length;
+    if (n !== void 0 && n >= 0) progress.set(id, n);
+  }
+  return { done, progress };
+}
+function levelsOf(v, listKeys, idKeys, valueKeys, idOf, current = false) {
+  const out = /* @__PURE__ */ new Map();
+  for (const [k, e] of entries(section(v, listKeys))) {
+    if (typeof e === "number" && k) {
+      out.set(idOf(k), e);
+      continue;
+    }
+    if (!isObj(e)) continue;
+    const raw = str(pick(e, idKeys)) ?? k;
+    if (!raw) continue;
+    let n = count(pick(e, valueKeys));
+    if (n === void 0 && current) {
+      const cur = num(pick(e, ["currentPhase", "current_phase"]));
+      if (cur !== void 0) n = Math.max(0, cur - 1);
+    }
+    if (n === void 0 && Array.isArray(e.phases))
+      n = e.phases.filter((p) => isObj(p) && (p.completed === true || p.done === true || p.isCompleted === true)).length;
+    if (n !== void 0 && n >= 0) out.set(idOf(raw), n);
+  }
+  return out;
+}
+function submittedOf(v, projectOf, itemOf) {
+  const out = /* @__PURE__ */ new Map();
+  for (const [k, e] of entries(section(v, ["projects", "progress"]))) {
+    if (!isObj(e) || !Array.isArray(e.phases)) continue;
+    const raw = str(pick(e, ["projectId", "project_id", "id", "slug"])) ?? k;
+    if (!raw) continue;
+    const open = e.phases.filter((p) => isObj(p) && num(p.phase) !== void 0 && p.completed !== true && p.done !== true && p.isCompleted !== true).sort((a, b) => num(a.phase) - num(b.phase))[0];
+    if (!open) continue;
+    const items = /* @__PURE__ */ new Map();
+    for (const r of values(open.requirements)) {
+      if (!isObj(r)) continue;
+      const itemId = str(pick(r, ["itemId", "item_id", "id"]));
+      const n = num(pick(r, ["submitted", "delivered", "handedIn", "contributed"]));
+      if (itemId && n !== void 0 && n > 0) items.set(itemOf(itemId), (items.get(itemOf(itemId)) ?? 0) + n);
+    }
+    if (items.size) out.set(projectOf(raw), { phase: num(open.phase), items });
+  }
+  return out;
+}
+function syncedOf(raw) {
+  let best;
+  const see = (v) => {
+    const t = typeof v === "string" ? time(v) : void 0;
+    if (t !== void 0 && (best === void 0 || t > best)) best = t;
+  };
+  for (const s of [raw.stash, raw.loadout, raw.rounds]) {
+    if (!isObj(s)) continue;
+    see(s.syncedAt);
+    if (isObj(s.data)) see(s.data.syncedAt);
+  }
+  for (const r of values(section(raw.rounds, ["rounds"]))) if (isObj(r)) see(r.syncedAt);
+  return best;
+}
+function outcomeOf(v) {
+  const s = (str(v) ?? "").toLowerCase();
+  if (/extract|surviv|success|escaped/.test(s)) return "extracted";
+  if (/die|dead|death|kill|knock|fail|lost|downed/.test(s)) return "died";
+  return "unknown";
+}
+function sumOf(v) {
+  if (isObj(v)) {
+    let n = 0;
+    let any = false;
+    for (const x of Object.values(v)) {
+      const y = num(x);
+      if (y !== void 0) {
+        n += y;
+        any = true;
+      }
+    }
+    return any ? n : void 0;
+  }
+  return num(v);
+}
+function toRounds(v, pub) {
+  const itemOf = resolver([...pub.items.keys()].map((id) => [id, void 0]));
+  const out = [];
+  for (const e of values(section(v, ["rounds", "items", "history", "raids"]))) {
+    if (!isObj(e)) continue;
+    const id = str(pick(e, ["id", "roundId", "round_id", "matchId", "match_id"]));
+    if (!id) continue;
+    const m = e.map;
+    const map = (isObj(m) ? str(pick(m, ["slug", "id"])) ?? text(m.name)?.en : str(pick(e, ["map", "mapSlug", "map_slug", "mapId", "mapName"]))) ?? "unknown";
+    const at = time(pick(e, ["roundEndedAt", "endedAt", "ended_at", "finishedAt", "startedAt", "started_at", "createdAt", "created_at", "date", "timestamp", "playedAt"])) ?? 0;
+    const row = { id, map, at, outcome: outcomeOf(pick(e, ["outcome", "result", "status"])), loot: [] };
+    const mapLabel = str(e.mapName, 60) ?? (isObj(m) ? text(m.name)?.en : void 0);
+    if (mapLabel && mapLabel !== map) row.mapLabel = mapLabel;
+    const killer = pick(e, ["killedBy", "killed_by", "killer"]);
+    const killedBy = isObj(killer) ? str(pick(killer, ["name", "displayName", "type"])) ?? text(killer.name)?.en : str(killer);
+    if (killedBy) row.killedBy = killedBy;
+    const ms = num(pick(e, ["durationMs", "duration_ms"]));
+    const nums = [
+      ["durationS", ms !== void 0 ? ms / 1e3 : pick(e, ["durationS", "durationSeconds", "duration_s", "duration"])],
+      // Profit: what the raid earned net of what was brought in; value: what was brought back out.
+      ["profit", pick(e, ["netValue", "profit", "netProfit", "net_profit", "net"])],
+      ["value", pick(e, ["valueExtracted", "value", "lootValue", "loot_value", "totalValue", "extractedValue"])],
+      ["xp", pick(e, ["xp", "xpGained", "xp_gained", "experience"])],
+      ["kills", sumOf(pick(e, ["kills", "killCount", "kill_count"]))],
+      ["arcKills", pick(e, ["arcKills", "arc_kills"])],
+      ["playerKills", pick(e, ["playerKills", "player_kills"])],
+      ["damage", sumOf(pick(e, ["damage", "damageDealt", "damage_dealt", "totalDamage"]))]
+    ];
+    for (const [k, x] of nums) {
+      const n = num(x);
+      if (n !== void 0) row[k] = n;
+    }
+    const lootRaw = pick(e, ["loot", "lootedItems", "looted_items", "items"]);
+    const lootList = isObj(lootRaw) && lootRaw.items !== void 0 ? lootRaw.items : lootRaw;
+    for (const l of values(lootList)) {
+      if (!isObj(l)) continue;
+      const lid = str(pick(l, [...ITEM_ID_KEYS, "id"])) ?? (isObj(l.item) ? str(pick(l.item, ["id", ...ITEM_ID_KEYS])) : void 0);
+      const qty = num(pick(l, QTY_KEYS)) ?? 1;
+      if (lid && qty > 0) row.loot.push({ ...itemRef(pub, itemOf(lid)), qty });
+    }
+    out.push(row);
+  }
+  return out;
+}
+function profileOf(v) {
+  if (!isObj(v)) return void 0;
+  const p = isObj(v.user) ? v.user : isObj(v.profile) ? v.profile : v;
+  const name = str(pick(p, ["username", "displayName", "display_name", "name", "embarkName", "embark_name"]), 60);
+  const level = num(pick(p, ["level", "playerLevel", "player_level"]));
+  if (!name && level === void 0) return void 0;
+  return { name: name ?? "", level: level ?? 0 };
+}
+function toUserData(raw, pub, warn = () => {
+}) {
+  const itemOf = resolver([...pub.items.keys()].map((id) => [id, void 0]));
+  const known = (id) => pub.items.has(id);
+  const questOf = resolver(pub.quests.map((q2) => [q2.id, q2.slug]));
+  const stationOf = resolver(pub.hideout.map((s) => [s.id, void 0]));
+  const projectOf = resolver(pub.projects.map((p) => [p.id, void 0]));
+  const guard = (name, v, read, empty) => {
+    let t;
+    try {
+      t = read();
+    } catch (err) {
+      warn(`${name}: could not read it (${err instanceof Error ? err.message : String(err)})`);
+      return void 0;
+    }
+    if (empty(t) && hasContent(v)) warn(`${name}: unexpected shape ${outline(isObj(v) && v.data !== void 0 ? v.data : v)}, nothing read`);
+    return t;
+  };
+  const stash = guard("stash", raw.stash, () => stashOf(raw.stash, itemOf, known), (t) => t.length === 0) ?? [];
+  const overflowRaw = isObj(raw.stash) ? raw.stash.overflow ?? (isObj(raw.stash.data) ? raw.stash.data.overflow : void 0) : void 0;
+  const overflow = Array.isArray(overflowRaw) ? guard("stash overflow", void 0, () => stashOf(overflowRaw, itemOf, known), () => false) ?? [] : [];
+  const loadout = guard("loadout", raw.loadout, () => loadoutOf(raw.loadout, itemOf, known), (t) => t.length === 0) ?? [];
+  const q = guard("quests", raw.quests, () => questsOf(raw.quests, questOf), (t) => t.done.size === 0 && t.progress.size === 0) ?? { done: /* @__PURE__ */ new Set(), progress: /* @__PURE__ */ new Map() };
+  const stations = guard("hideout", raw.hideout, () => levelsOf(raw.hideout, ["modules", "hideoutModules", "hideout", "stations", "levels"], ["moduleId", "module_id", "stationId", "station_id", "id", "slug"], ["level", "currentLevel", "current_level", "upgradeLevel"], stationOf), (t) => t.size === 0) ?? /* @__PURE__ */ new Map();
+  const projectPhasesDone = guard("projects", raw.projects, () => levelsOf(raw.projects, ["projects", "progress"], ["projectId", "project_id", "id", "slug"], ["completedPhases", "phasesCompleted", "phases_completed", "completed_phases", "phasesDone"], projectOf, true), (t) => t.size === 0) ?? /* @__PURE__ */ new Map();
+  const projectSubmitted = guard("project submissions", void 0, () => submittedOf(raw.projects, projectOf, itemOf), () => false) ?? /* @__PURE__ */ new Map();
+  const rounds = guard("rounds", raw.rounds, () => toRounds(raw.rounds, pub), (t) => t.length === 0) ?? [];
+  const profile = guard("profile", raw.profile, () => profileOf(raw.profile), (t) => t === void 0);
+  const syncedAt = guard("syncedAt", void 0, () => syncedOf(raw), () => false);
+  const user = { stash, loadout, questsDone: q.done, questProgress: q.progress, stations, projectPhasesDone, rounds };
+  if (overflow.length) user.overflow = overflow;
+  if (projectSubmitted.size) user.projectSubmitted = projectSubmitted;
+  if (syncedAt !== void 0) user.syncedAt = syncedAt;
+  return profile ? { user, profile } : { user };
+}
+
+// modules/flaresync/hub.ts
+var MIN = 6e4;
+var HOUR2 = 60 * MIN;
+var REFRESH_MS = 10 * MIN;
+var STALE_MS = 2 * MIN;
+var ERROR_RETRY_MS = 5 * MIN;
+var PUBLIC_MS = 24 * HOUR2;
+var MATCH_RETRIES = [1, 2, 3, 5].map((m) => m * MIN);
+var HOURLY_BUDGET = 50;
+var FULL_REFRESH = 8;
+var MAX_RAIDS = 50;
+var IMG_MAX = 2 * 1024 * 1024;
+var UA2 = "RaidtechEdge-FlareSync/1.0";
+var USER_CALLS = [
+  ["profile", "/api/v2/user/profile", "profile:read"],
+  ["stash", "/api/v2/user/stash?page=1&per_page=500", "stash:read"],
+  ["loadout", "/api/v2/user/loadout", "loadout:read"],
+  ["quests", "/api/v2/user/quests", "quests:read"],
+  ["hideout", "/api/v2/user/hideout", "hideout:read"],
+  ["projects", "/api/v2/user/projects", "projects:read"],
+  ["rounds", `/api/v2/user/rounds?limit=${MAX_RAIDS}`, "rounds:read"]
+];
+var PUBLIC_CALLS = { items: "/api/items", quests: "/api/quests", hideout: "/api/hideout", projects: "/api/projects" };
+var emptyState = (setup) => ({
+  setup,
+  needed: [],
+  owned: [],
+  verdicts: [],
+  quests: [],
+  completedQuests: 0,
+  raids: [],
+  stations: [],
+  popups: []
+});
+var defaultTimers = {
+  set(fn, ms) {
+    const t = setTimeout(fn, ms);
+    t.unref?.();
+    return t;
+  },
+  clear: (h) => clearTimeout(h)
+};
+var openInNotepad = (file) => {
+  (0, import_node_child_process.spawn)("notepad.exe", [file], { detached: true, stdio: "ignore" }).unref();
+};
+var hhmm = (t) => {
+  const d = new Date(t);
+  return `${String(d.getHours()).padStart(2, "0")}:${String(d.getMinutes()).padStart(2, "0")}`;
+};
+var errText = (err) => err instanceof Error ? err.message : String(err);
+var shownError = (err) => err instanceof ApiError && (err.kind === "http" || err.kind === "unreachable" || err.kind === "rate-limited") ? err.message : (0, import_i18n2.tr)("unexpected error, see the hub log", "erreur inattendue, voir le journal du hub");
+function keysTemplate() {
+  return JSON.stringify({
+    appKey: "",
+    userKey: "",
+    _help: (0, import_i18n2.tr)(
+      `appKey: on arctracker.io, Developer apps \u2192 "Register app", then copy the app key (arc_k1_\u2026). userKey: Settings \u2192 Developer access \u2192 "Create an API key" with the scopes ${SCOPES.join(" ")}, then copy it (arc_u1_\u2026). Paste each between the quotes and save: FlareSync reads this file at once.`,
+      `appKey : sur arctracker.io, Developer apps \u2192 \xAB Register app \xBB, puis copie la cl\xE9 de l'app (arc_k1_\u2026). userKey : Settings \u2192 Developer access \u2192 \xAB Create an API key \xBB avec les droits ${SCOPES.join(" ")}, puis copie-la (arc_u1_\u2026). Colle chacune entre les guillemets et enregistre : FlareSync relit ce fichier tout de suite.`
+    )
+  }, null, 2) + "\n";
+}
+function setupText(kind, scopes = []) {
+  switch (kind) {
+    case "app-key-rejected":
+      return { en: "ArcTracker refused the app key (appKey, arc_k1_\u2026): check it on the Developer Dashboard.", fr: "ArcTracker a refus\xE9 la cl\xE9 de l'app (appKey, arc_k1_\u2026) : v\xE9rifie-la sur le Developer Dashboard." };
+    case "user-key-rejected":
+      return { en: "ArcTracker refused your personal key (userKey, arc_u1_\u2026): create a new one in Settings \u2192 Developer access.", fr: "ArcTracker a refus\xE9 ta cl\xE9 personnelle (userKey, arc_u1_\u2026) : cr\xE9es-en une dans Settings \u2192 Developer access." };
+    case "scope-missing":
+      return { en: `Your personal key lacks: ${scopes.join(", ")}. Create a key with every scope.`, fr: `Il manque \xE0 ta cl\xE9 personnelle : ${scopes.join(", ")}. Cr\xE9e une cl\xE9 avec tous les droits.` };
+    default:
+      return void 0;
+  }
+}
+function readText(file) {
+  try {
+    return import_node_fs.default.readFileSync(file, "utf8");
+  } catch {
+    return void 0;
+  }
+}
+function writeJson(file, value) {
+  import_node_fs.default.mkdirSync(import_node_path.default.dirname(file), { recursive: true });
+  const tmp = `${file}.tmp`;
+  import_node_fs.default.writeFileSync(tmp, JSON.stringify(value));
+  import_node_fs.default.renameSync(tmp, file);
+}
+var newest = (s) => s.raids.reduce((b, r) => !b || r.at > b.at ? r : b, void 0);
+function buildState(pub, raw, now, warn) {
+  const { user, profile } = toUserData(raw, pub, warn);
+  const live = { ...pub, projects: pub.projects.filter((p) => (p.startsAt ?? -Infinity) <= now && now < (p.endsAt ?? Infinity)) };
+  const { needed, owned } = neededItems(live, user);
+  const verdictList = verdicts(live, user, { needed, owned });
+  const quests = [];
+  const known = new Set(pub.quests.map((q) => q.id));
+  for (const q of pub.quests) {
+    if (user.questsDone.has(q.id)) continue;
+    const progress = user.questProgress.get(q.id);
+    const unlocked = (q.previous ?? []).every((p) => user.questsDone.has(p) || !known.has(p));
+    if (!unlocked && !progress) continue;
+    const total = q.objectives.length;
+    const done = Math.min(progress ?? 0, total);
+    const row = {
+      id: q.id,
+      name: q.name,
+      trader: q.trader,
+      done,
+      total,
+      xp: q.xp,
+      ready: total > 0 && done >= total,
+      steps: q.objectives.map((text2, i) => ({ text: text2, done: i < done })),
+      rewards: q.rewards.map((r) => ({ ...itemRef(pub, r.itemId), qty: r.qty }))
+    };
+    if (q.map) row.map = q.map;
+    quests.push(row);
+  }
+  quests.sort((a, b) => Number(b.ready) - Number(a.ready) || b.done / (b.total || 1) - a.done / (a.total || 1));
+  const stations = pub.hideout.map((s) => ({
+    id: s.id,
+    name: s.name,
+    level: user.stations.get(s.id) ?? 0,
+    max: Math.max(...s.levels.map((l) => l.level))
+  }));
+  const raids = [...user.rounds].sort((a, b) => b.at - a.at).slice(0, MAX_RAIDS);
+  const withProfit = raids.filter((r) => r.profit !== void 0);
+  const profit = withProfit.reduce((n, r) => n + (r.profit ?? 0), 0);
+  const perMap = {};
+  for (const r of raids) perMap[r.map] = (perMap[r.map] ?? 0) + 1;
+  const stashValue = user.stash.reduce((n, e) => n + e.qty * (pub.items.get(e.itemId)?.value ?? 0), 0);
+  const state = {
+    setup: "ok",
+    fetchedAt: now,
+    counters: {
+      ready: quests.filter((q) => q.ready).length,
+      quests: quests.length,
+      toFind: needed.reduce((n, x) => n + Math.max(0, x.need - x.have), 0),
+      toFindItems: needed.length,
+      stash: user.stash.length,
+      stashValue
+    },
+    needed,
+    owned,
+    verdicts: verdictList,
+    quests,
+    completedQuests: user.questsDone.size,
+    raids,
+    raidSummary: { profit, avgProfit: withProfit.length ? Math.round(profit / withProfit.length) : 0, perMap },
+    stations,
+    popups: []
+  };
+  if (profile) state.profile = profile;
+  if (user.syncedAt !== void 0) state.syncedAt = user.syncedAt;
+  return state;
+}
+function createFlareSyncModule(opts = {}) {
+  const doFetch = opts.fetch ?? ((...a) => fetch(...a));
+  const now = opts.now ?? Date.now;
+  const timers = opts.timers ?? defaultTimers;
+  const openFile = opts.openFile ?? openInNotepad;
+  let ctx;
+  let keys;
+  let keysText = null;
+  let setup = { setup: "keys-missing" };
+  let pub;
+  let pubAt = 0;
+  let state = emptyState("keys-missing");
+  let lastOk;
+  let triedAt = 0;
+  let inflight;
+  let timer;
+  let matchTimers = [];
+  let matchRound;
+  let watcher;
+  let reloadTimer;
+  let stopped = false;
+  const imgFailed = /* @__PURE__ */ new Map();
+  let imgWrites = 0;
+  const api = createApi({ fetch: doFetch, keys: () => keys, now });
+  const file = (name) => import_node_path.default.join(ctx.dir, name);
+  const push = () => ctx.broadcast("state", state);
+  const warned = /* @__PURE__ */ new Set();
+  const warn = (m) => {
+    if (warned.has(m)) return;
+    warned.add(m);
+    ctx.log.warn(m);
+  };
+  const pending = /* @__PURE__ */ new Set();
+  function reloadKeys() {
+    const text2 = readText(file("keys.json"));
+    if (text2 === keysText) return false;
+    keysText = text2;
+    const before = keys;
+    const p = text2 === void 0 ? { setup: "keys-missing" } : parseKeys(text2);
+    keys = p.keys;
+    setup = { setup: p.setup, ...p.detail ? { detail: p.detail } : {} };
+    if (before?.appKey !== keys?.appKey || before?.userKey !== keys?.userKey) lastOk = void 0;
+    if (p.setup !== "ok") ctx.log.info(`keys.json: ${p.setup}${p.detail ? ` (${p.detail.en})` : ""}`);
+    applySetup(setup.setup, setup.detail);
+    return true;
+  }
+  function applySetup(kind, detail, scopes) {
+    const next = { ...state, setup: kind };
+    delete next.setupDetail;
+    delete next.missingScopes;
+    if (detail) next.setupDetail = detail;
+    if (scopes?.length) next.missingScopes = scopes;
+    state = next;
+  }
+  const blockedUntil = (need = FULL_REFRESH) => api.retryAt() ?? api.budgetFreeAt(HOURLY_BUDGET, need);
+  async function ensurePublic() {
+    if (pub && now() - pubAt < PUBLIC_MS) return;
+    try {
+      const [items, quests, hideout, projects] = await Promise.all(Object.values(PUBLIC_CALLS).map((p) => api.getPublic(p)));
+      const next = toPublicData({ items, quests, hideout, projects });
+      if (!next.items.size) throw new ApiError("http", (0, import_i18n2.tr)("ArcTracker: no items in its answer", "ArcTracker : aucun objet dans sa r\xE9ponse"));
+      pub = next;
+      pubAt = now();
+      try {
+        writeJson(file("public.json"), toCache(pub, pubAt));
+      } catch (err) {
+        warn(`public.json not saved: ${errText(err)}`);
+      }
+    } catch (err) {
+      if (!pub) throw err;
+      warn(`public data not refreshed, keeping the cached one: ${errText(err)}`);
+    }
+  }
+  async function doRefresh() {
+    reloadKeys();
+    if (!keys) return;
+    const blocked = blockedUntil();
+    if (blocked) {
+      if (state.retryAt !== blocked) state = { ...state, retryAt: blocked };
+      return;
+    }
+    triedAt = now();
+    try {
+      await ensurePublic();
+    } catch (err) {
+      state = { ...state, error: shownError(err) };
+      ctx.log.warn("public data:", errText(err));
+      return;
+    }
+    const raw = {};
+    const missing = [];
+    for (const [name, url, scope] of USER_CALLS) {
+      try {
+        const r = await api.getUser(url);
+        raw[name] = r?.data ?? null;
+        if (name === "stash" && r && morePages(r.meta, r.data)) {
+          const r2 = await api.getUser(url.replace("page=1", "page=2"));
+          raw.stash = joinPages(r.data, r2?.data);
+        }
+      } catch (err) {
+        if (err instanceof ApiError && err.kind === "scope-missing") {
+          missing.push(...err.scopes.length ? err.scopes : [scope]);
+          raw[name] = null;
+          continue;
+        }
+        if (err instanceof ApiError && (err.kind === "app-key-rejected" || err.kind === "user-key-rejected")) {
+          ctx.log.warn(`ArcTracker refused the keys (${err.kind}): ${err.message}`);
+          applySetup(err.kind, setupText(err.kind));
+          state = { ...state };
+          delete state.error;
+          return;
+        }
+        if (err instanceof ApiError && err.kind === "rate-limited") {
+          ctx.log.warn(`rate limited until ${hhmm(err.retryAt ?? now())}`);
+          state = { ...state, error: (0, import_i18n2.tr)(`ArcTracker asks to wait until ${hhmm(err.retryAt ?? now())}`, `ArcTracker demande d'attendre ${hhmm(err.retryAt ?? now())}`) };
+          if (err.retryAt) state.retryAt = err.retryAt;
+          return;
+        }
+        ctx.log.warn(`${name}: ${errText(err)}`);
+        state = { ...state, error: shownError(err) };
+        return;
+      }
+    }
+    if (missing.length) {
+      const scopes = [...new Set(missing)];
+      applySetup("scope-missing", setupText("scope-missing", scopes), scopes);
+      delete state.error;
+      return;
+    }
+    const next = buildState(pub, raw, now(), warn);
+    next.popups = popupsBetween(lastOk, next);
+    lastOk = next;
+    state = next;
+    try {
+      writeJson(file("state.json"), { ...next, popups: [] });
+    } catch (err) {
+      warn(`state.json not saved: ${errText(err)}`);
+    }
+  }
+  function refresh() {
+    if (inflight) return inflight;
+    const before = state;
+    inflight = (async () => {
+      try {
+        await doRefresh();
+      } catch (err) {
+        ctx.log.error("refresh failed:", err);
+        state = { ...state, error: shownError(err) };
+      } finally {
+        inflight = void 0;
+        if (!stopped) {
+          schedule();
+          if (state !== before) push();
+        }
+      }
+    })();
+    return inflight;
+  }
+  function schedule() {
+    if (timer !== void 0) timers.clear(timer);
+    const interval = state.error && !state.retryAt ? ERROR_RETRY_MS : REFRESH_MS;
+    const t = now();
+    let due = (triedAt || t) + interval;
+    const blocked = blockedUntil();
+    if (blocked) due = Math.max(due, blocked + 1e3);
+    timer = timers.set(() => void refresh(), Math.max(1e3, due - t));
+  }
+  function cancelMatch() {
+    for (const t of matchTimers) timers.clear(t);
+    matchTimers = [];
+  }
+  async function checkRound() {
+    if (stopped || !keys || inflight || blockedUntil(1)) return;
+    let ids;
+    try {
+      const r = await api.getUser("/api/v2/user/rounds?limit=1");
+      const rounds = toRounds(r?.data ?? null, pub ?? { items: /* @__PURE__ */ new Map(), quests: [], hideout: [], projects: [] });
+      ids = rounds.map((x) => x.id);
+    } catch (err) {
+      ctx.log.warn(`after the match: ${errText(err)}`);
+      if (err instanceof ApiError && err.kind !== "unreachable" && err.kind !== "http") cancelMatch();
+      return;
+    }
+    if (ids.length && !ids.includes(matchRound ?? "\0")) {
+      cancelMatch();
+      await refresh();
+    }
+  }
+  async function serveImage(id, res) {
+    const url = imageUrl(pub?.items.get(id)?.image);
+    if (!url) return false;
+    const ext = /\.(png|webp|jpe?g)$/i.exec(new URL(url).pathname)?.[1]?.toLowerCase();
+    if (!ext) return false;
+    const type = ext === "png" ? "image/png" : ext === "webp" ? "image/webp" : "image/jpeg";
+    const local = file(import_node_path.default.join("img", `${id}.${ext}`));
+    let body;
+    try {
+      body = import_node_fs.default.readFileSync(local);
+    } catch {
+      const failed = imgFailed.get(id);
+      if (failed && now() - failed < HOUR2) return false;
+      try {
+        const r = await doFetch(url, { headers: { "User-Agent": UA2 }, redirect: "error", signal: AbortSignal.timeout(15e3) });
+        if (!r.ok) throw new Error(`HTTP ${r.status}`);
+        body = Buffer.from(await r.arrayBuffer());
+        if (!body.length || body.length > IMG_MAX) throw new Error(`size ${body.length}`);
+        import_node_fs.default.mkdirSync(import_node_path.default.dirname(local), { recursive: true });
+        const tmp = `${local}.${process.pid}.${++imgWrites}.tmp`;
+        try {
+          import_node_fs.default.writeFileSync(tmp, body);
+          import_node_fs.default.renameSync(tmp, local);
+        } catch (err) {
+          import_node_fs.default.rmSync(tmp, { force: true });
+          throw err;
+        }
+      } catch (err) {
+        imgFailed.set(id, now());
+        ctx.log.warn(`picture of ${id}: ${errText(err)}`);
+        return false;
+      }
+    }
+    res.writeHead(200, { "Content-Type": type, "Cache-Control": "max-age=604800", "Content-Security-Policy": "default-src 'none'", "X-Content-Type-Options": "nosniff" });
+    res.end(body);
+    return true;
+  }
+  return {
+    info: { id: FLARE_ID, name: "FlareSync", version: "1.0.0" },
+    start(context) {
+      ctx = context;
+      stopped = false;
+      import_node_fs.default.mkdirSync(ctx.dir, { recursive: true });
+      const cached = fromCache(safeJson(readText(file("public.json"))));
+      if (cached) {
+        pub = cached.pub;
+        pubAt = cached.fetchedAt;
+      }
+      const saved = safeJson(readText(file("state.json")));
+      if (isSavedState(saved)) state = { ...emptyState("ok"), ...saved, popups: [] };
+      delete state.retryAt;
+      delete state.error;
+      reloadKeys();
+      if (opts.watch !== false) {
+        try {
+          watcher = import_node_fs.default.watch(ctx.dir, (_e, name) => {
+            if (name !== "keys.json") return;
+            if (reloadTimer !== void 0) timers.clear(reloadTimer);
+            reloadTimer = timers.set(() => {
+              if (reloadKeys()) {
+                ctx.log.info("keys.json changed");
+                push();
+                void refresh();
+              }
+            }, 300);
+          });
+        } catch (err) {
+          warn(`keys.json not watched: ${errText(err)}`);
+        }
+      }
+      if (keys && (!state.fetchedAt || now() - state.fetchedAt > STALE_MS)) void refresh();
+      else schedule();
+    },
+    stop() {
+      stopped = true;
+      watcher?.close();
+      if (timer !== void 0) timers.clear(timer);
+      if (reloadTimer !== void 0) timers.clear(reloadTimer);
+      cancelMatch();
+    },
+    async idle() {
+      while (inflight || pending.size) await Promise.all([inflight, ...pending]);
+    },
+    async handle(action) {
+      switch (action) {
+        case "state": {
+          if (reloadKeys()) push();
+          if (keys && !inflight && !blockedUntil() && (!state.fetchedAt || now() - state.fetchedAt > STALE_MS) && now() - triedAt > STALE_MS)
+            void refresh();
+          return state;
+        }
+        case "refresh": {
+          reloadKeys();
+          if (!keys) return state;
+          const blocked = blockedUntil();
+          if (blocked) {
+            if (state.retryAt !== blocked) {
+              state = { ...state, retryAt: blocked };
+              push();
+            }
+            const at = hhmm(blocked);
+            throw new import_module.ModuleError((0, import_i18n2.tr)(`Next refresh possible at ${at}`, `Prochaine actualisation possible \xE0 ${at}`));
+          }
+          await refresh();
+          return state;
+        }
+        case "match-ended": {
+          cancelMatch();
+          matchRound = newest(state)?.id;
+          for (const ms of MATCH_RETRIES)
+            matchTimers.push(timers.set(() => {
+              const p = checkRound().finally(() => pending.delete(p));
+              pending.add(p);
+            }, ms));
+          return null;
+        }
+        case "open-keys": {
+          const f = file("keys.json");
+          if (!import_node_fs.default.existsSync(f)) {
+            import_node_fs.default.writeFileSync(f, keysTemplate(), "utf8");
+            ctx.log.info(`created ${f}`);
+          }
+          openFile(f);
+          return null;
+        }
+        default:
+          throw new import_module.ModuleError((0, import_i18n2.tr)(`unknown action "${action}"`, `action inconnue \xAB ${action} \xBB`));
+      }
+    },
+    async http(subPath, req, res) {
+      const m = /^\/img\/([A-Za-z0-9_-]{1,100})$/.exec(subPath);
+      if (!m || req.method !== "GET") return false;
+      return serveImage(m[1], res);
+    }
+  };
+}
+function safeJson(text2) {
+  if (text2 === void 0) return void 0;
+  try {
+    return JSON.parse(text2);
+  } catch {
+    return void 0;
+  }
+}
+function isSavedState(v) {
+  if (!v || typeof v !== "object") return false;
+  const s = v;
+  return ["needed", "owned", "verdicts", "quests", "raids", "stations"].every((k) => Array.isArray(s[k])) && typeof s.fetchedAt === "number";
+}
+function morePages(meta, data) {
+  const obj = (v) => v && typeof v === "object" && !Array.isArray(v) ? v : void 0;
+  const m = obj(meta) ?? {};
+  const p = obj(m.pagination) ?? obj(obj(data)?.pagination) ?? m;
+  const pages = Number(p.totalPages ?? p.total_pages ?? p.pages ?? p.lastPage ?? p.last_page);
+  if (Number.isFinite(pages)) return pages > 1;
+  if (p.hasMore === true || p.has_more === true || p.hasNextPage === true) return true;
+  const list = data && typeof data === "object" ? Array.isArray(data) ? data : data.items : void 0;
+  return Array.isArray(list) && list.length >= 500;
+}
+function joinPages(a, b) {
+  const listOf = (v) => Array.isArray(v) ? v : v && typeof v === "object" && Array.isArray(v.items) ? v.items : [];
+  const items = [...listOf(a), ...listOf(b)];
+  return Array.isArray(a) ? items : { ...a, items };
+}
+// Annotate the CommonJS export names for ESM import in node:
+0 && (module.exports = {
+  SCOPES
+});
