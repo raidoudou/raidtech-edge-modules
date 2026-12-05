@@ -371,7 +371,7 @@ function fromEmbark(raw, region, labels) {
 var sortSlots = (s) => s.sort((a, b) => a.start - b.start || a.mapId.localeCompare(b.mapId) || a.name.localeCompare(b.name));
 function createArcRaidersModule() {
   let ctx;
-  let settings = { region: "europe", favorites: [], autoOpen: true, hidden: [] };
+  let settings = { region: "europe", favorites: [], autoOpen: true, hidden: [], animations: true };
   let cache;
   let labels = structuredClone(BASE_LABELS);
   let error = null;
@@ -416,7 +416,7 @@ function createArcRaidersModule() {
         eventLabel
       ),
       source: mine?.source ?? null,
-      raid: { autoOpen: settings.autoOpen, hidden: settings.hidden },
+      raid: { autoOpen: settings.autoOpen, hidden: settings.hidden, animations: settings.animations },
       fetchedAt: mine?.fetchedAt ?? null,
       error
     };
@@ -515,13 +515,14 @@ function createArcRaidersModule() {
     return true;
   }
   return {
-    info: { id: ARC_ID, name: "ARC Raiders", version: "1.5.5" },
+    info: { id: ARC_ID, name: "ARC Raiders", version: "1.5.6" },
     start(context) {
       ctx = context;
       const saved = readJson(file("settings.json"));
       if (saved) {
         if (isRegion(saved.region)) settings.region = saved.region;
         if (typeof saved.autoOpen === "boolean") settings.autoOpen = saved.autoOpen;
+        if (typeof saved.animations === "boolean") settings.animations = saved.animations;
         if (Array.isArray(saved.hidden)) settings.hidden = [...new Set(saved.hidden.filter(isRaidKey))];
         if (Array.isArray(saved.favorites)) {
           const favs = saved.favorites.filter((f) => typeof f === "string").map((f) => f.startsWith("map:") && !/^map:[a-z0-9-]+$/.test(f) ? `map:${mapIdOf(f.slice(4))}` : f);
@@ -578,6 +579,7 @@ function createArcRaidersModule() {
         }
         case "raid-options": {
           if (typeof p.autoOpen === "boolean") settings.autoOpen = p.autoOpen;
+          if (typeof p.animations === "boolean") settings.animations = p.animations;
           if (Array.isArray(p.hidden)) settings.hidden = [...new Set(p.hidden.filter(isRaidKey))];
           saveSettings();
           push();
