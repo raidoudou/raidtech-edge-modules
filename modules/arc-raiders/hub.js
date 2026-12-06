@@ -43,6 +43,13 @@ var require_module = __commonJS({
   }
 });
 
+// hub-lib:x:\dev\raidtech edge\apps\hub\src\runtime.ts
+var require_runtime = __commonJS({
+  "hub-lib:x:\\dev\\raidtech edge\\apps\\hub\\src\\runtime.ts"(exports2, module2) {
+    module2.exports = { ...globalThis.RaidtechEdgeHub.runtime, resourcePath: (name) => require("node:path").join(__dirname, name) };
+  }
+});
+
 // modules/arc-raiders/hub.ts
 var hub_exports = {};
 __export(hub_exports, {
@@ -53,6 +60,7 @@ var import_node_fs = __toESM(require("node:fs"), 1);
 var import_node_path = __toESM(require("node:path"), 1);
 var import_i18n = __toESM(require_i18n(), 1);
 var import_module = __toESM(require_module(), 1);
+var import_runtime = __toESM(require_runtime(), 1);
 
 // modules/arc-raiders/gamelink.ts
 var import_node_net = __toESM(require("node:net"), 1);
@@ -515,7 +523,7 @@ function createArcRaidersModule() {
     return true;
   }
   return {
-    info: { id: ARC_ID, name: "RaiderFlare", version: "1.9.1" },
+    info: { id: ARC_ID, name: "RaiderFlare", version: "1.10.0" },
     start(context) {
       ctx = context;
       const saved = readJson(file("settings.json"));
@@ -615,8 +623,20 @@ function createArcRaidersModule() {
       }
     },
     async http(subPath, req, res) {
+      if (req.method !== "GET") return false;
+      if (subPath === "/emotes.png") {
+        let body;
+        try {
+          body = import_node_fs.default.readFileSync((0, import_runtime.resourcePath)("emotes.png"));
+        } catch {
+          return false;
+        }
+        res.writeHead(200, { "Content-Type": "image/png", "Cache-Control": "max-age=86400", "X-Content-Type-Options": "nosniff" });
+        res.end(body);
+        return true;
+      }
       const m = /^\/icon\/([^/]+)$/.exec(subPath);
-      if (!m || req.method !== "GET") return false;
+      if (!m) return false;
       return serveIcon(decodeURIComponent(m[1]), res);
     }
   };
