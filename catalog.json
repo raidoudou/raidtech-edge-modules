@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "repo": "raidoudou/raidtech-edge-modules",
-  "generated": "2026-12-06T05:06:19.249Z",
+  "generated": "2026-12-06T05:07:29.250Z",
   "modules": [
     {
       "id": "arc-raiders",
@@ -438,7 +438,7 @@
         "style": "view.css",
         "icon": "icon.svg"
       },
-      "commit": "14ed03233922678c8e2ddd9f92467d0a39eca0ad"
+      "commit": "c93286dee7597ee00bebe3e83ffcb940a7d4c4b6"
     },
     {
       "id": "discord",
@@ -498,7 +498,7 @@
           }
         ]
       },
-      "commit": "14ed03233922678c8e2ddd9f92467d0a39eca0ad"
+      "commit": "c93286dee7597ee00bebe3e83ffcb940a7d4c4b6"
     },
     {
       "id": "edgeplay",
@@ -547,7 +547,7 @@
         "style": "view.css",
         "icon": "icon.svg"
       },
-      "commit": "14ed03233922678c8e2ddd9f92467d0a39eca0ad"
+      "commit": "c93286dee7597ee00bebe3e83ffcb940a7d4c4b6"
     },
     {
       "id": "flaresync",
@@ -555,6 +555,34 @@
       "verified": true,
       "path": "modules/flaresync",
       "files": {
+        "art/trader/apollo.png": {
+          "sha256": "e7c15e7ff12128a9b6cae1a115296034a4a1ae6d9ffeb5176cd161debefa7dc7",
+          "size": 36471
+        },
+        "art/trader/bilguun.png": {
+          "sha256": "a45f5958557121d39b711dfa4e76dbdabdfaf2fc16728895f6df266a100f807f",
+          "size": 35295
+        },
+        "art/trader/celeste.png": {
+          "sha256": "f99b4b1645b80b31d26df9c85ce2f5f6b2e0d0423d7204b9ae85947cec77b652",
+          "size": 38309
+        },
+        "art/trader/ermal.png": {
+          "sha256": "e37455cd3174ba7b2343b72cb313ac73e6e01f5ed5c83889be271eff789d2b10",
+          "size": 34727
+        },
+        "art/trader/lance.png": {
+          "sha256": "484cd529487484acdbb17bb3c1411a1e806abf08d380e7a17debe464486d3945",
+          "size": 33665
+        },
+        "art/trader/shani.png": {
+          "sha256": "96b81a39b916b845ccf33a412c54f0063c4175f4e9a6989d506bdc43a818c6f2",
+          "size": 35311
+        },
+        "art/trader/tianwen.png": {
+          "sha256": "4883b0a62a8bb15f9f9fbda102e630e133fe33e3a530b99f47af16432442b2e5",
+          "size": 38485
+        },
         "hub.js": {
           "sha256": "0c75409bc12dee194847f1926988a79e9598040b04750a5406e13f932c4e9587",
           "size": 101576
@@ -566,34 +594,6 @@
         "manifest.json": {
           "sha256": "cb29814cc15d02b00b4505ce72935cfa5d4d23465a29df8db0217a8da977bd0c",
           "size": 3683
-        },
-        "trader/apollo.png": {
-          "sha256": "e7c15e7ff12128a9b6cae1a115296034a4a1ae6d9ffeb5176cd161debefa7dc7",
-          "size": 36471
-        },
-        "trader/bilguun.png": {
-          "sha256": "a45f5958557121d39b711dfa4e76dbdabdfaf2fc16728895f6df266a100f807f",
-          "size": 35295
-        },
-        "trader/celeste.png": {
-          "sha256": "f99b4b1645b80b31d26df9c85ce2f5f6b2e0d0423d7204b9ae85947cec77b652",
-          "size": 38309
-        },
-        "trader/ermal.png": {
-          "sha256": "e37455cd3174ba7b2343b72cb313ac73e6e01f5ed5c83889be271eff789d2b10",
-          "size": 34727
-        },
-        "trader/lance.png": {
-          "sha256": "484cd529487484acdbb17bb3c1411a1e806abf08d380e7a17debe464486d3945",
-          "size": 33665
-        },
-        "trader/shani.png": {
-          "sha256": "96b81a39b916b845ccf33a412c54f0063c4175f4e9a6989d506bdc43a818c6f2",
-          "size": 35311
-        },
-        "trader/tianwen.png": {
-          "sha256": "4883b0a62a8bb15f9f9fbda102e630e133fe33e3a530b99f47af16432442b2e5",
-          "size": 38485
         },
         "view.css": {
           "sha256": "f8e7149672452721aceb773a271e6dae40ef3dcce7544b66ca53962dd92419b3",
@@ -694,7 +694,7 @@
         "style": "view.css",
         "icon": "icon.svg"
       },
-      "commit": "14ed03233922678c8e2ddd9f92467d0a39eca0ad"
+      "commit": "c93286dee7597ee00bebe3e83ffcb940a7d4c4b6"
     }
   ],
   "revoked": []
