@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "repo": "raidoudou/raidtech-edge-modules",
-  "generated": "2026-12-06T16:54:55.272Z",
+  "generated": "2026-12-06T16:59:16.244Z",
   "modules": [
     {
       "id": "arc-raiders",
@@ -451,7 +451,7 @@
         "style": "view.css",
         "icon": "icon.svg"
       },
-      "commit": "eec840039de8d1c2f99fc93f8ae84278ae19e2df"
+      "commit": "689dec088c2e4fcba1401befde9aed7923b5ff36"
     },
     {
       "id": "discord",
@@ -529,11 +529,11 @@
           }
         ]
       },
-      "commit": "eec840039de8d1c2f99fc93f8ae84278ae19e2df"
+      "commit": "689dec088c2e4fcba1401befde9aed7923b5ff36"
     },
     {
       "id": "edgeplay",
-      "version": "1.6.0",
+      "version": "1.6.1",
       "verified": true,
       "path": "modules/edgeplay",
       "files": {
@@ -550,22 +550,22 @@
           "size": 748
         },
         "manifest.json": {
-          "sha256": "591201090ae887d9308999c4e035d082127ccefae8b247766317592a7e7a98e6",
-          "size": 4746
+          "sha256": "79fa59520c7f31860a4ee0f63fc45161ac8be5a74b244ca5988147f9129eb6f7",
+          "size": 5238
         },
         "view.css": {
-          "sha256": "102c274844b53085e59de205cabcb0220f81d1f2f5629f1257fec839d0567760",
-          "size": 41119
+          "sha256": "28895b41d3987c70fab01562f1d473a4cf58dd68257ed21ae4fecca394ecefa2",
+          "size": 41196
         },
         "view.js": {
-          "sha256": "ce365f6b0d3bc38b1007a21390492acd37ddb875f3a25ac3c98a95b14e5b4acf",
+          "sha256": "ed55511b4fb298c9250cd21938bafeb192c72810745264a95032205230f3e667",
           "size": 64560
         }
       },
       "manifest": {
         "id": "edgeplay",
         "name": "EdgePlay",
-        "version": "1.6.0",
+        "version": "1.6.1",
         "description": {
           "en": "Your installed games on your Xeneon: covers, a sheet with your playtime and last session, a Play button, and a timer while you play. Steam, Epic, Battle.net, Riot, Ubisoft Connect, GOG, Rockstar, EA app, Xbox, HoYoPlay, Amazon, Star Citizen, Roblox and Minecraft.",
           "fr": "Tes jeux installés sur ton Xeneon : jaquettes, une fiche avec ton temps de jeu et ta dernière partie, un bouton Jouer, et un chrono pendant que tu joues. Steam, Epic, Battle.net, Riot, Ubisoft Connect, GOG, Rockstar, EA app, Xbox, HoYoPlay, Amazon, Star Citizen, Roblox et Minecraft."
@@ -574,6 +574,15 @@
         "sdk": 1,
         "minHub": "0.12.4",
         "changelog": [
+          {
+            "version": "1.6.1",
+            "notes": [
+              {
+                "en": "Cartridges: a gold edition's contacts now sit in a shaded recess, so they show on the gold shell, and its label no longer has holo lines (the rainbow glint stays).",
+                "fr": "Cartouches : les contacts d'une édition or sont maintenant dans une fente creusée, pour bien se voir sur la coque dorée, et son étiquette n'a plus de lignes holographiques (le reflet arc-en-ciel reste)."
+              }
+            ]
+          },
           {
             "version": "1.6.0",
             "notes": [
@@ -647,7 +656,7 @@
         "style": "view.css",
         "icon": "icon.svg"
       },
-      "commit": "eec840039de8d1c2f99fc93f8ae84278ae19e2df"
+      "commit": "689dec088c2e4fcba1401befde9aed7923b5ff36"
     },
     {
       "id": "flaresync",
@@ -803,7 +812,7 @@
         "style": "view.css",
         "icon": "icon.svg"
       },
-      "commit": "eec840039de8d1c2f99fc93f8ae84278ae19e2df"
+      "commit": "689dec088c2e4fcba1401befde9aed7923b5ff36"
     }
   ],
   "revoked": []
