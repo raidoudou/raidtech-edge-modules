@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "repo": "raidoudou/raidtech-edge-modules",
-  "generated": "2026-12-06T17:19:27.429Z",
+  "generated": "2026-12-06T17:48:49.820Z",
   "modules": [
     {
       "id": "arc-raiders",
@@ -451,7 +451,7 @@
         "style": "view.css",
         "icon": "icon.svg"
       },
-      "commit": "8b2be2f25c27da7bc7b203b3d51852f079012cf9"
+      "commit": "d83c34330a310592e4354a5f97eb41cea4f35f4d"
     },
     {
       "id": "discord",
@@ -538,11 +538,11 @@
           }
         ]
       },
-      "commit": "8b2be2f25c27da7bc7b203b3d51852f079012cf9"
+      "commit": "d83c34330a310592e4354a5f97eb41cea4f35f4d"
     },
     {
       "id": "edgeplay",
-      "version": "1.6.1",
+      "version": "1.7.0",
       "verified": true,
       "path": "modules/edgeplay",
       "files": {
@@ -559,22 +559,22 @@
           "size": 748
         },
         "manifest.json": {
-          "sha256": "79fa59520c7f31860a4ee0f63fc45161ac8be5a74b244ca5988147f9129eb6f7",
-          "size": 5238
+          "sha256": "474cb5b702750e4f2c808130a2daad3becfb0d415af7b1cbab22e4d0734c7b29",
+          "size": 5969
         },
         "view.css": {
           "sha256": "28895b41d3987c70fab01562f1d473a4cf58dd68257ed21ae4fecca394ecefa2",
           "size": 41196
         },
         "view.js": {
-          "sha256": "ed55511b4fb298c9250cd21938bafeb192c72810745264a95032205230f3e667",
-          "size": 64560
+          "sha256": "6caecf69e043b69fdbbcd3272345c938e77c2bde95d0be68657618198776ecd7",
+          "size": 64959
         }
       },
       "manifest": {
         "id": "edgeplay",
         "name": "EdgePlay",
-        "version": "1.6.1",
+        "version": "1.7.0",
         "description": {
           "en": "Your installed games on your Xeneon: covers, a sheet with your playtime and last session, a Play button, and a timer while you play. Steam, Epic, Battle.net, Riot, Ubisoft Connect, GOG, Rockstar, EA app, Xbox, HoYoPlay, Amazon, Star Citizen, Roblox and Minecraft.",
           "fr": "Tes jeux installés sur ton Xeneon : jaquettes, une fiche avec ton temps de jeu et ta dernière partie, un bouton Jouer, et un chrono pendant que tu joues. Steam, Epic, Battle.net, Riot, Ubisoft Connect, GOG, Rockstar, EA app, Xbox, HoYoPlay, Amazon, Star Citizen, Roblox et Minecraft."
@@ -583,6 +583,15 @@
         "sdk": 1,
         "minHub": "0.12.4",
         "changelog": [
+          {
+            "version": "1.7.0",
+            "notes": [
+              {
+                "en": "New Edge Island while you play (Raidtech Edge Hub 0.16.5 or later): alone, the game's art fills the pill behind its box cover, with a live dot next to \"Playing\"; next to other islands, it shrinks to the round cover and the time played, with a ring that goes round each hour.",
+                "fr": "Nouvelle Edge Island pendant que tu joues (Raidtech Edge Hub 0.16.5 ou plus récent) : seule, l'art du jeu remplit la pastille derrière sa jaquette, avec un point vivant à côté de « En jeu » ; à côté d'autres Islands, elle se réduit à la jaquette ronde et au temps de jeu, avec un anneau qui fait le tour à chaque heure."
+              }
+            ]
+          },
           {
             "version": "1.6.1",
             "notes": [
@@ -665,7 +674,7 @@
         "style": "view.css",
         "icon": "icon.svg"
       },
-      "commit": "8b2be2f25c27da7bc7b203b3d51852f079012cf9"
+      "commit": "d83c34330a310592e4354a5f97eb41cea4f35f4d"
     },
     {
       "id": "flaresync",
@@ -821,7 +830,7 @@
         "style": "view.css",
         "icon": "icon.svg"
       },
-      "commit": "8b2be2f25c27da7bc7b203b3d51852f079012cf9"
+      "commit": "d83c34330a310592e4354a5f97eb41cea4f35f4d"
     }
   ],
   "revoked": []
