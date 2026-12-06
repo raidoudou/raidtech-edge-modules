@@ -1,43 +1,363 @@
 {
   "schema": 1,
   "repo": "raidoudou/raidtech-edge-modules",
-  "generated": "2026-12-06T04:53:44.557Z",
+  "generated": "2026-12-06T05:06:19.249Z",
   "modules": [
     {
       "id": "arc-raiders",
-      "version": "1.10.0",
+      "version": "1.11.0",
       "verified": true,
       "path": "modules/arc-raiders",
       "files": {
+        "art/arc/arc-surveyor.jpg": {
+          "sha256": "76603fa003de859fb3a418710c9142c95101712c56e2981c64446b4715c44c1c",
+          "size": 20688
+        },
+        "art/arc/arc-turbine.jpg": {
+          "sha256": "0b08b8f5d4f7eb6c52b15f32a555b9513ea828d883a76e3503f6b5353fd16045",
+          "size": 26682
+        },
+        "art/arc/bastion.jpg": {
+          "sha256": "97b7b6c533112aa8a4967d9cf0f0559ded8dc9df3358af6d5d7976979bbda4ed",
+          "size": 13573
+        },
+        "art/arc/bombardier.jpg": {
+          "sha256": "a9d15570610e70650dc330514a0c625f0fb027b1f78c9fc2812c2ca26e810dad",
+          "size": 27292
+        },
+        "art/arc/bully.jpg": {
+          "sha256": "b17ab4e4a7e8e07e1735aa605e1da598c7c29cf164748fd1aabaa54f6b9f0d6b",
+          "size": 19852
+        },
+        "art/arc/comet.jpg": {
+          "sha256": "19115e4d1b15e84b55cbeff5f72c0a4a5b93d9d86b1eff712b9cb8560bc92a36",
+          "size": 23129
+        },
+        "art/arc/fireball.jpg": {
+          "sha256": "d3bf6b3053d5e26b8122b8bec1fa08ebc437d29ee69a69dd4c8c8aad708087f2",
+          "size": 12895
+        },
+        "art/arc/firefly.jpg": {
+          "sha256": "7b199b15af62eaff9dea7aa824dc9d4e017b113595a65b8c238b387da4009e2b",
+          "size": 13591
+        },
+        "art/arc/hornet.jpg": {
+          "sha256": "4ce37b29ba58b59f3bb14dd16f69d016cc4ff405e8310aeb30432224c290d82e",
+          "size": 12922
+        },
+        "art/arc/hydra.jpg": {
+          "sha256": "732929985c715980fda63a35217d524f9d67871119968979f68b49cf22d923e6",
+          "size": 14463
+        },
+        "art/arc/leaper.jpg": {
+          "sha256": "92aebfb2eb04c2e3a16a8436b2a3c22bbffc7cd46c77a3fe5eb2fad4695f2ee2",
+          "size": 19591
+        },
+        "art/arc/matriarch.jpg": {
+          "sha256": "89b1b2238fec2b500bf6b25b021cc5d103c89d615c7d5bfe3e425cfa22930faa",
+          "size": 11886
+        },
+        "art/arc/pop.jpg": {
+          "sha256": "750f637e84056bce919bf2d46ca3b921954e7a3d76d0c5713ea37e103ce8010e",
+          "size": 18145
+        },
+        "art/arc/queen.jpg": {
+          "sha256": "b8f007a9786e9afaca6a31a63847d98b5adbcca9a7cd0125416ddab1a4e3b56e",
+          "size": 16389
+        },
+        "art/arc/rocketeer.jpg": {
+          "sha256": "a49cf5d5795cd629ac3dcaed6c7de0bf0c6dfe990906df41f1eec5b28d5b4715",
+          "size": 14033
+        },
+        "art/arc/sentinel.jpg": {
+          "sha256": "1814c7752689026c0f399b1b923cc77ecc58059377e0a928f59c20a0c228cc39",
+          "size": 12361
+        },
+        "art/arc/shredder.jpg": {
+          "sha256": "617bc2f2796a70cef3ac8eb6166f930e0aa48cf6cbf4dbeaaf754cfd5d895375",
+          "size": 15312
+        },
+        "art/arc/skulker.jpg": {
+          "sha256": "a07ba7434be38ede963ae2a70e485164c693e8cf443d1e4786b2d8d2361df9f1",
+          "size": 11716
+        },
+        "art/arc/snitch.jpg": {
+          "sha256": "dd70e91937f008f63d2eb56e32b5da9d2173f5f183c14ad964c529d2931c64e2",
+          "size": 13491
+        },
+        "art/arc/spotter.jpg": {
+          "sha256": "2e0bb9cf78cbb81cb9f42f8b353804080c3296627f6d2c434e960600355643c1",
+          "size": 16333
+        },
+        "art/arc/tick.jpg": {
+          "sha256": "1a4584f54324fa4f1d8d72fc0834f164d7efb6d68cf0052ba08f7a8a52fabc5b",
+          "size": 13802
+        },
+        "art/arc/turret.jpg": {
+          "sha256": "b2a67c74ac765fa9d812cae87f1f8d9fbcf7322afa44e1a82754348e6f134c3d",
+          "size": 13212
+        },
+        "art/arc/vaporizer.jpg": {
+          "sha256": "ce2aae48c4c468a5a7e1692d2d32d3946a9511de6c3b9b7541642ebdf14fe68a",
+          "size": 13886
+        },
+        "art/arc/wasp.jpg": {
+          "sha256": "04a325b85576b20a0debb19e37c8d657e6adb97a27b81d400b2a52307332f27d",
+          "size": 14384
+        },
+        "art/cond/birdcity.jpg": {
+          "sha256": "9070e82b57142855211a163a3f2f52eb49ea7b458039949c4a1dda91182c9c8a",
+          "size": 88566
+        },
+        "art/cond/buriedtreasure.jpg": {
+          "sha256": "c9a5eb7fa156034d98a4cb4bc5c71c585e805324f6faf979cc4a101eba9d9ae7",
+          "size": 32906
+        },
+        "art/cond/coldsnap.jpg": {
+          "sha256": "bfe77fe2d795ab8debef164a021a0c7ea593c078051a3da4f34853b57261248e",
+          "size": 83516
+        },
+        "art/cond/electromagneticstorm.jpg": {
+          "sha256": "397a1cb88ac1938a0d622a0566bb4d6ece7fe6797ce06dc0a2c4acd72c91b7d5",
+          "size": 46724
+        },
+        "art/cond/extractor.jpg": {
+          "sha256": "94cc857bbb32e8cf7573adab997088fd21311117af34fdc51a06db41a35df97c",
+          "size": 21506
+        },
+        "art/cond/frigate.jpg": {
+          "sha256": "6e5737fe8123294be5516d317411df80f4d3f7e12d360014a30a7aa8aaa5d6cf",
+          "size": 47948
+        },
+        "art/cond/harvester.jpg": {
+          "sha256": "76326435b0de982dc5d3121b97307b3020a449331e80a01ed6badf551bde3a74",
+          "size": 77712
+        },
+        "art/cond/hiddenbunker.jpg": {
+          "sha256": "e1f697befd410169c861d4bba0ddede55eb0ed4802a250966a5cf32cf4cfa7a9",
+          "size": 29188
+        },
+        "art/cond/huskgraveyard.jpg": {
+          "sha256": "92ad40a14742a3cd21d18448501d1e2fdf0eb283de08a71293d5cb6e4e431253",
+          "size": 87592
+        },
+        "art/cond/launchtowerloot.jpg": {
+          "sha256": "f149aee01e5259e1918225264c00314fc7fc9cda71afd19013848fb90a1fce30",
+          "size": 48502
+        },
+        "art/cond/lockedgate.jpg": {
+          "sha256": "3b98f860947dacb3bfe9fa8e6d721e0823961e5dc97f86bb58895adb4ffc4aa7",
+          "size": 68429
+        },
+        "art/cond/lushblooms.jpg": {
+          "sha256": "606ca3ab1030efe2a3cc4d43f51daccc3433b7a0a3e2d0ef95a47dbffef69614",
+          "size": 73279
+        },
+        "art/cond/nightraid.jpg": {
+          "sha256": "89a550867950460cd69551184fb8f1f1ea23daccc8a094bcfb8081745501c252",
+          "size": 24504
+        },
+        "art/cond/prospectingprobes.jpg": {
+          "sha256": "a0801941d66ba4f41f33411c52512e74f3c3fae78949dc0b5d27b0b51426c48d",
+          "size": 31320
+        },
+        "art/cond/redirection.jpg": {
+          "sha256": "f20b060faa5b96e5bbbcef9c4a4c3e1146f28ccbb134078ce7c9fac1535b43af",
+          "size": 35685
+        },
+        "art/cond/spearmint.jpg": {
+          "sha256": "e1bd5fc562fac23eb8ad856b2497c7b1d9f0eca7cac5a054fef188a33e3f8e75",
+          "size": 32274
+        },
+        "art/cond/turbulence.jpg": {
+          "sha256": "d92255d49d302752a4fe8edffbc061aee1c5973ea2e817d78c6c688eacb8cf02",
+          "size": 25868
+        },
+        "art/cond/uncoveredcaches.jpg": {
+          "sha256": "60b33f1416cc9c732ff3162314da583d60bdfbad9a7a46bc95b201d30e518970",
+          "size": 145046
+        },
+        "art/full/blue-gate.jpg": {
+          "sha256": "46e5bb0f72200b18b98c970dcd49021c4ece1d96f8ac2508bfd28dc27cb729e5",
+          "size": 1041409
+        },
+        "art/full/buried-city.jpg": {
+          "sha256": "f686b2e45124f82bc672a53bb4ed06fdb97932c43211d0a79de6250de556a3bd",
+          "size": 1544185
+        },
+        "art/full/dam-battleground.jpg": {
+          "sha256": "7b328ec7ffd7e1a3a98a9a285d204843e36e02babececa11fa8d63a23d5ec678",
+          "size": 1718798
+        },
+        "art/full/pendola-pass.jpg": {
+          "sha256": "e73e85e83d75cf593aea5cb5b8c08657952643e3e354f5b6a2bebc114eec81c3",
+          "size": 1362363
+        },
+        "art/full/riven-tides.jpg": {
+          "sha256": "449144d34a6a38dbbe559d90e3aa56da093ca9c7d2d5b94856eef711d6cf0957",
+          "size": 1321670
+        },
+        "art/full/stella-montis.jpg": {
+          "sha256": "8032e6f1a182b6bd435ea370c1284311cf7a1c712a20c0c53384074c2c23cfc1",
+          "size": 589927
+        },
+        "art/full/the-spaceport.jpg": {
+          "sha256": "955a8c5cf5faffb7972039e0f47837c7a661f9cece37f6b9cd04ab6244e56265",
+          "size": 1761171
+        },
+        "art/map/blue-gate.jpg": {
+          "sha256": "4b5fbbc886e1b1ecae4d13baf1d37529c4f07ab8b0364d26d049dba722d40367",
+          "size": 69624
+        },
+        "art/map/buried-city.jpg": {
+          "sha256": "c0881c008516a1e61b73930099395d1d2b889143d17fb6f942155f1ce2c68b6f",
+          "size": 74734
+        },
+        "art/map/dam-battleground.jpg": {
+          "sha256": "5206884dc4ce8b603788276dde46855b958f2876007d10dd759748c118b72162",
+          "size": 114453
+        },
+        "art/map/pendola-pass.jpg": {
+          "sha256": "dc627bc9e64a18672a91a726bc79e8677b9a0e415b8c3c3e7309ec7953877736",
+          "size": 61096
+        },
+        "art/map/riven-tides.jpg": {
+          "sha256": "02a579ffd1bdbd94c101d633c07699ef0cd540182211a811d772218ffac04ed0",
+          "size": 46384
+        },
+        "art/map/stella-montis.jpg": {
+          "sha256": "e8d12e7fb4af29a56dffcda31b98ebb473ff732fcf83d261d875042076695d7a",
+          "size": 54812
+        },
+        "art/map/the-spaceport.jpg": {
+          "sha256": "de7ecbfa62aa17f046abfdc6ed306cf25a9b0761b57c84915e0f6333459d1fe1",
+          "size": 34305
+        },
+        "art/ping/arc-surveyor.png": {
+          "sha256": "f0acbd90c74e49b2a7fcb76c04d251d31c794bd60e14941e336d1bad3e4f86b8",
+          "size": 1150
+        },
+        "art/ping/arc-turbine.png": {
+          "sha256": "23066b78aa490882f570c2fb8a9dfc3f65e69ee02d791333107d091abe04c160",
+          "size": 1287
+        },
+        "art/ping/bastion.png": {
+          "sha256": "9eda055d4296c3986a01164ce4625aa57cf761d3a86b63e185e35627746b95ad",
+          "size": 856
+        },
+        "art/ping/bombardier.png": {
+          "sha256": "adad0425a4ada9b08b77f22e00c7da5a9e294ff81a3c84765f55e05868901f86",
+          "size": 1010
+        },
+        "art/ping/bully.png": {
+          "sha256": "0c3db2a91f0885195379e280f5e6f263b5206a8630bf0a1572c39d022044d359",
+          "size": 1084
+        },
+        "art/ping/comet.png": {
+          "sha256": "2b93298318dd67b0fc3e3b428a3a44e3b13db28378f6d0d744e65ba3aae1237f",
+          "size": 973
+        },
+        "art/ping/fireball.png": {
+          "sha256": "e2a7cb0a38842493c566af4a77f64b703e4962300e2e46a9a728ecf63f655574",
+          "size": 1031
+        },
+        "art/ping/firefly.png": {
+          "sha256": "b416b78fef0a1411a5a65f03f6f67e3f35dce2e2a699c64e11829ffb35572541",
+          "size": 1121
+        },
+        "art/ping/hornet.png": {
+          "sha256": "87fac710ddfeb93152aad1dd784ca38f141878096d5202224760ee0743e8a277",
+          "size": 937
+        },
+        "art/ping/hydra.png": {
+          "sha256": "beb9e287d33068d72722c10a9150add0a9953dfd6df9a37d48cc174bd9ad0234",
+          "size": 1142
+        },
+        "art/ping/leaper.png": {
+          "sha256": "071a7b798b251a0263d12027713e7396515939fecd527b78f0f98efb04005802",
+          "size": 957
+        },
+        "art/ping/matriarch.png": {
+          "sha256": "693cd56b884118fe99c7d46033866ce733d47fc7628b10dd87dc451c09afe12d",
+          "size": 865
+        },
+        "art/ping/pop.png": {
+          "sha256": "3a0fa1e10ad9a524deda8cbb35fecd18a82967f9dbd551b38909aaa7dafd20b5",
+          "size": 1076
+        },
+        "art/ping/queen.png": {
+          "sha256": "4fb584755237f51b7f4733e3c42322e202f2354a9c641177162a8c756b4438e4",
+          "size": 683
+        },
+        "art/ping/rocketeer.png": {
+          "sha256": "3005d02f4aaa356b85a20d2457f9543a929fd01ae10e04b75b5f8fcfc158ac4b",
+          "size": 867
+        },
+        "art/ping/sentinel.png": {
+          "sha256": "3b461516e07ae9e7da80eee7eada8e1e4658f3b3e5c83804b94dab25f5daec5a",
+          "size": 841
+        },
+        "art/ping/shredder.png": {
+          "sha256": "ea20f71c18fe32dac44f6bbd438401ca47601145538b99afbd5c5d7452e2b445",
+          "size": 861
+        },
+        "art/ping/skulker.png": {
+          "sha256": "0e9d4e61ee371cc352bdbd7918fc50ea7d98fd35f37444676c3202fc4227fe9e",
+          "size": 811
+        },
+        "art/ping/snitch.png": {
+          "sha256": "01dc51179353276acf10f9fdff07dfe91b90c5e12e792fbb140897edfa5df2b1",
+          "size": 910
+        },
+        "art/ping/spotter.png": {
+          "sha256": "ab0f479e1803ac1a8e7f5255c63f32edc24231ab19d05ea65128b632b25b196c",
+          "size": 932
+        },
+        "art/ping/tick.png": {
+          "sha256": "859bc6dca203e81c80e5b2130acf480e54db910f6e49f855b6de839c7629c722",
+          "size": 881
+        },
+        "art/ping/turret.png": {
+          "sha256": "8cedb11fab221e261a018297d265cd33483bf6e67a3eec974035a62f405451a3",
+          "size": 724
+        },
+        "art/ping/vaporizer.png": {
+          "sha256": "78bc25b3b78a05d1679ba7953c4f3bcf05ba0984125d7bdeb2744ce74cec399a",
+          "size": 901
+        },
+        "art/ping/wasp.png": {
+          "sha256": "ec6941b558672fb524a928476b49cd9f23cfafa707fdcc4c55d210994323975d",
+          "size": 834
+        },
         "emotes.png": {
           "sha256": "4d9b3ed77e71362236a94c7e81386df92de1ec478b9f136a329fcda9278fe44d",
           "size": 251979
         },
         "hub.js": {
-          "sha256": "bab782ed04cd6030933f12b62eec83f116513e0299090e7068d38a63a8fabc15",
-          "size": 26033
+          "sha256": "de96b1db42d4e1613cc382b5145e98104dc8fb788bca4fff2520f24fe75582bb",
+          "size": 26946
         },
         "icon.svg": {
           "sha256": "bdb53496a3b007245ddca34d0353d4db41762f4e204befff55b30aaa8b71dc88",
           "size": 970
         },
         "manifest.json": {
-          "sha256": "b4c2039e64485d4a53f541c89600afcfa4caf1dae7d49c3cb3e409c415ce05f0",
-          "size": 2521
+          "sha256": "efeef5b90efca5aeb4261084c5ec79e71f872a97b9c5dac342ac58c126482b24",
+          "size": 3776
         },
         "view.css": {
-          "sha256": "535d651343e8b6ae3440e600564a873f3f745d5eb3c7c923464a8db4f20bd9ac",
-          "size": 47784
+          "sha256": "3c17cff3bc90be3e9c0f00b700093d69113047d5997c9b7d5d41ed5c9939db9a",
+          "size": 49472
         },
         "view.js": {
-          "sha256": "446df8d58332d633ce55b857a316ca7d82fd3fdd10aecc7c8951cca2f73864c6",
-          "size": 70320
+          "sha256": "cfea6ffa1078795b92d5760ed82a128ae9d66f00fd1116cbabfc647730b558b1",
+          "size": 75009
         }
       },
       "manifest": {
         "id": "arc-raiders",
         "name": "RaiderFlare",
-        "version": "1.10.0",
+        "version": "1.11.0",
         "description": {
           "en": "An unofficial Edge for ARC Raiders on your Xeneon: in a raid, your health, shield, stamina, ammo and carry load, with the flashlight, map, inventory, push-to-talk and emote keys; between raids, the map conditions of your region with a reminder before your favorites, and the 24 ARC met on each map (how tough, how many, weak point, XP). Map conditions from Embark (MetaForge as a backup), ARC data from arctracker.io and RaidTheory's arcraiders-data. Not affiliated with Embark Studios.",
           "fr": "Un Edge non officiel pour ARC Raiders sur ton Xeneon : en raid, ta santé, ton bouclier, ton endurance, tes munitions et ton poids porté, avec les touches lampe, carte, inventaire, push-to-talk et emotes ; entre deux raids, les conditions des cartes de ta région avec un rappel avant tes favoris, et les 24 ARC de chaque carte (résistance, nombre, point faible, XP). Conditions des cartes par Embark (MetaForge en secours), données des ARC par arctracker.io et arcraiders-data de RaidTheory. Sans lien avec Embark Studios."
@@ -46,6 +366,27 @@
         "sdk": 1,
         "minHub": "0.14.0",
         "changelog": [
+          {
+            "version": "1.11.0",
+            "notes": [
+              {
+                "en": "The ARC on each map show the silhouette the game pings them with; opened, their photo and their frame's health.",
+                "fr": "Les ARC de chaque carte ont la silhouette que le jeu montre quand on les signale ; ouverts, leur photo et la santé de leur châssis."
+              },
+              {
+                "en": "The destination card shows the game's picture of the map or of the condition on now, and \"See the map\" opens the in-game map (drag, pinch, double tap).",
+                "fr": "La carte de destination montre l'illustration du jeu pour la carte ou la condition en cours, et « Voir la carte » ouvre la carte du jeu (glisser, pincer, toucher deux fois)."
+              },
+              {
+                "en": "Map condition names in French are the game's own (Lush Blooms is « Saison des récoltes »), with the newer conditions.",
+                "fr": "Les noms français des conditions sont ceux du jeu (Lush Blooms devient « Saison des récoltes »), avec les conditions plus récentes."
+              },
+              {
+                "en": "Pictures and game data from Teralix42's ArcRaidersAssets.",
+                "fr": "Images et données du jeu tirées d'ArcRaidersAssets de Teralix42."
+              }
+            ]
+          },
           {
             "version": "1.10.0",
             "notes": [
@@ -97,7 +438,7 @@
         "style": "view.css",
         "icon": "icon.svg"
       },
-      "commit": "755afae5a08a3cac2dca5da49c03f2ed0c50278c"
+      "commit": "14ed03233922678c8e2ddd9f92467d0a39eca0ad"
     },
     {
       "id": "discord",
@@ -157,7 +498,7 @@
           }
         ]
       },
-      "commit": "755afae5a08a3cac2dca5da49c03f2ed0c50278c"
+      "commit": "14ed03233922678c8e2ddd9f92467d0a39eca0ad"
     },
     {
       "id": "edgeplay",
@@ -206,39 +547,67 @@
         "style": "view.css",
         "icon": "icon.svg"
       },
-      "commit": "755afae5a08a3cac2dca5da49c03f2ed0c50278c"
+      "commit": "14ed03233922678c8e2ddd9f92467d0a39eca0ad"
     },
     {
       "id": "flaresync",
-      "version": "1.5.3",
+      "version": "1.6.0",
       "verified": true,
       "path": "modules/flaresync",
       "files": {
         "hub.js": {
-          "sha256": "b420061eb468d58093afb59d5f0664fea624ddadaa2fd5c5712d7a053fe6c885",
-          "size": 100278
+          "sha256": "0c75409bc12dee194847f1926988a79e9598040b04750a5406e13f932c4e9587",
+          "size": 101576
         },
         "icon.svg": {
           "sha256": "d414b04db9ae679954d8e0879b81f7933c7425e3f5191bc2a2047c01336af9bd",
           "size": 807
         },
         "manifest.json": {
-          "sha256": "78762c235fa2c36bcfab72a9e851625fbabd2f13fd827e464faa21b5a68d0e80",
-          "size": 3396
+          "sha256": "cb29814cc15d02b00b4505ce72935cfa5d4d23465a29df8db0217a8da977bd0c",
+          "size": 3683
+        },
+        "trader/apollo.png": {
+          "sha256": "e7c15e7ff12128a9b6cae1a115296034a4a1ae6d9ffeb5176cd161debefa7dc7",
+          "size": 36471
+        },
+        "trader/bilguun.png": {
+          "sha256": "a45f5958557121d39b711dfa4e76dbdabdfaf2fc16728895f6df266a100f807f",
+          "size": 35295
+        },
+        "trader/celeste.png": {
+          "sha256": "f99b4b1645b80b31d26df9c85ce2f5f6b2e0d0423d7204b9ae85947cec77b652",
+          "size": 38309
+        },
+        "trader/ermal.png": {
+          "sha256": "e37455cd3174ba7b2343b72cb313ac73e6e01f5ed5c83889be271eff789d2b10",
+          "size": 34727
+        },
+        "trader/lance.png": {
+          "sha256": "484cd529487484acdbb17bb3c1411a1e806abf08d380e7a17debe464486d3945",
+          "size": 33665
+        },
+        "trader/shani.png": {
+          "sha256": "96b81a39b916b845ccf33a412c54f0063c4175f4e9a6989d506bdc43a818c6f2",
+          "size": 35311
+        },
+        "trader/tianwen.png": {
+          "sha256": "4883b0a62a8bb15f9f9fbda102e630e133fe33e3a530b99f47af16432442b2e5",
+          "size": 38485
         },
         "view.css": {
-          "sha256": "54444394a7e06faeb14c306f64b5be04fa23fc3503a2fed3ad77872c53b5ec7a",
-          "size": 27554
+          "sha256": "f8e7149672452721aceb773a271e6dae40ef3dcce7544b66ca53962dd92419b3",
+          "size": 27800
         },
         "view.js": {
-          "sha256": "b182c325a2eaf8202db77f7cb62852365095ed817c71a6fdf1028fcc437fe465",
-          "size": 56006
+          "sha256": "5bd2a484708e01cd0cf484c9f280bb8bc9bd277151a3361c2d8966e5a50252ce",
+          "size": 73547
         }
       },
       "manifest": {
         "id": "flaresync",
         "name": "FlareSync",
-        "version": "1.5.3",
+        "version": "1.6.0",
         "description": {
           "en": "An unofficial add-on to RaiderFlare for ArcTracker users: your ArcTracker account in a FlareSync tab on your Xeneon. Items still needed for quests, workshop and projects (with the stash room they take, what you can craft now and where to find them), weapon upgrades you can make, quests in progress, research, stash, recent raids and workshop levels, with a pop-up when a sync brings progress. Uses your own ArcTracker app and personal keys, kept on your PC. Not affiliated with ArcTracker or Embark Studios.",
           "fr": "Un module complémentaire non officiel de RaiderFlare pour les utilisateurs d'ArcTracker : ton compte ArcTracker dans un onglet FlareSync sur ton Xeneon. Objets encore à trouver pour les quêtes, l'atelier et les projets (avec la place qu'ils prennent, ce que tu peux fabriquer tout de suite et où les trouver), améliorations d'armes possibles, quêtes en cours, recherche, réserve, derniers raids et niveaux de l'atelier, avec une notification quand une synchro apporte du progrès. Utilise ta propre app et tes clés ArcTracker, gardées sur ton PC. Sans lien avec ArcTracker ni Embark Studios."
@@ -249,6 +618,15 @@
         "addonOf": "arc-raiders",
         "addonOfMin": "1.7.0",
         "changelog": [
+          {
+            "version": "1.6.0",
+            "notes": [
+              {
+                "en": "Each quest shows its trader's portrait (from Teralix42's ArcRaidersAssets).",
+                "fr": "Chaque quête montre le portrait de son marchand (tiré d'ArcRaidersAssets de Teralix42)."
+              }
+            ]
+          },
           {
             "version": "1.5.3",
             "notes": [
@@ -316,7 +694,7 @@
         "style": "view.css",
         "icon": "icon.svg"
       },
-      "commit": "755afae5a08a3cac2dca5da49c03f2ed0c50278c"
+      "commit": "14ed03233922678c8e2ddd9f92467d0a39eca0ad"
     }
   ],
   "revoked": []
