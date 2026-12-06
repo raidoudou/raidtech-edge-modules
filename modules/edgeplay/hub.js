@@ -29,23 +29,23 @@ var __toESM = (mod, isNodeMode, target) => (target = mod != null ? __create(__ge
 ));
 var __toCommonJS = (mod) => __copyProps(__defProp({}, "__esModule", { value: true }), mod);
 
-// hub-lib:x:\dev\raidtech edge\apps\hub\src\i18n.ts
+// hub-lib:c:\users\raid\appdata\local\temp\claude\s\620520963941\scratchpad\rel-0.16.10\apps\hub\src\i18n.ts
 var require_i18n = __commonJS({
-  "hub-lib:x:\\dev\\raidtech edge\\apps\\hub\\src\\i18n.ts"(exports2, module2) {
+  "hub-lib:c:\\users\\raid\\appdata\\local\\temp\\claude\\s\\620520963941\\scratchpad\\rel-0.16.10\\apps\\hub\\src\\i18n.ts"(exports2, module2) {
     module2.exports = globalThis.RaidtechEdgeHub.i18n;
   }
 });
 
-// hub-lib:x:\dev\raidtech edge\apps\hub\src\module.ts
+// hub-lib:c:\users\raid\appdata\local\temp\claude\s\620520963941\scratchpad\rel-0.16.10\apps\hub\src\module.ts
 var require_module = __commonJS({
-  "hub-lib:x:\\dev\\raidtech edge\\apps\\hub\\src\\module.ts"(exports2, module2) {
+  "hub-lib:c:\\users\\raid\\appdata\\local\\temp\\claude\\s\\620520963941\\scratchpad\\rel-0.16.10\\apps\\hub\\src\\module.ts"(exports2, module2) {
     module2.exports = globalThis.RaidtechEdgeHub.module;
   }
 });
 
-// hub-lib:x:\dev\raidtech edge\apps\hub\src\runtime.ts
+// hub-lib:c:\users\raid\appdata\local\temp\claude\s\620520963941\scratchpad\rel-0.16.10\apps\hub\src\runtime.ts
 var require_runtime = __commonJS({
-  "hub-lib:x:\\dev\\raidtech edge\\apps\\hub\\src\\runtime.ts"(exports2, module2) {
+  "hub-lib:c:\\users\\raid\\appdata\\local\\temp\\claude\\s\\620520963941\\scratchpad\\rel-0.16.10\\apps\\hub\\src\\runtime.ts"(exports2, module2) {
     module2.exports = { ...globalThis.RaidtechEdgeHub.runtime, resourcePath: (name) => require("node:path").join(__dirname, name) };
   }
 });
