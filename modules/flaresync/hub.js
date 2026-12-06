@@ -2220,7 +2220,7 @@ function createFlareSyncModule(opts = {}) {
     return true;
   }
   return {
-    info: { id: FLARE_ID, name: "FlareSync", version: "1.5.2" },
+    info: { id: FLARE_ID, name: "FlareSync", version: "1.5.3" },
     start(context) {
       ctx = context;
       stopped = false;
