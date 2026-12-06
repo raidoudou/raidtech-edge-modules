@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "repo": "raidoudou/raidtech-edge-modules",
-  "generated": "2026-12-06T18:32:59.536Z",
+  "generated": "2026-12-06T19:55:03.876Z",
   "modules": [
     {
       "id": "arc-raiders",
@@ -460,17 +460,17 @@
         "style": "view.css",
         "icon": "icon.svg"
       },
-      "commit": "4cba6242a03b54d5d4b0744745018f43dd4385a8"
+      "commit": "50e381cbb93f5ff7bfc1bb2645fd45616b5fe0fe"
     },
     {
       "id": "discord",
-      "version": "1.4.0",
+      "version": "1.4.1",
       "verified": true,
       "path": "modules/discord",
       "files": {
         "hub.js": {
-          "sha256": "bf00659663b005b6841118a8453c21f6fe7b35a7e6f9714a95f3e75820378c28",
-          "size": 81908
+          "sha256": "0abe20de43726be68c0b1b10eae89eea145dc587152d47c0f96cc3152194397a",
+          "size": 82274
         },
         "icon.svg": {
           "sha256": "dcc359bb85ef97efda433eecdd1845f61fef82668cdd4b677256733a11e0faf1",
@@ -481,22 +481,22 @@
           "size": 8983
         },
         "manifest.json": {
-          "sha256": "ff56a43cd1f56fb05bcbd524302073664c667ecbd51322620fc4165135531131",
-          "size": 3414
+          "sha256": "2909c27e74c70faa6139feee8d5c3005a2bda5e1f26d3fc9ec308731e9d3de9d",
+          "size": 3702
         },
         "view.css": {
           "sha256": "51ce665d58b34981e48a393769cdd2d6b50a77416f19254f6bd4ff0cc170e53f",
           "size": 54250
         },
         "view.js": {
-          "sha256": "7a9536a21f7af8bcd2bcf3ada72ce75efa900df5edd57bec611a52152a0397ec",
-          "size": 69403
+          "sha256": "32fe16fe773d175ff28cfdc0a11bd510219c7f0447baaf705b85b588aeae2bd0",
+          "size": 69402
         }
       },
       "manifest": {
         "id": "discord",
         "name": "EdgeCord",
-        "version": "1.4.0",
+        "version": "1.4.1",
         "description": {
           "en": "An unofficial companion for Discord on your Xeneon: your voice channel, chat, DMs, soundboard and notifications by touch, with the Edge Island. Not affiliated with Discord.",
           "fr": "Un compagnon non officiel pour Discord sur ton Xeneon : ton salon vocal, le chat, les MP, la soundboard et les notifications au doigt, avec l'Edge Island. Sans lien avec Discord."
@@ -509,6 +509,15 @@
         "style": "view.css",
         "icon": "icon.svg",
         "changelog": [
+          {
+            "version": "1.4.1",
+            "notes": [
+              {
+                "en": "EdgeCord's icon in the dock and on the home screen is the same size as the others.",
+                "fr": "L'icône d'EdgeCord dans le dock et sur l'accueil a la même taille que les autres."
+              }
+            ]
+          },
           {
             "version": "1.4.0",
             "notes": [
@@ -556,11 +565,11 @@
           }
         ]
       },
-      "commit": "4cba6242a03b54d5d4b0744745018f43dd4385a8"
+      "commit": "50e381cbb93f5ff7bfc1bb2645fd45616b5fe0fe"
     },
     {
       "id": "edgeplay",
-      "version": "1.7.1",
+      "version": "1.7.2",
       "verified": true,
       "path": "modules/edgeplay",
       "files": {
@@ -569,30 +578,30 @@
           "size": 12195
         },
         "hub.js": {
-          "sha256": "b74f873f8bde1d8e71f42a83c26dfb2e5c49e94e3522f5043d381665d5e242f8",
-          "size": 71298
+          "sha256": "6ae35c09aef0b2a590d2b73d909da6c5ae3bee50d761aaeed42bb7bd61fce649",
+          "size": 71664
         },
         "icon.svg": {
           "sha256": "da8e669b7ee1dd91cbaf3a16e818579947e464df58bf2e5774c156f8799698b4",
           "size": 748
         },
         "manifest.json": {
-          "sha256": "5906725bc2dfe880ab888b1811248ce43949e3a72356a6e7338319305e509f8f",
-          "size": 6282
+          "sha256": "d4c9b60bd46e75f2551bced6cd6ab5df96bffcb5ca0370a98b1d4b46883ba0fb",
+          "size": 6572
         },
         "view.css": {
           "sha256": "28895b41d3987c70fab01562f1d473a4cf58dd68257ed21ae4fecca394ecefa2",
           "size": 41196
         },
         "view.js": {
-          "sha256": "4e1bf367a5376cb186b6b39a82128fc5b6c918897a6823ea4973af25049bad64",
+          "sha256": "caf7804f38281d29a47165aa70bef82987bd29f0fcd3a170acfa8dacdb1532d3",
           "size": 64963
         }
       },
       "manifest": {
         "id": "edgeplay",
         "name": "EdgeStart",
-        "version": "1.7.1",
+        "version": "1.7.2",
         "description": {
           "en": "Your installed games on your Xeneon: covers, a sheet with your playtime and last session, a Play button, and a timer while you play. Steam, Epic, Battle.net, Riot, Ubisoft Connect, GOG, Rockstar, EA app, Xbox, HoYoPlay, Amazon, Star Citizen, Roblox and Minecraft.",
           "fr": "Tes jeux installés sur ton Xeneon : jaquettes, une fiche avec ton temps de jeu et ta dernière partie, un bouton Jouer, et un chrono pendant que tu joues. Steam, Epic, Battle.net, Riot, Ubisoft Connect, GOG, Rockstar, EA app, Xbox, HoYoPlay, Amazon, Star Citizen, Roblox et Minecraft."
@@ -601,6 +610,15 @@
         "sdk": 1,
         "minHub": "0.12.4",
         "changelog": [
+          {
+            "version": "1.7.2",
+            "notes": [
+              {
+                "en": "EdgeStart's icon in the dock and on the home screen is the same size as the others.",
+                "fr": "L'icône d'EdgeStart dans le dock et sur l'accueil a la même taille que les autres."
+              }
+            ]
+          },
           {
             "version": "1.7.1",
             "notes": [
@@ -701,7 +719,7 @@
         "style": "view.css",
         "icon": "icon.svg"
       },
-      "commit": "4cba6242a03b54d5d4b0744745018f43dd4385a8"
+      "commit": "50e381cbb93f5ff7bfc1bb2645fd45616b5fe0fe"
     },
     {
       "id": "flaresync",
@@ -866,7 +884,7 @@
         "style": "view.css",
         "icon": "icon.svg"
       },
-      "commit": "4cba6242a03b54d5d4b0744745018f43dd4385a8"
+      "commit": "50e381cbb93f5ff7bfc1bb2645fd45616b5fe0fe"
     }
   ],
   "revoked": []
