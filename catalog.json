@@ -1,11 +1,11 @@
 {
   "schema": 1,
   "repo": "raidoudou/raidtech-edge-modules",
-  "generated": "2026-12-06T14:37:13.057Z",
+  "generated": "2026-12-06T14:52:22.950Z",
   "modules": [
     {
       "id": "arc-raiders",
-      "version": "1.11.0",
+      "version": "1.12.0",
       "verified": true,
       "path": "modules/arc-raiders",
       "files": {
@@ -342,22 +342,22 @@
           "size": 970
         },
         "manifest.json": {
-          "sha256": "efeef5b90efca5aeb4261084c5ec79e71f872a97b9c5dac342ac58c126482b24",
-          "size": 3776
+          "sha256": "1fb91bda277490e7225b4b0d94b86c131d002ded094bd614125ffdfb61b5dc5b",
+          "size": 4750
         },
         "view.css": {
-          "sha256": "3c17cff3bc90be3e9c0f00b700093d69113047d5997c9b7d5d41ed5c9939db9a",
-          "size": 49472
+          "sha256": "e535ff570a5172f598a137d150624b39af4297fa7e303a116704bec84c52946d",
+          "size": 49946
         },
         "view.js": {
-          "sha256": "cfea6ffa1078795b92d5760ed82a128ae9d66f00fd1116cbabfc647730b558b1",
-          "size": 75009
+          "sha256": "3fa207cca1fbd074904477e0ff18bce72d6e6fb92c45ddaed10bdf8b2601b721",
+          "size": 77491
         }
       },
       "manifest": {
         "id": "arc-raiders",
         "name": "RaiderFlare",
-        "version": "1.11.0",
+        "version": "1.12.0",
         "description": {
           "en": "An unofficial Edge for ARC Raiders on your Xeneon: in a raid, your health, shield, stamina, ammo and carry load, with the flashlight, map, inventory, push-to-talk and emote keys; between raids, the map conditions of your region with a reminder before your favorites, and the 24 ARC met on each map (how tough, how many, weak point, XP). Map conditions from Embark (MetaForge as a backup), ARC data from arctracker.io and RaidTheory's arcraiders-data. Not affiliated with Embark Studios.",
           "fr": "Un Edge non officiel pour ARC Raiders sur ton Xeneon : en raid, ta santé, ton bouclier, ton endurance, tes munitions et ton poids porté, avec les touches lampe, carte, inventaire, push-to-talk et emotes ; entre deux raids, les conditions des cartes de ta région avec un rappel avant tes favoris, et les 24 ARC de chaque carte (résistance, nombre, point faible, XP). Conditions des cartes par Embark (MetaForge en secours), données des ARC par arctracker.io et arcraiders-data de RaidTheory. Sans lien avec Embark Studios."
@@ -366,6 +366,19 @@
         "sdk": 1,
         "minHub": "0.14.0",
         "changelog": [
+          {
+            "version": "1.12.0",
+            "notes": [
+              {
+                "en": "With Raidtech Edge Hub 0.16.1 or later, the raid HUD and the map condition reminders show in the hub's Edge Island: placed away from buttons, ordered with the other Edges (a raid goes before a reminder, being downed becomes an alert) and following the island settings of the control panel.",
+                "fr": "Avec Raidtech Edge Hub 0.16.1 ou plus récent, le HUD du raid et les rappels de conditions s'affichent dans une Edge Island du hub : placée loin des boutons, classée avec les autres Edges (un raid passe avant un rappel, être à terre devient une alerte) et suivant les réglages des Islands du panneau de contrôle."
+              },
+              {
+                "en": "A reminder can be swiped away, and it stays in the recent pop-ups of the control panel.",
+                "fr": "Un rappel se balaie pour le fermer, et reste dans les pop-ups récentes du panneau de contrôle."
+              }
+            ]
+          },
           {
             "version": "1.11.0",
             "notes": [
@@ -438,7 +451,7 @@
         "style": "view.css",
         "icon": "icon.svg"
       },
-      "commit": "5ac08e0de063d4863fd31b897bf3f041e787f52b"
+      "commit": "c402af1a854ea8f3a537b4477e4f413c25c9e193"
     },
     {
       "id": "discord",
@@ -516,11 +529,11 @@
           }
         ]
       },
-      "commit": "5ac08e0de063d4863fd31b897bf3f041e787f52b"
+      "commit": "c402af1a854ea8f3a537b4477e4f413c25c9e193"
     },
     {
       "id": "edgeplay",
-      "version": "1.2.0",
+      "version": "1.3.0",
       "verified": true,
       "path": "modules/edgeplay",
       "files": {
@@ -537,22 +550,22 @@
           "size": 748
         },
         "manifest.json": {
-          "sha256": "0377ac0157e25ffaa94c93a3d78a613b420ab88b23c25880adc78c2a7ffb42cf",
-          "size": 708
+          "sha256": "dc1ecdee2a23588db6eb6ca85cc7180e2dfdeec4077f44766ebe170d29c76f02",
+          "size": 1315
         },
         "view.css": {
-          "sha256": "d958bcc45a6a81365a8ea23713139c654775da721be6b4d67362c81dd04e6a0f",
-          "size": 39482
+          "sha256": "36fb9f05901f6a5f48010ef5ad212030230ab0756621c875e0d2b4e28160d6d6",
+          "size": 39730
         },
         "view.js": {
-          "sha256": "9639f72fb576b57e573a7502699d3185cebada679c6e500fbe5507dd25c38740",
-          "size": 62620
+          "sha256": "136da6ee3f8acd559b79e362c4838532ebc6e8c8952043a12a95e9a941d76903",
+          "size": 63028
         }
       },
       "manifest": {
         "id": "edgeplay",
         "name": "EdgePlay",
-        "version": "1.2.0",
+        "version": "1.3.0",
         "description": {
           "en": "Your installed games on your Xeneon: covers, a sheet with your playtime and last session, a Play button, and a timer while you play. Steam, Epic, Battle.net, Riot, Ubisoft Connect, GOG, Rockstar, EA app and Xbox.",
           "fr": "Tes jeux installés sur ton Xeneon : jaquettes, une fiche avec ton temps de jeu et ta dernière partie, un bouton Jouer, et un chrono pendant que tu joues. Steam, Epic, Battle.net, Riot, Ubisoft Connect, GOG, Rockstar, EA app et Xbox."
@@ -560,16 +573,27 @@
         "author": "raidoudou",
         "sdk": 1,
         "minHub": "0.12.4",
+        "changelog": [
+          {
+            "version": "1.3.0",
+            "notes": [
+              {
+                "en": "With Raidtech Edge Hub 0.16.1 or later, the game you are playing shows in the hub's Edge Island (cover, name, timer), placed and ordered with the other Edges' islands and following the island settings of the control panel.",
+                "fr": "Avec Raidtech Edge Hub 0.16.1 ou plus récent, le jeu en cours s'affiche dans une Edge Island du hub (jaquette, nom, chrono), placée et classée avec les Islands des autres Edges et suivant les réglages des Islands du panneau de contrôle."
+              }
+            ]
+          }
+        ],
         "hub": "hub.js",
         "view": "view.js",
         "style": "view.css",
         "icon": "icon.svg"
       },
-      "commit": "5ac08e0de063d4863fd31b897bf3f041e787f52b"
+      "commit": "c402af1a854ea8f3a537b4477e4f413c25c9e193"
     },
     {
       "id": "flaresync",
-      "version": "1.6.0",
+      "version": "1.7.0",
       "verified": true,
       "path": "modules/flaresync",
       "files": {
@@ -610,22 +634,22 @@
           "size": 807
         },
         "manifest.json": {
-          "sha256": "cb29814cc15d02b00b4505ce72935cfa5d4d23465a29df8db0217a8da977bd0c",
-          "size": 3683
+          "sha256": "1a18f077aae58c65c6f017ae3721cad0b9e288aa94f1bfd964e0b754da6d6cc9",
+          "size": 4459
         },
         "view.css": {
-          "sha256": "f8e7149672452721aceb773a271e6dae40ef3dcce7544b66ca53962dd92419b3",
-          "size": 27800
+          "sha256": "51e2492372feddf8602f37b3f71647b42a1ad9dfb53d9d3aed4f731ee4c62834",
+          "size": 27974
         },
         "view.js": {
-          "sha256": "5bd2a484708e01cd0cf484c9f280bb8bc9bd277151a3361c2d8966e5a50252ce",
-          "size": 73547
+          "sha256": "76a73bd5fc199d7769be0dc429642f54b077335937458a1e6423a97a3f5f4006",
+          "size": 74198
         }
       },
       "manifest": {
         "id": "flaresync",
         "name": "FlareSync",
-        "version": "1.6.0",
+        "version": "1.7.0",
         "description": {
           "en": "An unofficial add-on to RaiderFlare for ArcTracker users: your ArcTracker account in a FlareSync tab on your Xeneon. Items still needed for quests, workshop and projects (with the stash room they take, what you can craft now and where to find them), weapon upgrades you can make, quests in progress, research, stash, recent raids and workshop levels, with a pop-up when a sync brings progress. Uses your own ArcTracker app and personal keys, kept on your PC. Not affiliated with ArcTracker or Embark Studios.",
           "fr": "Un module complémentaire non officiel de RaiderFlare pour les utilisateurs d'ArcTracker : ton compte ArcTracker dans un onglet FlareSync sur ton Xeneon. Objets encore à trouver pour les quêtes, l'atelier et les projets (avec la place qu'ils prennent, ce que tu peux fabriquer tout de suite et où les trouver), améliorations d'armes possibles, quêtes en cours, recherche, réserve, derniers raids et niveaux de l'atelier, avec une notification quand une synchro apporte du progrès. Utilise ta propre app et tes clés ArcTracker, gardées sur ton PC. Sans lien avec ArcTracker ni Embark Studios."
@@ -634,8 +658,17 @@
         "sdk": 1,
         "minHub": "0.14.0",
         "addonOf": "arc-raiders",
-        "addonOfMin": "1.7.0",
+        "addonOfMin": "1.12.0",
         "changelog": [
+          {
+            "version": "1.7.0",
+            "notes": [
+              {
+                "en": "With Raidtech Edge Hub 0.16.1 or later, sync pop-ups have their own Edge Island: they can show next to the raid HUD (turn on \"Quiet while playing\" in the island settings to keep them for later), swipe away, and stay in the control panel's recent pop-ups. Needs RaiderFlare 1.12.0.",
+                "fr": "Avec Raidtech Edge Hub 0.16.1 ou plus récent, les pop-ups de synchro ont leur propre Edge Island : elles peuvent s'afficher à côté du HUD du raid (active « Calme pendant le jeu » dans les réglages des Islands pour les garder pour plus tard), se balaient pour les fermer et restent dans les pop-ups récentes du panneau de contrôle. Nécessite RaiderFlare 1.12.0."
+              }
+            ]
+          },
           {
             "version": "1.6.0",
             "notes": [
@@ -712,7 +745,7 @@
         "style": "view.css",
         "icon": "icon.svg"
       },
-      "commit": "5ac08e0de063d4863fd31b897bf3f041e787f52b"
+      "commit": "c402af1a854ea8f3a537b4477e4f413c25c9e193"
     }
   ],
   "revoked": []
