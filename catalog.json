@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "repo": "raidoudou/raidtech-edge-modules",
-  "generated": "2026-12-06T02:17:41.687Z",
+  "generated": "2026-12-06T02:19:28.905Z",
   "modules": [
     {
       "id": "arc-raiders",
@@ -46,7 +46,7 @@
         "style": "view.css",
         "icon": "icon.svg"
       },
-      "commit": "32ae4ab5fd5420bd5806c365c627c73303150f00"
+      "commit": "b5329887e336a23c7ee6887aecf36424e5af0f6a"
     },
     {
       "id": "discord",
@@ -95,7 +95,7 @@
         "style": "view.css",
         "icon": "icon.svg"
       },
-      "commit": "32ae4ab5fd5420bd5806c365c627c73303150f00"
+      "commit": "b5329887e336a23c7ee6887aecf36424e5af0f6a"
     },
     {
       "id": "edgeplay",
@@ -144,39 +144,39 @@
         "style": "view.css",
         "icon": "icon.svg"
       },
-      "commit": "32ae4ab5fd5420bd5806c365c627c73303150f00"
+      "commit": "b5329887e336a23c7ee6887aecf36424e5af0f6a"
     },
     {
       "id": "flaresync",
-      "version": "1.2.0",
+      "version": "1.3.0",
       "verified": true,
       "path": "modules/flaresync",
       "files": {
         "hub.js": {
-          "sha256": "232f8a1c558145fc9bb000e86e230a6f14082d42a3e04be03fc40ba6cbe6a8d5",
-          "size": 66396
+          "sha256": "3cf2389a4f8ae2307a61c4773ca709637959e2aaaa62bd42795ed67b4aab0d91",
+          "size": 74267
         },
         "icon.svg": {
           "sha256": "d414b04db9ae679954d8e0879b81f7933c7425e3f5191bc2a2047c01336af9bd",
           "size": 807
         },
         "manifest.json": {
-          "sha256": "745e71fc844696bcb40a7853cd62c9dce4c3a0596dbcb4b78e2892b39d8a5a84",
+          "sha256": "1e79cdd01b3d1a9117f5f6371d8656730e0b16c0e19ae68329b4af3dda2f6e94",
           "size": 1203
         },
         "view.css": {
-          "sha256": "c47af1aa178b8c32b76b35d95fe4e3a2a0ea05b5de3ac4eea8f11067f3470a13",
-          "size": 26291
+          "sha256": "e8bae115be4a9b92455aa3a5b33c6040c350e8abc00ba1af93311df261f43e1c",
+          "size": 26468
         },
         "view.js": {
-          "sha256": "d2570524057e3116152a2af62ec779c7681b71547d8398243ca15a6d247c72ac",
-          "size": 49890
+          "sha256": "2bd75916bbfd6de6904439e5c5fe4c8a5bf825aaac51ac74919aed858b457284",
+          "size": 50214
         }
       },
       "manifest": {
         "id": "flaresync",
         "name": "FlareSync",
-        "version": "1.2.0",
+        "version": "1.3.0",
         "description": {
           "en": "An unofficial add-on to RaiderFlare for ArcTracker users: your ArcTracker account in a FlareSync tab on your Xeneon. Items still needed for quests, workshop and projects, what to sell or recycle, quests in progress, recent raids and workshop levels, with a pop-up when a sync brings progress. Uses your own ArcTracker app and personal keys, kept on your PC. Not affiliated with ArcTracker or Embark Studios.",
           "fr": "Un module complémentaire non officiel de RaiderFlare pour les utilisateurs d'ArcTracker : ton compte ArcTracker dans un onglet FlareSync sur ton Xeneon. Objets encore à trouver pour les quêtes, l'atelier et les projets, quoi vendre ou recycler, quêtes en cours, derniers raids et niveaux de l'atelier, avec une notification quand une synchro apporte du progrès. Utilise ta propre app et tes clés ArcTracker, gardées sur ton PC. Sans lien avec ArcTracker ni Embark Studios."
@@ -191,7 +191,7 @@
         "style": "view.css",
         "icon": "icon.svg"
       },
-      "commit": "32ae4ab5fd5420bd5806c365c627c73303150f00"
+      "commit": "b5329887e336a23c7ee6887aecf36424e5af0f6a"
     }
   ],
   "revoked": []
