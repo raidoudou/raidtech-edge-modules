@@ -57,10 +57,10 @@ __export(hub_exports, {
   default: () => createEdgePlayModule
 });
 module.exports = __toCommonJS(hub_exports);
-var import_node_child_process3 = require("node:child_process");
+var import_node_child_process4 = require("node:child_process");
 var import_node_crypto2 = require("node:crypto");
-var import_node_fs3 = __toESM(require("node:fs"), 1);
-var import_node_path3 = __toESM(require("node:path"), 1);
+var import_node_fs5 = __toESM(require("node:fs"), 1);
+var import_node_path5 = __toESM(require("node:path"), 1);
 var import_i18n = __toESM(require_i18n(), 1);
 var import_module = __toESM(require_module(), 1);
 
@@ -199,7 +199,7 @@ async function readEpic(artDir, root = process.env.ProgramData) {
   }
   return Promise.all(
     items.map(async (item) => {
-      const game = {
+      const game2 = {
         id: `epic:${item.appName}`,
         source: "epic",
         name: item.displayName,
@@ -216,14 +216,14 @@ async function readEpic(artDir, root = process.env.ProgramData) {
           urls.hero ? cacheArt(urls.hero, artDir) : void 0,
           urls.logo ? cacheArt(urls.logo, artDir) : void 0
         ]);
-        if (cover) game.art.cover = cover;
+        if (cover) game2.art.cover = cover;
         if (hero) {
-          game.art.hero = hero;
-          game.art.header = hero;
+          game2.art.hero = hero;
+          game2.art.header = hero;
         }
-        if (logo) game.art.logo = logo;
+        if (logo) game2.art.logo = logo;
       }
-      return game;
+      return game2;
     })
   );
 }
@@ -332,6 +332,317 @@ var FrontHelper = class {
   }
 };
 
+// modules/edgeplay/launchers.ts
+var import_node_fs2 = __toESM(require("node:fs"), 1);
+var import_node_path2 = __toESM(require("node:path"), 1);
+
+// modules/edgeplay/registry.ts
+var import_node_child_process2 = require("node:child_process");
+var REG_ROOTS = [
+  "HKLM:\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Uninstall",
+  "HKLM:\\SOFTWARE\\WOW6432Node\\Microsoft\\Windows\\CurrentVersion\\Uninstall",
+  "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Uninstall",
+  "HKLM:\\SOFTWARE\\WOW6432Node\\Ubisoft\\Launcher\\Installs",
+  "HKLM:\\SOFTWARE\\WOW6432Node\\Rockstar Games",
+  "HKLM:\\SOFTWARE\\WOW6432Node\\GOG.com\\Games"
+];
+var UNINSTALL_ROOTS = REG_ROOTS.slice(0, 3);
+function parseRegJson(text) {
+  let raw;
+  try {
+    raw = JSON.parse(text.replace(/^﻿/, "").trim() || "[]");
+  } catch {
+    return [];
+  }
+  const list = Array.isArray(raw) ? raw : [raw];
+  const out = [];
+  for (const item of list) {
+    if (!item || typeof item !== "object") continue;
+    const { root, key, values } = item;
+    if (typeof root !== "string" || typeof key !== "string" || !values || typeof values !== "object") continue;
+    const v = {};
+    for (const [name, value] of Object.entries(values)) {
+      if (typeof value === "string") v[name] = value;
+      else if (typeof value === "number") v[name] = String(value);
+    }
+    out.push({ root, key, values: v });
+  }
+  return out;
+}
+var SCRIPT = `
+[Console]::OutputEncoding = [System.Text.Encoding]::UTF8
+$out = foreach ($root in @(${REG_ROOTS.map((r) => `'${r}'`).join(",")})) {
+  if (-not (Test-Path $root)) { continue }
+  foreach ($k in Get-ChildItem $root -ErrorAction SilentlyContinue) {
+    $v = @{}
+    foreach ($n in $k.GetValueNames()) { if ($n) { $v[$n] = [string]$k.GetValue($n) } }
+    [pscustomobject]@{ root = $root; key = $k.PSChildName; values = $v }
+  }
+}
+ConvertTo-Json -InputObject @($out) -Depth 3 -Compress
+`;
+function readRegistry() {
+  if (process.platform !== "win32") return Promise.resolve([]);
+  return new Promise((resolve, reject) => {
+    (0, import_node_child_process2.execFile)(
+      "powershell.exe",
+      ["-NoProfile", "-NonInteractive", "-ExecutionPolicy", "Bypass", "-Command", SCRIPT],
+      { windowsHide: true, timeout: 2e4, maxBuffer: 32 * 1024 * 1024, encoding: "utf8" },
+      (err, stdout) => err ? reject(err) : resolve(parseRegJson(stdout))
+    );
+  });
+}
+
+// modules/edgeplay/launchers.ts
+function isDir(p) {
+  try {
+    return import_node_fs2.default.statSync(p).isDirectory();
+  } catch {
+    return false;
+  }
+}
+function isFile2(p) {
+  try {
+    return import_node_fs2.default.statSync(p).isFile();
+  } catch {
+    return false;
+  }
+}
+function winPath(p) {
+  const n = import_node_path2.default.win32.normalize(p.trim().replace(/^"|"$/g, ""));
+  return n.length > 3 ? n.replace(/[\\/]+$/, "") : n;
+}
+function commandFile(cmd) {
+  const m = /^\s*"([^"]+)"|^\s*(\S+)/.exec(cmd);
+  return m ? m[1] ?? m[2] ?? "" : "";
+}
+function splitArgs(s) {
+  const out = [];
+  for (const m of s.matchAll(/"([^"]*)"|(\S+)/g)) out.push(m[1] ?? m[2]);
+  return out;
+}
+function sizeOf(values) {
+  const kb = Number(values.EstimatedSize);
+  return Number.isFinite(kb) && kb > 0 ? kb * 1024 : 0;
+}
+function game(source, id, name, installDir, how, size = 0) {
+  return { id: `${source}:${id}`, source, name, sizeOnDisk: size, updatePending: false, installDir, art: {}, ...how };
+}
+var uninstall = (reg) => reg.filter((k) => UNINSTALL_ROOTS.includes(k.root));
+var under = (reg, suffix) => reg.filter((k) => k.root.endsWith(suffix));
+var BLIZZARD_CODES = {
+  prometheus: "pro",
+  wow: "wow",
+  fenris: "fen",
+  hs_beta: "wtcg",
+  s1: "s1",
+  s2: "s2",
+  diablo3: "d3",
+  heroes: "hero",
+  osi: "osi",
+  w3: "w3",
+  viper: "vipr",
+  odin: "odin",
+  lazarus: "lazr",
+  zeus: "zeus",
+  fore: "fore",
+  auks: "auks",
+  rtro: "rtro",
+  wlby: "wlby",
+  anbs: "anbs",
+  gryphon: "gry"
+};
+function readBattleNet(reg) {
+  const entries = uninstall(reg).filter((k) => /blizzard/i.test(k.values.Publisher ?? ""));
+  const uidOf = (k) => /--uid=("?)([^"\s]+)\1/.exec(k.values.UninstallString ?? "")?.[2];
+  const app = entries.find((k) => uidOf(k) === "battle.net");
+  const appExe = app?.values.InstallLocation ? import_node_path2.default.win32.join(winPath(app.values.InstallLocation), "Battle.net.exe") : void 0;
+  const out = [];
+  for (const k of entries) {
+    const uid = uidOf(k);
+    const dir = k.values.InstallLocation ? winPath(k.values.InstallLocation) : "";
+    if (!uid || uid === "battle.net" || !dir || !isDir(dir)) continue;
+    const code = BLIZZARD_CODES[uid];
+    let launcher;
+    try {
+      launcher = import_node_fs2.default.readdirSync(dir).find((f) => / Launcher\.exe$/i.test(f));
+    } catch {
+    }
+    let exec;
+    if (launcher) exec = { file: import_node_path2.default.win32.join(dir, launcher), args: code ? [`--productcode=${code}`] : [], cwd: dir };
+    else if (appExe && isFile2(appExe)) exec = { file: appExe, args: code ? [`--exec=launch ${code.toUpperCase()}`] : [] };
+    if (!exec) continue;
+    out.push(game("battlenet", uid, k.values.DisplayName || import_node_path2.default.win32.basename(dir), dir, { exec }, sizeOf(k.values)));
+  }
+  return out;
+}
+function readRiot(reg) {
+  const out = [];
+  for (const k of uninstall(reg)) {
+    const m = /^Riot Game (.+)\.([^.]*)$/.exec(k.key);
+    if (!m || /^riot[_ ]client$/i.test(m[1])) continue;
+    const [, product, patchline] = m;
+    const client = commandFile(k.values.UninstallString ?? "");
+    const dir = k.values.InstallLocation ? winPath(k.values.InstallLocation) : "";
+    if (!dir || !isDir(dir) || !/RiotClientServices\.exe$/i.test(client) || !isFile2(client)) continue;
+    const args = [`--launch-product=${product}`];
+    if (patchline) args.push(`--launch-patchline=${patchline}`);
+    out.push(game("riot", `${product}.${patchline}`, k.values.DisplayName || product, dir, { exec: { file: winPath(client), args } }, sizeOf(k.values)));
+  }
+  return out;
+}
+function readUbisoft(reg) {
+  const names = new Map(uninstall(reg).flatMap((k) => /^Uplay Install (\d+)$/.exec(k.key) ? [[k.key.slice(14), k]] : []));
+  const out = [];
+  for (const k of under(reg, "\\Ubisoft\\Launcher\\Installs")) {
+    if (!/^\d+$/.test(k.key) || !k.values.InstallDir) continue;
+    const dir = winPath(k.values.InstallDir);
+    if (!isDir(dir)) continue;
+    const u = names.get(k.key)?.values;
+    out.push(game("ubisoft", k.key, u?.DisplayName || import_node_path2.default.win32.basename(dir), dir, { launch: `uplay://launch/${k.key}/0` }, u ? sizeOf(u) : 0));
+  }
+  return out;
+}
+function readGog(reg) {
+  const out = [];
+  for (const k of under(reg, "\\GOG.com\\Games")) {
+    const v = k.values;
+    if (v.dependsOn || !v.gameName || !v.path || !v.exe) continue;
+    const dir = winPath(v.path);
+    const exe = winPath(v.exe);
+    if (!isDir(dir) || !isFile2(exe)) continue;
+    const cwd = v.workingDir ? winPath(v.workingDir) : import_node_path2.default.win32.dirname(exe);
+    out.push(game("gog", k.key, v.gameName, dir, { exec: { file: exe, args: splitArgs(v.launchParam ?? ""), cwd } }));
+  }
+  return out;
+}
+function readRockstar(reg) {
+  const keys = under(reg, "\\Rockstar Games");
+  const rgl = keys.find((k) => k.key === "Launcher")?.values.InstallFolder;
+  const launcher = rgl ? import_node_path2.default.win32.join(winPath(rgl), "Launcher.exe") : void 0;
+  const out = [];
+  for (const k of keys) {
+    if (k.key === "Launcher" || /social club/i.test(k.key) || !k.values.InstallFolder) continue;
+    const dir = winPath(k.values.InstallFolder);
+    if (!isDir(dir)) continue;
+    let exec;
+    if (launcher && isFile2(launcher)) exec = { file: launcher, args: ["-launchTitleInFolder", dir] };
+    else {
+      let play;
+      try {
+        play = import_node_fs2.default.readdirSync(dir).find((f) => /^Play.*\.exe$/i.test(f));
+      } catch {
+      }
+      if (play) exec = { file: import_node_path2.default.win32.join(dir, play), args: [], cwd: dir };
+    }
+    if (!exec) continue;
+    const id = k.key.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+    out.push(game("rockstar", id, import_node_path2.default.win32.basename(dir), dir, { exec }));
+  }
+  return out;
+}
+function readLaunchers(reg, known = []) {
+  const taken = known.map((g) => winPath(g.installDir).toLowerCase() + "\\");
+  const inKnown = (dir) => {
+    const d = dir.toLowerCase() + "\\";
+    return taken.some((t) => d.startsWith(t) || t.startsWith(d));
+  };
+  const seen = /* @__PURE__ */ new Set();
+  const out = [];
+  for (const read of [readBattleNet, readRiot, readUbisoft, readGog, readRockstar]) {
+    let found;
+    try {
+      found = read(reg);
+    } catch {
+      continue;
+    }
+    for (const g of found) {
+      if (seen.has(g.id) || inKnown(g.installDir)) continue;
+      seen.add(g.id);
+      out.push(g);
+    }
+  }
+  return out;
+}
+
+// modules/edgeplay/storeart.ts
+var import_node_fs3 = __toESM(require("node:fs"), 1);
+var import_node_path3 = __toESM(require("node:path"), 1);
+var SEARCH = "https://store.steampowered.com/api/storesearch/";
+var CDN = "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps";
+var RETRY_MS = 7 * 24 * 36e5;
+var TIMEOUT_MS = 1e4;
+function normalizeName(name) {
+  return name.normalize("NFKD").replace(/[̀-ͯ]/g, "").toLowerCase().replace(/[®™©]/g, "").replace(/[’']/g, "").replace(/^tom clancys\s+/, "").replace(/[^a-z0-9]+/g, " ").trim();
+}
+function pickApp(name, items) {
+  if (!Array.isArray(items)) return null;
+  const want = normalizeName(name);
+  if (!want) return null;
+  for (const it of items.slice(0, 10)) {
+    if (!it || typeof it !== "object") continue;
+    const { id, name: n } = it;
+    if (typeof id === "number" && Number.isInteger(id) && id > 0 && typeof n === "string" && normalizeName(n) === want) return id;
+  }
+  return null;
+}
+function readLookup(file) {
+  try {
+    const raw = JSON.parse(import_node_fs3.default.readFileSync(file, "utf8"));
+    return raw && typeof raw === "object" && !Array.isArray(raw) ? raw : {};
+  } catch {
+    return {};
+  }
+}
+async function search(name) {
+  try {
+    const url = `${SEARCH}?term=${encodeURIComponent(name)}&l=english&cc=US`;
+    const res = await fetch(url, { signal: AbortSignal.timeout(TIMEOUT_MS) });
+    if (!res.ok) return void 0;
+    const body = await res.json();
+    return pickApp(name, body.items);
+  } catch {
+    return void 0;
+  }
+}
+async function addStoreArt(games, artDir, now = Date.now()) {
+  if (games.length === 0) return;
+  const file = import_node_path3.default.join(artDir, "store-lookup.json");
+  const lookup = readLookup(file);
+  let dirty = false;
+  for (const g of games) {
+    const key = normalizeName(g.name);
+    if (!key) continue;
+    let entry = lookup[key];
+    if (!entry || entry.appid === null && now - entry.at > RETRY_MS) {
+      const appid = await search(g.name);
+      if (appid === void 0) continue;
+      entry = lookup[key] = { appid, at: now };
+      dirty = true;
+    }
+    if (!entry.appid) continue;
+    const base = `${CDN}/${entry.appid}`;
+    const [cover, hero, logo, header] = await Promise.all([
+      cacheArt(`${base}/library_600x900_2x.jpg`, artDir),
+      cacheArt(`${base}/library_hero.jpg`, artDir),
+      cacheArt(`${base}/logo.png`, artDir),
+      cacheArt(`${base}/header.jpg`, artDir)
+    ]);
+    if (cover) g.art.cover = cover;
+    if (hero) g.art.hero = hero;
+    if (logo) g.art.logo = logo;
+    if (header) g.art.header = header;
+  }
+  if (dirty) {
+    try {
+      import_node_fs3.default.mkdirSync(artDir, { recursive: true });
+      import_node_fs3.default.writeFileSync(`${file}.tmp`, JSON.stringify(lookup));
+      import_node_fs3.default.renameSync(`${file}.tmp`, file);
+    } catch {
+    }
+  }
+}
+
 // modules/edgeplay/types.ts
 var EDGEPLAY_ID = "edgeplay";
 var VIEW_IDS = ["featured", "grid", "shelf", "carousel", "list", "cartridges", "horizon", "moons"];
@@ -438,9 +749,9 @@ function trackRunning(saved, runningId, now) {
 }
 
 // modules/edgeplay/steam.ts
-var import_node_child_process2 = require("node:child_process");
-var import_node_fs2 = __toESM(require("node:fs"), 1);
-var import_node_path2 = __toESM(require("node:path"), 1);
+var import_node_child_process3 = require("node:child_process");
+var import_node_fs4 = __toESM(require("node:fs"), 1);
+var import_node_path4 = __toESM(require("node:path"), 1);
 
 // modules/edgeplay/vdf.ts
 function tokenize(text) {
@@ -513,9 +824,9 @@ function parseVdf(text) {
   }
   return block(true);
 }
-function getCI(obj, ...path4) {
+function getCI(obj, ...path6) {
   let cur = obj;
-  for (const key of path4) {
+  for (const key of path6) {
     if (cur === void 0 || typeof cur === "string") return void 0;
     const want = key.toLowerCase();
     const found = Object.keys(cur).find((k) => k.toLowerCase() === want);
@@ -633,16 +944,16 @@ function parseRegValue(stdout, name) {
 }
 
 // modules/edgeplay/steam.ts
-function isFile2(p) {
+function isFile3(p) {
   try {
-    return import_node_fs2.default.statSync(p).isFile();
+    return import_node_fs4.default.statSync(p).isFile();
   } catch {
     return false;
   }
 }
 function readText(p) {
   try {
-    return import_node_fs2.default.readFileSync(p, "utf8");
+    return import_node_fs4.default.readFileSync(p, "utf8");
   } catch {
     return void 0;
   }
@@ -654,17 +965,17 @@ var ART_NAMES = {
   header: { exact: ["library_header.jpg"], suffixed: /^library_header_.+\.jpg$/i }
 };
 function listArt(steamPath, appid) {
-  const cache = import_node_path2.default.join(steamPath, "appcache", "librarycache");
-  const root = import_node_path2.default.join(cache, appid);
+  const cache = import_node_path4.default.join(steamPath, "appcache", "librarycache");
+  const root = import_node_path4.default.join(cache, appid);
   const files = [];
   try {
-    for (const entry of import_node_fs2.default.readdirSync(root, { withFileTypes: true })) {
+    for (const entry of import_node_fs4.default.readdirSync(root, { withFileTypes: true })) {
       if (entry.isFile()) {
         files.push({ dir: root, name: entry.name });
       } else if (entry.isDirectory()) {
-        const dir = import_node_path2.default.join(root, entry.name);
+        const dir = import_node_path4.default.join(root, entry.name);
         try {
-          for (const sub of import_node_fs2.default.readdirSync(dir, { withFileTypes: true })) {
+          for (const sub of import_node_fs4.default.readdirSync(dir, { withFileTypes: true })) {
             if (sub.isFile()) files.push({ dir, name: sub.name });
           }
         } catch {
@@ -679,23 +990,23 @@ function pickArt(listing, kind) {
   const { exact, suffixed } = ART_NAMES[kind];
   for (const name of exact) {
     const hit2 = listing.files.find((f) => f.name.toLowerCase() === name);
-    if (hit2) return import_node_path2.default.join(hit2.dir, hit2.name);
+    if (hit2) return import_node_path4.default.join(hit2.dir, hit2.name);
   }
   const hit = listing.files.find((f) => suffixed.test(f.name));
-  if (hit) return import_node_path2.default.join(hit.dir, hit.name);
+  if (hit) return import_node_path4.default.join(hit.dir, hit.name);
   for (const name of exact) {
-    const flat = import_node_path2.default.join(listing.cache, `${listing.appid}_${name}`);
-    if (isFile2(flat)) return flat;
+    const flat = import_node_path4.default.join(listing.cache, `${listing.appid}_${name}`);
+    if (isFile3(flat)) return flat;
   }
   return void 0;
 }
 function libraries(steamPath) {
-  const text = readText(import_node_path2.default.join(steamPath, "steamapps", "libraryfolders.vdf"));
+  const text = readText(import_node_path4.default.join(steamPath, "steamapps", "libraryfolders.vdf"));
   const listed = text ? libraryPaths(text) : [];
   const seen = /* @__PURE__ */ new Set();
   const out = [];
   for (const p of [steamPath, ...listed]) {
-    const key = import_node_path2.default.normalize(p).toLowerCase();
+    const key = import_node_path4.default.normalize(p).toLowerCase();
     if (seen.has(key)) continue;
     seen.add(key);
     out.push(p);
@@ -705,32 +1016,32 @@ function libraries(steamPath) {
 async function readSteam(paths) {
   if (!paths) return [];
   const { steamPath, userId } = paths;
-  const config = userId ? import_node_path2.default.join(steamPath, "userdata", userId, "config") : void 0;
-  const localText = config ? readText(import_node_path2.default.join(config, "localconfig.vdf")) : void 0;
+  const config = userId ? import_node_path4.default.join(steamPath, "userdata", userId, "config") : void 0;
+  const localText = config ? readText(import_node_path4.default.join(config, "localconfig.vdf")) : void 0;
   const playtimes = localText ? parsePlaytimes(localText) : /* @__PURE__ */ new Map();
-  const collText = config ? readText(import_node_path2.default.join(config, "cloudstorage", "cloud-storage-namespace-1.json")) : void 0;
+  const collText = config ? readText(import_node_path4.default.join(config, "cloudstorage", "cloud-storage-namespace-1.json")) : void 0;
   const collections = collText ? parseCollections(collText) : { favorites: /* @__PURE__ */ new Set(), hidden: /* @__PURE__ */ new Set() };
   const games = [];
   const seenIds = /* @__PURE__ */ new Set();
   for (const library of libraries(steamPath)) {
-    const apps = import_node_path2.default.join(library, "steamapps");
+    const apps = import_node_path4.default.join(library, "steamapps");
     let files;
     try {
-      files = import_node_fs2.default.readdirSync(apps).filter((f) => /^appmanifest_\d+\.acf$/i.test(f));
+      files = import_node_fs4.default.readdirSync(apps).filter((f) => /^appmanifest_\d+\.acf$/i.test(f));
     } catch {
       continue;
     }
     for (const file of files) {
-      const text = readText(import_node_path2.default.join(apps, file));
+      const text = readText(import_node_path4.default.join(apps, file));
       const manifest = text ? parseAppManifest(text) : null;
       if (!manifest || seenIds.has(manifest.appid)) continue;
-      const common = import_node_path2.default.join(apps, "common");
-      const installDir = import_node_path2.default.join(common, manifest.installdir);
-      const inside = import_node_path2.default.relative(common, installDir);
-      if (!inside || inside === ".." || inside.startsWith(`..${import_node_path2.default.sep}`) || import_node_path2.default.isAbsolute(inside)) continue;
+      const common = import_node_path4.default.join(apps, "common");
+      const installDir = import_node_path4.default.join(common, manifest.installdir);
+      const inside = import_node_path4.default.relative(common, installDir);
+      if (!inside || inside === ".." || inside.startsWith(`..${import_node_path4.default.sep}`) || import_node_path4.default.isAbsolute(inside)) continue;
       seenIds.add(manifest.appid);
       const played = playtimes.get(manifest.appid);
-      const game = {
+      const game2 = {
         id: `steam:${manifest.appid}`,
         source: "steam",
         name: manifest.name,
@@ -743,26 +1054,26 @@ async function readSteam(paths) {
         steamHidden: collections.hidden.has(manifest.appid)
       };
       const lastPlayed = Math.max(manifest.lastPlayed ?? 0, played?.lastPlayed ?? 0);
-      if (lastPlayed > 0) game.lastPlayed = lastPlayed;
-      if (played?.playtimeMin !== void 0) game.playtimeMin = played.playtimeMin;
+      if (lastPlayed > 0) game2.lastPlayed = lastPlayed;
+      if (played?.playtimeMin !== void 0) game2.playtimeMin = played.playtimeMin;
       const art = listArt(steamPath, manifest.appid);
       const cover = pickArt(art, "cover");
       const hero = pickArt(art, "hero");
       const logo = pickArt(art, "logo");
-      if (cover) game.art.cover = cover;
-      if (hero) game.art.hero = hero;
-      if (logo) game.art.logo = logo;
+      if (cover) game2.art.cover = cover;
+      if (hero) game2.art.hero = hero;
+      if (logo) game2.art.logo = logo;
       const header = pickArt(art, "header");
-      if (header) game.art.header = header;
-      if (isTool(manifest.appid, manifest.name)) game.tool = true;
-      games.push(game);
+      if (header) game2.art.header = header;
+      if (isTool(manifest.appid, manifest.name)) game2.tool = true;
+      games.push(game2);
     }
   }
   return games;
 }
 function regQuery(key, name, strict = false) {
   return new Promise((resolve, reject) => {
-    (0, import_node_child_process2.execFile)("reg.exe", ["query", key, "/v", name], { windowsHide: true, timeout: 5e3 }, (err, stdout) => {
+    (0, import_node_child_process3.execFile)("reg.exe", ["query", key, "/v", name], { windowsHide: true, timeout: 5e3 }, (err, stdout) => {
       if (err) return strict && err.code !== 1 ? reject(err) : resolve(null);
       resolve(parseRegValue(String(stdout), name) ?? null);
     });
@@ -771,10 +1082,10 @@ function regQuery(key, name, strict = false) {
 function newestUser(steamPath) {
   let best;
   try {
-    for (const entry of import_node_fs2.default.readdirSync(import_node_path2.default.join(steamPath, "userdata"), { withFileTypes: true })) {
+    for (const entry of import_node_fs4.default.readdirSync(import_node_path4.default.join(steamPath, "userdata"), { withFileTypes: true })) {
       if (!entry.isDirectory() || entry.name === "0") continue;
       try {
-        const mtime = import_node_fs2.default.statSync(import_node_path2.default.join(steamPath, "userdata", entry.name, "config", "localconfig.vdf")).mtimeMs;
+        const mtime = import_node_fs4.default.statSync(import_node_path4.default.join(steamPath, "userdata", entry.name, "config", "localconfig.vdf")).mtimeMs;
         if (!best || mtime > best.mtime) best = { id: entry.name, mtime };
       } catch {
       }
@@ -786,9 +1097,9 @@ function newestUser(steamPath) {
 async function steamPaths() {
   const raw = await regQuery("HKCU\\Software\\Valve\\Steam", "SteamPath");
   if (!raw) return null;
-  const steamPath = import_node_path2.default.normalize(raw);
+  const steamPath = import_node_path4.default.normalize(raw);
   try {
-    if (!import_node_fs2.default.statSync(steamPath).isDirectory()) return null;
+    if (!import_node_fs4.default.statSync(steamPath).isDirectory()) return null;
   } catch {
     return null;
   }
@@ -809,30 +1120,36 @@ var ART_ROUTE = /^\/art\/([a-f0-9]{40})\.(jpg|png)$/;
 var SORTS2 = ["recent", "playtime", "name"];
 function readJson(file) {
   try {
-    return JSON.parse(import_node_fs3.default.readFileSync(file, "utf8"));
+    return JSON.parse(import_node_fs5.default.readFileSync(file, "utf8"));
   } catch {
     return void 0;
   }
 }
 function writeJson(file, value) {
-  import_node_fs3.default.mkdirSync(import_node_path3.default.dirname(file), { recursive: true });
+  import_node_fs5.default.mkdirSync(import_node_path5.default.dirname(file), { recursive: true });
   const tmp = `${file}.tmp`;
-  import_node_fs3.default.writeFileSync(tmp, JSON.stringify(value));
-  import_node_fs3.default.renameSync(tmp, file);
+  import_node_fs5.default.writeFileSync(tmp, JSON.stringify(value));
+  import_node_fs5.default.renameSync(tmp, file);
 }
-function isDir(p) {
+function isDir2(p) {
   try {
-    return import_node_fs3.default.statSync(p).isDirectory();
+    return import_node_fs5.default.statSync(p).isDirectory();
   } catch {
     return false;
   }
 }
 function defaultOpen(uri) {
-  const child = (0, import_node_child_process3.spawn)("rundll32.exe", ["url.dll,FileProtocolHandler", uri], {
+  const child = (0, import_node_child_process4.spawn)("rundll32.exe", ["url.dll,FileProtocolHandler", uri], {
     detached: true,
     stdio: "ignore",
     windowsHide: true
   });
+  child.on("error", () => {
+  });
+  child.unref();
+}
+function defaultRun(exec) {
+  const child = (0, import_node_child_process4.spawn)(exec.file, exec.args, { cwd: exec.cwd, detached: true, stdio: "ignore" });
   child.on("error", () => {
   });
   child.unref();
@@ -846,21 +1163,30 @@ function createEdgePlay(overrides = {}) {
     async scan(artDir2) {
       const paths = await steamPaths().catch(() => null);
       steamRoot = paths?.steamPath;
-      const [steam, epic] = await Promise.all([
+      const [steam, epic, reg] = await Promise.all([
         readSteam(paths).catch((err) => (ctx.log.warn("Steam scan failed:", String(err)), [])),
-        readEpic(artDir2).catch((err) => (ctx.log.warn("Epic scan failed:", String(err)), []))
+        readEpic(artDir2).catch((err) => (ctx.log.warn("Epic scan failed:", String(err)), [])),
+        readRegistry().catch((err) => (ctx.log.warn("launchers scan failed:", String(err)), []))
       ]);
-      return [...steam, ...epic];
+      const others = readLaunchers(reg, [...steam, ...epic]);
+      await addStoreArt(others, artDir2).catch((err) => ctx.log.warn("store art failed:", String(err)));
+      return [...steam, ...epic, ...others];
     },
     steamRunning: steamRunningAppId,
     open: defaultOpen,
+    run: defaultRun,
     now: Date.now,
     watchDirs(games2) {
       const out = /* @__PURE__ */ new Set();
-      if (steamRoot) out.add(import_node_path3.default.join(steamRoot, "steamapps"));
-      for (const g of games2) if (g.source === "steam") out.add(import_node_path3.default.dirname(import_node_path3.default.dirname(g.installDir)));
+      if (steamRoot) out.add(import_node_path5.default.join(steamRoot, "steamapps"));
+      for (const g of games2) if (g.source === "steam") out.add(import_node_path5.default.dirname(import_node_path5.default.dirname(g.installDir)));
       const programData = process.env.ProgramData;
-      if (programData) out.add(import_node_path3.default.join(programData, "Epic", "EpicGamesLauncher", "Data", "Manifests"));
+      if (programData) {
+        out.add(import_node_path5.default.join(programData, "Epic", "EpicGamesLauncher", "Data", "Manifests"));
+        out.add(import_node_path5.default.join(programData, "Riot Games", "Metadata"));
+        out.add(import_node_path5.default.join(programData, "Battle.net", "Agent"));
+      }
+      for (const g of games2) if (g.source !== "steam" && g.source !== "epic") out.add(import_node_path5.default.dirname(g.installDir));
       return [...out];
     }
   };
@@ -884,15 +1210,15 @@ function createEdgePlay(overrides = {}) {
   let debounce;
   const watchers = /* @__PURE__ */ new Map();
   const art = /* @__PURE__ */ new Map();
-  const stateFile = () => import_node_path3.default.join(ctx.dir, "state.json");
-  const artDir = () => import_node_path3.default.join(ctx.dir, "art");
+  const stateFile = () => import_node_path5.default.join(ctx.dir, "state.json");
+  const artDir = () => import_node_path5.default.join(ctx.dir, "art");
   function artUrl(file) {
-    const ext = import_node_path3.default.extname(file).toLowerCase();
+    const ext = import_node_path5.default.extname(file).toLowerCase();
     const kind = ext === ".jpg" || ext === ".jpeg" ? "jpg" : ext === ".png" ? "png" : void 0;
     if (!kind) return void 0;
     let mtime = 0;
     try {
-      mtime = import_node_fs3.default.statSync(file).mtimeMs;
+      mtime = import_node_fs5.default.statSync(file).mtimeMs;
     } catch {
     }
     const key = (0, import_node_crypto2.createHash)("sha1").update(`${file}|${mtime}`).digest("hex");
@@ -928,11 +1254,11 @@ function createEdgePlay(overrides = {}) {
     if (stopped) return;
     let wanted = [];
     try {
-      wanted = deps.watchDirs(games).filter(isDir);
+      wanted = deps.watchDirs(games).filter(isDir2);
     } catch (err) {
       ctx.log.warn("watch folders failed:", String(err));
     }
-    const keys = new Map(wanted.map((d) => [import_node_path3.default.normalize(d).toLowerCase(), d]));
+    const keys = new Map(wanted.map((d) => [import_node_path5.default.normalize(d).toLowerCase(), d]));
     for (const [key, w] of watchers) {
       if (!keys.has(key)) {
         w.close();
@@ -942,7 +1268,7 @@ function createEdgePlay(overrides = {}) {
     for (const [key, dir] of keys) {
       if (watchers.has(key)) continue;
       try {
-        const w = import_node_fs3.default.watch(dir, () => {
+        const w = import_node_fs5.default.watch(dir, () => {
           clearTimeout(debounce);
           debounce = setTimeout(() => void rescan(), RESCAN_DEBOUNCE_MS);
           debounce.unref?.();
@@ -1044,22 +1370,24 @@ function createEdgePlay(overrides = {}) {
       polling = false;
     }
   }
-  async function launch(game) {
-    if (!isDir(game.installDir)) {
+  async function launch(game2) {
+    if (!isDir2(game2.installDir)) {
       rescan().catch((err) => ctx.log.warn("library scan failed:", String(err)));
       throw gone();
     }
-    const match = { dirs: [game.installDir] };
+    const match = { dirs: [game2.installDir] };
     const found = await deps.front.focus(match);
     if (found !== "closed") {
-      if (saved.current?.id !== game.id) void poll();
+      if (saved.current?.id !== game2.id) void poll();
       return;
     }
     await deps.raiser.snap().catch((err) => ctx.log.warn("window snapshot failed:", String(err)));
     try {
-      deps.open(game.launch);
+      if (game2.exec) deps.run(game2.exec);
+      else if (game2.launch) deps.open(game2.launch);
+      else throw new Error("no way to start it");
     } catch (err) {
-      ctx.log.warn(`cannot start ${game.id}:`, String(err));
+      ctx.log.warn(`cannot start ${game2.id}:`, String(err));
       throw new import_module.ModuleError((0, import_i18n.tr)("Could not start the game", "Impossible de lancer le jeu"));
     }
     deps.raiser.raise(match, RAISE_WAIT_MS).catch((err) => ctx.log.info("no window to raise:", String(err)));
@@ -1072,9 +1400,9 @@ function createEdgePlay(overrides = {}) {
     const p = request(payload);
     if (typeof p.id !== "string") throw invalid();
     await ready;
-    const game = games.find((g) => g.id === p.id);
-    if (!game) throw gone();
-    return { game, p };
+    const game2 = games.find((g) => g.id === p.id);
+    if (!game2) throw gone();
+    return { game: game2, p };
   }
   function art404(res) {
     res.writeHead(404, { "Content-Type": "text/plain" });
@@ -1114,16 +1442,16 @@ function createEdgePlay(overrides = {}) {
           await rescan();
           return snapshot();
         case "launch": {
-          const { game } = await knownGame(payload);
-          await launch(game);
+          const { game: game2 } = await knownGame(payload);
+          await launch(game2);
           return null;
         }
         case "favorite":
         case "hide": {
-          const { game, p } = await knownGame(payload);
+          const { game: game2, p } = await knownGame(payload);
           if (typeof p.value !== "boolean") throw invalid();
           const key = action === "favorite" ? "favorites" : "hidden";
-          saved = { ...saved, [key]: { ...saved[key], [game.id]: p.value } };
+          saved = { ...saved, [key]: { ...saved[key], [game2.id]: p.value } };
           return commit();
         }
         case "sort": {
@@ -1165,7 +1493,7 @@ function createEdgePlay(overrides = {}) {
       if (!m || !file || !/\.(jpe?g|png)$/i.test(file) || (/\.png$/i.test(file) ? "png" : "jpg") !== m[2]) return art404(res);
       let body;
       try {
-        body = await import_node_fs3.default.promises.readFile(file);
+        body = await import_node_fs5.default.promises.readFile(file);
       } catch {
         return art404(res);
       }
