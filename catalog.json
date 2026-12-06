@@ -1,39 +1,43 @@
 {
   "schema": 1,
   "repo": "raidoudou/raidtech-edge-modules",
-  "generated": "2026-12-06T03:50:15.177Z",
+  "generated": "2026-12-06T04:46:02.393Z",
   "modules": [
     {
       "id": "arc-raiders",
-      "version": "1.9.1",
+      "version": "1.10.0",
       "verified": true,
       "path": "modules/arc-raiders",
       "files": {
+        "emotes.png": {
+          "sha256": "4d9b3ed77e71362236a94c7e81386df92de1ec478b9f136a329fcda9278fe44d",
+          "size": 251979
+        },
         "hub.js": {
-          "sha256": "f8a6c7f0bda54f2e655ab73b4f388a141f480a91b70ab5963ca87e049d06bff7",
-          "size": 25232
+          "sha256": "bab782ed04cd6030933f12b62eec83f116513e0299090e7068d38a63a8fabc15",
+          "size": 26033
         },
         "icon.svg": {
           "sha256": "bdb53496a3b007245ddca34d0353d4db41762f4e204befff55b30aaa8b71dc88",
           "size": 970
         },
         "manifest.json": {
-          "sha256": "9cbb1344a9eaa229405945c1508b4c309ddcafad3d625253b1b6537fa434e1fe",
-          "size": 1280
+          "sha256": "b4c2039e64485d4a53f541c89600afcfa4caf1dae7d49c3cb3e409c415ce05f0",
+          "size": 2521
         },
         "view.css": {
-          "sha256": "d8b84fd0b6b805e52e04d31de1b8b49f11972671ab00e85a3c28ea65f4b96edb",
-          "size": 47618
+          "sha256": "535d651343e8b6ae3440e600564a873f3f745d5eb3c7c923464a8db4f20bd9ac",
+          "size": 47784
         },
         "view.js": {
-          "sha256": "b828a33d5a31709cc9182d42d97fa7be7de0ea58e6730d123f781d3b48622a0c",
-          "size": 63840
+          "sha256": "446df8d58332d633ce55b857a316ca7d82fd3fdd10aecc7c8951cca2f73864c6",
+          "size": 70320
         }
       },
       "manifest": {
         "id": "arc-raiders",
         "name": "RaiderFlare",
-        "version": "1.9.1",
+        "version": "1.10.0",
         "description": {
           "en": "An unofficial Edge for ARC Raiders on your Xeneon: in a raid, your health, shield, stamina, ammo and carry load, with the flashlight, map, inventory, push-to-talk and emote keys; between raids, the map conditions of your region with a reminder before your favorites, and the 24 ARC met on each map (how tough, how many, weak point, XP). Map conditions from Embark (MetaForge as a backup), ARC data from arctracker.io and RaidTheory's arcraiders-data. Not affiliated with Embark Studios.",
           "fr": "Un Edge non officiel pour ARC Raiders sur ton Xeneon : en raid, ta santé, ton bouclier, ton endurance, tes munitions et ton poids porté, avec les touches lampe, carte, inventaire, push-to-talk et emotes ; entre deux raids, les conditions des cartes de ta région avec un rappel avant tes favoris, et les 24 ARC de chaque carte (résistance, nombre, point faible, XP). Conditions des cartes par Embark (MetaForge en secours), données des ARC par arctracker.io et arcraiders-data de RaidTheory. Sans lien avec Embark Studios."
@@ -41,12 +45,59 @@
         "author": "raidoudou",
         "sdk": 1,
         "minHub": "0.14.0",
+        "changelog": [
+          {
+            "version": "1.10.0",
+            "notes": [
+              {
+                "en": "The emote wheel shows each emote's icon and its in-game name (icons from Teralix42's ArcRaidersAssets).",
+                "fr": "La roue des emotes montre l'icône de chaque emote et son nom dans le jeu (icônes d'ArcRaidersAssets de Teralix42)."
+              }
+            ]
+          },
+          {
+            "version": "1.9.1",
+            "notes": [
+              {
+                "en": "The \"Not in a raid\" arrow stays inside its square.",
+                "fr": "La flèche « Pas en raid » reste dans son carré."
+              }
+            ]
+          },
+          {
+            "version": "1.9.0",
+            "notes": [
+              {
+                "en": "The 24 ARC from arctracker.io/arc, on each map.",
+                "fr": "Les 24 ARC d'arctracker.io/arc, sur chaque carte."
+              }
+            ]
+          },
+          {
+            "version": "1.8.0",
+            "notes": [
+              {
+                "en": "ARC data from RaidTheory's arcraiders-data.",
+                "fr": "Données des ARC tirées d'arcraiders-data de RaidTheory."
+              }
+            ]
+          },
+          {
+            "version": "1.7.0",
+            "notes": [
+              {
+                "en": "Tabs and island for add-ons (FlareSync).",
+                "fr": "Onglets et île pour les add-ons (FlareSync)."
+              }
+            ]
+          }
+        ],
         "hub": "hub.js",
         "view": "view.js",
         "style": "view.css",
         "icon": "icon.svg"
       },
-      "commit": "9de204ac2e15ab3ffa9cfa6c23a78bd3ead0dd1e"
+      "commit": "672606c550a99aaec4c95cbf4e9e38114ba7fe4d"
     },
     {
       "id": "discord",
@@ -95,7 +146,7 @@
         "style": "view.css",
         "icon": "icon.svg"
       },
-      "commit": "9de204ac2e15ab3ffa9cfa6c23a78bd3ead0dd1e"
+      "commit": "672606c550a99aaec4c95cbf4e9e38114ba7fe4d"
     },
     {
       "id": "edgeplay",
@@ -144,7 +195,7 @@
         "style": "view.css",
         "icon": "icon.svg"
       },
-      "commit": "9de204ac2e15ab3ffa9cfa6c23a78bd3ead0dd1e"
+      "commit": "672606c550a99aaec4c95cbf4e9e38114ba7fe4d"
     },
     {
       "id": "flaresync",
@@ -254,7 +305,7 @@
         "style": "view.css",
         "icon": "icon.svg"
       },
-      "commit": "9de204ac2e15ab3ffa9cfa6c23a78bd3ead0dd1e"
+      "commit": "672606c550a99aaec4c95cbf4e9e38114ba7fe4d"
     }
   ],
   "revoked": []
