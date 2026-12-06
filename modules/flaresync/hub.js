@@ -218,6 +218,241 @@ function createApi(opts) {
   };
 }
 
+// modules/arc-raiders/arcs.ts
+var THREAT_RANK = { low: 0, moderate: 1, high: 2, critical: 3, extreme: 4 };
+var ALL = ["dam-battleground", "the-spaceport", "blue-gate", "buried-city", "stella-montis"];
+var SURFACE = ["dam-battleground", "the-spaceport", "blue-gate", "buried-city"];
+var ARCS = [
+  {
+    id: "arc_bastion",
+    name: { en: "Bastion", fr: "Bastion" },
+    kind: { en: "Heavy assault", fr: "Assaut lourd" },
+    threat: "critical",
+    weakness: { en: "Destroy the canister on its back to expose its weak point.", fr: "D\xE9truis la cartouche sur son dos pour exposer son point faible." },
+    destroyXp: 500,
+    lootXp: 250,
+    maps: ALL,
+    codes: ["Chonk"],
+    drops: ["arc_alloy", "arc_powercell", "arc_motion_core", "arc_circuitry", "bastion_cell"]
+  },
+  {
+    id: "arc_bombardier",
+    name: { en: "Bombardier", fr: "Bombardier" },
+    kind: { en: "Heavy artillery", fr: "Artillerie lourde" },
+    threat: "critical",
+    weakness: { en: "Shooting the yellow canister on its back hits its core directly.", fr: "Tirer sur la cartouche jaune \xE0 l'arri\xE8re touche directement son noyau." },
+    destroyXp: 500,
+    lootXp: 300,
+    maps: SURFACE,
+    codes: ["Monk"],
+    drops: ["arc_alloy", "advanced_arc_powercell", "bombardier_cell", "launcher_ammo"]
+  },
+  {
+    id: "arc_fireball",
+    name: { en: "Fireball", fr: "Bolide" },
+    kind: { en: "Area denial", fr: "Interdiction de zone" },
+    threat: "high",
+    weakness: { en: "Its core shows while it uses the flamethrower.", fr: "Son noyau est expos\xE9 quand il utilise le lance-flammes." },
+    destroyXp: 100,
+    lootXp: 100,
+    maps: ALL,
+    codes: ["Fireball"],
+    drops: ["arc_alloy", "arc_powercell", "fireball_burner"]
+  },
+  {
+    id: "arc_hornet",
+    name: { en: "Hornet", fr: "Frelon" },
+    kind: { en: "Medium drone", fr: "Drone moyen" },
+    threat: "high",
+    weakness: { en: "Unarmored rear thrusters.", fr: "Propulseurs arri\xE8re sans blindage." },
+    destroyXp: 150,
+    lootXp: 250,
+    maps: SURFACE,
+    codes: ["Hornet"],
+    drops: ["arc_alloy", "arc_powercell", "hornet_driver", "simple_gun_parts", "medium_ammo"]
+  },
+  {
+    id: "arc_leaper",
+    name: { en: "Leaper", fr: "Bondisseur" },
+    kind: { en: "Siege engine", fr: "Engin de si\xE8ge" },
+    threat: "critical",
+    weakness: { en: "Fire works best; you can also shoot its eye.", fr: "Le feu est le plus efficace ; tu peux aussi viser son \u0153il." },
+    destroyXp: 500,
+    lootXp: 500,
+    maps: SURFACE,
+    codes: [],
+    drops: ["advanced_arc_powercell", "arc_alloy", "arc_circuitry", "arc_flex_rubber", "arc_motion_core", "arc_performance_steel", "arc_powercell", "explosive_compound", "leaper_pulse_unit", "mechanical_components"]
+  },
+  {
+    id: "arc_matriarch",
+    name: { en: "Matriarch", fr: "Matriarche" },
+    kind: { en: "Boss", fr: "Boss" },
+    threat: "extreme",
+    weakness: {
+      en: "Its glowing core, open while it attacks; the leg joints and the red areas on its crown too.",
+      fr: "Son noyau lumineux, expos\xE9 quand elle attaque ; les articulations des pattes et les zones rouges de sa couronne aussi."
+    },
+    destroyXp: 1e3,
+    lootXp: 500,
+    maps: [],
+    boss: true,
+    condition: "Matriarch",
+    codes: ["Spearmint"],
+    drops: ["arc_alloy", "arc_circuitry", "arc_performance_steel", "advanced_arc_powercell", "arc_flex_rubber", "arc_synthetic_resin", "magnetic_accelerator", "matriarch_reactor"]
+  },
+  {
+    id: "arc_pop",
+    name: { en: "Pop", fr: "Pop" },
+    kind: { en: "Explosive", fr: "Explosif" },
+    threat: "moderate",
+    weakness: { en: "Just shoot it.", fr: "Il suffit de tirer dessus." },
+    destroyXp: 50,
+    lootXp: 100,
+    maps: ALL,
+    codes: ["Pop"],
+    drops: ["arc_alloy", "arc_powercell", "arc_thermo_lining", "crude_explosives", "pop_trigger"]
+  },
+  {
+    id: "arc_rocketeer",
+    name: { en: "Rocketeer", fr: "Artificier" },
+    kind: { en: "Flying artillery", fr: "Artillerie volante" },
+    threat: "critical",
+    weakness: { en: "Destroy two thrusters, or shoot its core underneath.", fr: "D\xE9truis deux propulseurs, ou vise son noyau, en dessous." },
+    destroyXp: 500,
+    lootXp: 500,
+    maps: SURFACE,
+    codes: ["Rocketeer"],
+    drops: ["arc_alloy", "arc_powercell", "arc_motion_core", "arc_circuitry", "advanced_arc_powercell", "heavy_gun_parts", "rocketeer_driver", "heavy_ammo"]
+  },
+  {
+    id: "arc_sentinel",
+    name: { en: "Sentinel", fr: "Sentinelle" },
+    kind: { en: "Sniper turret", fr: "Tourelle de pr\xE9cision" },
+    threat: "high",
+    weakness: { en: "Its yellow unarmored canister is the target.", fr: "Sa cartouche jaune sans blindage est la cible." },
+    destroyXp: 200,
+    lootXp: 300,
+    maps: SURFACE,
+    codes: ["Sniper"],
+    drops: ["arc_alloy", "arc_powercell", "arc_coolant", "arc_synthetic_resin", "arc_thermo_lining", "arc_motion_core", "sentinel_firing_core", "heavy_ammo"]
+  },
+  {
+    id: "arc_shredder",
+    name: { en: "Shredder", fr: "D\xE9chiqueteuse" },
+    kind: { en: "Area denial", fr: "Interdiction de zone" },
+    threat: "high",
+    weakness: { en: "The bar of eyes on its head; the orange core between its plates too.", fr: "La barre d'yeux sur sa t\xEAte ; le noyau orange entre ses plaques aussi." },
+    destroyXp: 200,
+    lootXp: 250,
+    maps: ["stella-montis"],
+    codes: [],
+    drops: ["arc_alloy", "arc_powercell", "shredder_gyro", "shotgun_ammo"]
+  },
+  {
+    id: "arc_snitch",
+    name: { en: "Snitch", fr: "Mouchard" },
+    kind: { en: "Scout drone", fr: "Drone \xE9claireur" },
+    threat: "moderate",
+    weakness: { en: "Thrusters, or the plating underneath.", fr: "Les propulseurs, ou le blindage du dessous." },
+    destroyXp: 100,
+    lootXp: 200,
+    maps: SURFACE,
+    codes: [],
+    drops: ["arc_alloy", "arc_powercell", "arc_synthetic_resin", "sensors", "snitch_scanner"]
+  },
+  {
+    id: "arc_spotter",
+    name: { en: "Spotter", fr: "Observateur" },
+    kind: { en: "Scout drone", fr: "Drone \xE9claireur" },
+    threat: "high",
+    weakness: { en: "Unarmored thrusters.", fr: "Propulseurs sans blindage." },
+    destroyXp: 100,
+    lootXp: 200,
+    maps: SURFACE,
+    codes: ["Pinger"],
+    drops: ["spotter_relay", "arc_alloy", "arc_powercell", "sensors"]
+  },
+  {
+    id: "arc_surveyor",
+    name: { en: "Surveyor", fr: "Guetteur" },
+    kind: { en: "Reconnaissance", fr: "Reconnaissance" },
+    threat: "low",
+    weakness: { en: "Its energy core shows while it beams blue into the sky.", fr: "Son noyau d'\xE9nergie est expos\xE9 quand il projette son rayon bleu dans le ciel." },
+    destroyXp: 200,
+    lootXp: 300,
+    maps: SURFACE,
+    codes: ["Rollbot"],
+    drops: ["arc_alloy", "arc_powercell", "arc_motion_core", "arc_circuitry", "surveyor_vault"]
+  },
+  {
+    id: "arc_the_queen",
+    name: { en: "Queen", fr: "Reine" },
+    kind: { en: "Boss", fr: "Boss" },
+    threat: "extreme",
+    weakness: { en: "The yellow joints of her legs; her core opens while she fires the laser.", fr: "Les articulations jaunes de ses pattes ; son noyau s'ouvre quand elle tire au laser." },
+    destroyXp: 1e3,
+    lootXp: 1e3,
+    maps: [],
+    boss: true,
+    condition: "Harvester",
+    codes: ["Peppermint"],
+    drops: [
+      "arc_alloy",
+      "advanced_arc_powercell",
+      "arc_motion_core",
+      "arc_circuitry",
+      "arc_coolant",
+      "arc_flex_rubber",
+      "arc_thermo_lining",
+      "arc_synthetic_resin",
+      "arc_performance_steel",
+      "advanced_mechanical_components",
+      "advanced_electrical_components",
+      "complex_gun_parts",
+      "magnetic_accelerator",
+      "queen_reactor"
+    ]
+  },
+  {
+    id: "arc_tick",
+    name: { en: "Tick", fr: "Tique" },
+    kind: { en: "Ambush predator", fr: "Pr\xE9dateur embusqu\xE9" },
+    threat: "moderate",
+    weakness: { en: "Just shoot it; one melee hit kills it too.", fr: "Il suffit de tirer dessus ; un coup de m\xEAl\xE9e l'ach\xE8ve aussi." },
+    destroyXp: 50,
+    lootXp: 100,
+    maps: ALL,
+    codes: ["Tick"],
+    drops: ["arc_alloy", "tick_pod"]
+  },
+  {
+    id: "arc_turret",
+    name: { en: "Turret", fr: "Tourelle" },
+    kind: { en: "Defense system", fr: "Syst\xE8me de d\xE9fense" },
+    threat: "moderate",
+    weakness: { en: "Unarmored: shooting it is enough.", fr: "Sans blindage : il suffit de tirer dessus." },
+    destroyXp: 100,
+    lootXp: 200,
+    maps: ALL,
+    codes: [],
+    drops: ["arc_alloy", "light_ammo", "simple_gun_parts"]
+  },
+  {
+    id: "arc_wasp",
+    name: { en: "Wasp", fr: "Gu\xEApe" },
+    kind: { en: "Flying drone", fr: "Drone volant" },
+    threat: "moderate",
+    weakness: { en: "Unarmored thrusters.", fr: "Propulseurs sans blindage." },
+    destroyXp: 100,
+    lootXp: 200,
+    maps: SURFACE,
+    codes: ["Wasp"],
+    drops: ["arc_alloy", "arc_powercell", "wasp_driver", "light_ammo"]
+  }
+];
+var arcByCode = (code) => ARCS.find((a) => a.codes.includes(code));
+var arcsDropping = (itemId) => ARCS.filter((a) => a.drops.includes(itemId)).sort((a, b) => THREAT_RANK[a.threat] - THREAT_RANK[b.threat] || a.destroyXp - b.destroyXp);
+
 // modules/flaresync/types.ts
 var FLARE_ID = "flaresync";
 var SCOPES = ["profile:read", "stash:read", "loadout:read", "quests:read", "hideout:read", "projects:read", "rounds:read", "blueprints:read"];
@@ -283,8 +518,14 @@ function neededItems(pub, user) {
   const enemies = enemyNames(pub);
   for (const n of byId.values()) {
     n.reasons.sort((a, b) => a.step - b.step || KIND_RANK[a.kind] - KIND_RANK[b.kind]);
-    const where = whereOf(pub, n.id, enemies);
+    const where = whereOf(pub, n.id, enemies, user, have);
     if (where) n.where = where;
+    const it = pub.items.get(n.id);
+    const left = Math.max(0, n.need - n.have);
+    if (it && left > 0) {
+      if (it.stack) n.slots = Math.ceil(left / it.stack);
+      if (it.weight) n.weight = Math.round(left * it.weight * 10) / 10;
+    }
   }
   const needed = [];
   const owned = [];
@@ -330,6 +571,10 @@ function frEnemy(s) {
 function enemyNames(pub) {
   const out = /* @__PURE__ */ new Map();
   for (const it of pub.items.values()) {
+    const a = it.dropEnemy ? arcByCode(it.dropEnemy) : void 0;
+    if (a && !out.has(it.dropEnemy)) out.set(it.dropEnemy, a.name);
+  }
+  for (const it of pub.items.values()) {
     if (!it.dropEnemy || /^damaged\s/i.test(it.name.en)) continue;
     if (out.has(it.dropEnemy)) continue;
     const name = { en: firstWord(it.name.en) };
@@ -340,18 +585,76 @@ function enemyNames(pub) {
     if (it.dropEnemy && !out.has(it.dropEnemy)) out.set(it.dropEnemy, { en: it.name.en.replace(/^damaged\s+/i, "").split(/\s+/)[0], ...it.name.fr ? { fr: frEnemy(it.name.fr) } : {} });
   return out;
 }
-function whereOf(pub, id, enemies = enemyNames(pub)) {
+var MAX_ARCS = 3;
+function whereOf(pub, id, enemies = enemyNames(pub), user, have = user ? haveMap(user) : /* @__PURE__ */ new Map()) {
   const it = pub.items.get(id);
   if (!it) return void 0;
   const w = {};
   if (it.dropEnemy) {
     const e = enemies.get(it.dropEnemy);
     if (e) w.enemy = e;
+    const a = arcByCode(it.dropEnemy);
+    if (a) w.arc = { threat: a.threat, weakness: a.weakness, maps: a.maps };
   }
-  const zones = (it.foundIn ?? "").split(/\s*,\s*/).filter((z) => z && !(w.enemy && /^arc$/i.test(z)));
+  if (!w.enemy) {
+    const by = arcsDropping(id);
+    if (by.length) w.arcs = by.slice(0, MAX_ARCS).map((a) => a.name);
+  }
+  const zones = (it.foundIn ?? "").split(/\s*,\s*/).filter((z) => z && !((w.enemy || w.arcs) && /^arc$/i.test(z)));
   if (zones.length) w.zones = zones;
-  if (it.vendors?.length) w.vendors = it.vendors.map((v) => ({ trader: v.trader, cost: v.cost.map((c) => ({ ...ref(pub, c.itemId), qty: c.qty })) }));
-  return w.enemy || w.zones || w.vendors ? w : void 0;
+  if (it.vendors?.length)
+    w.vendors = it.vendors.map((v) => {
+      const o = { trader: v.trader, cost: v.cost.map((c) => ({ ...ref(pub, c.itemId), qty: c.qty })) };
+      if (v.limit !== void 0) o.limit = v.limit;
+      if (v.refreshS !== void 0) o.refreshS = v.refreshS;
+      if (v.level !== void 0) o.level = v.level;
+      return o;
+    });
+  const craft = user ? craftOf(pub, user, have, id) : void 0;
+  if (craft) w.craft = craft;
+  return w.enemy || w.arcs || w.zones || w.vendors || w.craft ? w : void 0;
+}
+var BENCHES = {
+  workbench: { en: "Workbench", fr: "\xC9tabli" },
+  in_raid: { en: "In raid", fr: "En raid" }
+};
+function craftOf(pub, user, have, id) {
+  const c = pub.items.get(id)?.craft;
+  if (!c) return void 0;
+  const station = pub.hideout.find((s) => s.id === c.bench);
+  const benchName = station?.name ?? BENCHES[c.bench] ?? { en: c.bench };
+  const cost = c.cost.map((r) => ({ ...ref(pub, r.itemId), qty: r.qty, have: have.get(r.itemId) ?? 0 }));
+  const info = { bench: c.bench, benchName, level: c.level, qty: c.qty, cost, can: 0 };
+  const levelled = !!station && station.levels.length > 0;
+  if (levelled && (user.stations.get(c.bench) ?? 0) < c.level) info.blocked = "bench";
+  else if (c.blueprint && user.blueprintsLearned && !user.blueprintsLearned.has(id)) info.blocked = "blueprint";
+  else {
+    const n = Math.min(...cost.map((r) => Math.floor(r.have / r.qty)));
+    if (n > 0) info.can = n * c.qty;
+    else info.blocked = "items";
+  }
+  return info;
+}
+function upgradeRows(pub, user) {
+  const have = haveMap(user);
+  const out = [];
+  for (const [id, owned] of have) {
+    for (const u of pub.items.get(id)?.upgrades ?? []) {
+      const cost = u.cost.map((r) => ({ ...ref(pub, r.itemId), qty: r.qty, have: have.get(r.itemId) ?? 0 }));
+      const requires = u.requires?.map((r) => ref(pub, r));
+      const row = {
+        from: ref(pub, id),
+        to: ref(pub, u.to),
+        owned,
+        cost,
+        ready: cost.every((r) => r.have >= r.qty) && (u.requires ?? []).every((r) => have.has(r))
+      };
+      if (requires?.length) row.requires = requires;
+      out.push(row);
+    }
+  }
+  const share = (r) => r.cost.length ? r.cost.reduce((n, c) => n + Math.min(1, c.have / c.qty), 0) / r.cost.length : 1;
+  return out.sort((a, b) => Number(b.ready) - Number(a.ready) || share(b) - share(a) || a.from.name.en.localeCompare(b.from.name.en));
 }
 function researchRows(pub, user) {
   const have = haveMap(user);
@@ -750,10 +1053,41 @@ function toPublicData(raw) {
     if (enemy) it.dropEnemy = enemy;
     const vendors = [];
     for (const s of values(v.vendors)) {
-      const trader = isObj(s) ? str(s.trader, 60) : void 0;
-      if (trader) vendors.push({ trader, cost: dictReqs(s.cost) });
+      if (!isObj(s)) continue;
+      const trader = str(s.trader, 60);
+      if (!trader) continue;
+      const vd = { trader, cost: dictReqs(s.cost) };
+      const limit = num2(s.limit);
+      const refreshS = num2(s.refreshSeconds);
+      const level = num2(s.requiredLevel);
+      if (limit !== void 0 && limit > 0) vd.limit = limit;
+      if (refreshS !== void 0 && refreshS > 0) vd.refreshS = refreshS;
+      if (level !== void 0 && level > 0) vd.level = level;
+      vendors.push(vd);
     }
     if (vendors.length) it.vendors = vendors;
+    const stack = num2(v.stackSize);
+    if (stack !== void 0 && stack >= 1) it.stack = stack;
+    const weight = num2(v.weightKg);
+    if (weight !== void 0 && weight >= 0) it.weight = weight;
+    const recipe = dictReqs(v.recipe);
+    const bench = str(v.craftBench, 40);
+    if (recipe.length && bench) {
+      const craft = { bench, level: Math.max(0, num2(v.stationLevelRequired) ?? 0), cost: recipe, qty: Math.max(1, num2(v.craftQuantity) ?? 1) };
+      if (v.blueprintLocked === true) craft.blueprint = true;
+      it.craft = craft;
+    }
+    const ups = [];
+    for (const u of Array.isArray(v.upgrades) ? v.upgrades : [v.upgrades]) {
+      if (!isObj(u)) continue;
+      const to = str(u.to, 80);
+      if (!to) continue;
+      const up = { to, cost: dictReqs(u.cost) };
+      const requires = values(u.requires).map((r) => isObj(r) ? str(r.itemId) : str(r)).filter((x) => !!x);
+      if (requires.length) up.requires = requires;
+      ups.push(up);
+    }
+    if (ups.length) it.upgrades = ups;
     items.set(id, it);
   }
   const quests = [];
@@ -820,9 +1154,10 @@ function toPublicData(raw) {
   }
   return { items, quests, hideout, projects };
 }
-var toCache = (p, fetchedAt) => ({ fetchedAt, items: [...p.items.values()], quests: p.quests, hideout: p.hideout, projects: p.projects });
+var CACHE_V = 2;
+var toCache = (p, fetchedAt) => ({ v: CACHE_V, fetchedAt, items: [...p.items.values()], quests: p.quests, hideout: p.hideout, projects: p.projects });
 function fromCache(c) {
-  if (!isObj(c) || !Array.isArray(c.items) || !Array.isArray(c.quests) || !Array.isArray(c.hideout) || !Array.isArray(c.projects)) return void 0;
+  if (!isObj(c) || c.v !== CACHE_V || !Array.isArray(c.items) || !Array.isArray(c.quests) || !Array.isArray(c.hideout) || !Array.isArray(c.projects)) return void 0;
   const fetchedAt = num2(c.fetchedAt);
   if (fetchedAt === void 0) return void 0;
   const items = /* @__PURE__ */ new Map();
@@ -1324,7 +1659,8 @@ function buildState(pub, raw, now, warn, history, local) {
     popups: [],
     research: researchRows(pub, user),
     projects: projectRows(live, user),
-    stash
+    stash,
+    upgrades: upgradeRows(pub, user)
   };
   if (profile) state.profile = profile;
   if (user.syncedAt !== void 0) state.syncedAt = user.syncedAt;
@@ -1628,7 +1964,7 @@ function createFlareSyncModule(opts = {}) {
     return true;
   }
   return {
-    info: { id: FLARE_ID, name: "FlareSync", version: "1.3.0" },
+    info: { id: FLARE_ID, name: "FlareSync", version: "1.4.0" },
     start(context) {
       ctx = context;
       stopped = false;
