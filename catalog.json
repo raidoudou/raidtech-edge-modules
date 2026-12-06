@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "repo": "raidoudou/raidtech-edge-modules",
-  "generated": "2026-12-06T02:54:05.824Z",
+  "generated": "2026-12-06T02:54:45.440Z",
   "modules": [
     {
       "id": "arc-raiders",
@@ -46,7 +46,7 @@
         "style": "view.css",
         "icon": "icon.svg"
       },
-      "commit": "9ad3d31b27f8b37fb59fdf772f4486438ef8379d"
+      "commit": "7481f51222d30c918d1ec1f0e64d3783eabc7026"
     },
     {
       "id": "discord",
@@ -95,7 +95,7 @@
         "style": "view.css",
         "icon": "icon.svg"
       },
-      "commit": "9ad3d31b27f8b37fb59fdf772f4486438ef8379d"
+      "commit": "7481f51222d30c918d1ec1f0e64d3783eabc7026"
     },
     {
       "id": "edgeplay",
@@ -144,7 +144,7 @@
         "style": "view.css",
         "icon": "icon.svg"
       },
-      "commit": "9ad3d31b27f8b37fb59fdf772f4486438ef8379d"
+      "commit": "7481f51222d30c918d1ec1f0e64d3783eabc7026"
     },
     {
       "id": "flaresync",
@@ -191,7 +191,7 @@
         "style": "view.css",
         "icon": "icon.svg"
       },
-      "commit": "9ad3d31b27f8b37fb59fdf772f4486438ef8379d"
+      "commit": "7481f51222d30c918d1ec1f0e64d3783eabc7026"
     }
   ],
   "revoked": []
