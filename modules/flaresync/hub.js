@@ -29,16 +29,16 @@ var __toESM = (mod, isNodeMode, target) => (target = mod != null ? __create(__ge
 ));
 var __toCommonJS = (mod) => __copyProps(__defProp({}, "__esModule", { value: true }), mod);
 
-// hub-lib:x:\dev\raidtech edge\.claude\worktrees\flaresync\apps\hub\src\i18n.ts
+// hub-lib:x:\dev\raidtech edge\apps\hub\src\i18n.ts
 var require_i18n = __commonJS({
-  "hub-lib:x:\\dev\\raidtech edge\\.claude\\worktrees\\flaresync\\apps\\hub\\src\\i18n.ts"(exports2, module2) {
+  "hub-lib:x:\\dev\\raidtech edge\\apps\\hub\\src\\i18n.ts"(exports2, module2) {
     module2.exports = globalThis.RaidtechEdgeHub.i18n;
   }
 });
 
-// hub-lib:x:\dev\raidtech edge\.claude\worktrees\flaresync\apps\hub\src\module.ts
+// hub-lib:x:\dev\raidtech edge\apps\hub\src\module.ts
 var require_module = __commonJS({
-  "hub-lib:x:\\dev\\raidtech edge\\.claude\\worktrees\\flaresync\\apps\\hub\\src\\module.ts"(exports2, module2) {
+  "hub-lib:x:\\dev\\raidtech edge\\apps\\hub\\src\\module.ts"(exports2, module2) {
     module2.exports = globalThis.RaidtechEdgeHub.module;
   }
 });
@@ -1141,7 +1141,7 @@ function createFlareSyncModule(opts = {}) {
     return true;
   }
   return {
-    info: { id: FLARE_ID, name: "FlareSync", version: "1.0.1" },
+    info: { id: FLARE_ID, name: "FlareSync", version: "1.0.2" },
     start(context) {
       ctx = context;
       stopped = false;
