@@ -348,13 +348,14 @@ function parseFlags(raw) {
   return out;
 }
 function parseSaved(raw) {
-  const saved = { favorites: {}, hidden: {}, sort: "recent", view: "featured", animations: true, sessions: {} };
+  const saved = { favorites: {}, hidden: {}, sort: "recent", view: "featured", animations: true, consoleKeys: false, sessions: {} };
   if (!isObj(raw)) return saved;
   saved.favorites = parseFlags(raw.favorites);
   saved.hidden = parseFlags(raw.hidden);
   if (SORTS.includes(raw.sort)) saved.sort = raw.sort;
   if (VIEW_IDS.includes(raw.view)) saved.view = raw.view;
   if (typeof raw.animations === "boolean") saved.animations = raw.animations;
+  if (typeof raw.consoleKeys === "boolean") saved.consoleKeys = raw.consoleKeys;
   if (isObj(raw.sessions)) {
     for (const [id, s] of Object.entries(raw.sessions)) {
       if (isObj(s) && isNum(s.lastPlayed) && isNum(s.playtimeMin)) {
@@ -905,6 +906,7 @@ function createEdgePlay(overrides = {}) {
       sort: saved.sort,
       view: saved.view,
       animations: saved.animations,
+      consoleKeys: saved.consoleKeys,
       running: saved.current ?? null,
       scannedAt
     };
@@ -1130,13 +1132,16 @@ function createEdgePlay(overrides = {}) {
           const p = request(payload);
           const hasView = p.view !== void 0;
           const hasAnim = p.animations !== void 0;
-          if (!hasView && !hasAnim) throw invalid();
+          const hasKeys = p.consoleKeys !== void 0;
+          if (!hasView && !hasAnim && !hasKeys) throw invalid();
           if (hasView && !VIEW_IDS.includes(p.view)) throw invalid();
           if (hasAnim && typeof p.animations !== "boolean") throw invalid();
+          if (hasKeys && typeof p.consoleKeys !== "boolean") throw invalid();
           saved = {
             ...saved,
             ...hasView ? { view: p.view } : {},
-            ...hasAnim ? { animations: p.animations } : {}
+            ...hasAnim ? { animations: p.animations } : {},
+            ...hasKeys ? { consoleKeys: p.consoleKeys } : {}
           };
           return commit();
         }
