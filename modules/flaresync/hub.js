@@ -742,8 +742,14 @@ function neededItems(pub, user) {
   }
   for (const it of pub.items.values()) {
     if (researchKind(it) !== "perk" || isResearched(user, have, it.id)) continue;
-    if (it.research.quest && !user.questsDone.has(it.research.quest)) continue;
-    for (const r of it.research.cost) add(r, { kind: "research", label: it.name, step: 1 });
+    const task = it.research.quest;
+    let step = 1;
+    if (task && !user.questsDone.has(task)) {
+      const q = pub.quests.find((x) => x.id === task || x.slug === task);
+      if (!q || !questOpen(pub, user, q)) continue;
+      step = 2;
+    }
+    for (const r of it.research.cost) add(r, { kind: "research", label: it.name, step });
   }
   const trackedLabel = { en: "in ARC Tracker", fr: "dans ARC Tracker" };
   for (const t of user.tracked ?? []) add({ itemId: t.itemId, qty: t.amount ?? 1 }, { kind: "tracked", label: trackedLabel, step: 1 });
@@ -2214,7 +2220,7 @@ function createFlareSyncModule(opts = {}) {
     return true;
   }
   return {
-    info: { id: FLARE_ID, name: "FlareSync", version: "1.5.0" },
+    info: { id: FLARE_ID, name: "FlareSync", version: "1.5.1" },
     start(context) {
       ctx = context;
       stopped = false;
