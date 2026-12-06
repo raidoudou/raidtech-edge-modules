@@ -1798,7 +1798,7 @@ var REFRESH_MS = 10 * MIN;
 var STALE_MS = 2 * MIN;
 var ERROR_RETRY_MS = 5 * MIN;
 var PUBLIC_MS = 24 * HOUR2;
-var MATCH_RETRIES = [1, 2, 3, 5].map((m) => m * MIN);
+var MATCH_RETRIES = [15e3, 3e4, ...[1, 2, 3, 5].map((m) => m * MIN)];
 var HOURLY_BUDGET = 50;
 var FULL_REFRESH = 9;
 var MAX_RAIDS = 50;
@@ -2208,6 +2208,7 @@ function createFlareSyncModule(opts = {}) {
     }
     if (ids.length && !ids.includes(matchRound ?? "\0")) {
       cancelMatch();
+      ctx.log.info(`after the match: new raid ${ids[0]}, full refresh`);
       await refresh();
       return;
     }
@@ -2254,7 +2255,7 @@ function createFlareSyncModule(opts = {}) {
     return true;
   }
   return {
-    info: { id: FLARE_ID, name: "FlareSync", version: "1.6.0" },
+    info: { id: FLARE_ID, name: "FlareSync", version: "1.8.1" },
     start(context) {
       ctx = context;
       stopped = false;
@@ -2333,9 +2334,16 @@ function createFlareSyncModule(opts = {}) {
         case "match-ended": {
           cancelMatch();
           matchRound = newest(state)?.id;
+          ctx.log.info(keys ? "match ended: checking ArcTracker for the new raid" : "match ended (no keys: nothing to check)");
+          const last = MATCH_RETRIES[MATCH_RETRIES.length - 1];
           for (const ms of MATCH_RETRIES)
             matchTimers.push(timers.set(() => {
-              const p = checkRound().finally(() => pending.delete(p));
+              const p = checkRound().then(() => {
+                if (ms === last && matchTimers.length) {
+                  matchTimers = [];
+                  ctx.log.info("after the match: no new raid on ArcTracker yet, back to the 10-minute refresh");
+                }
+              }).finally(() => pending.delete(p));
               pending.add(p);
             }, ms));
           return null;
