@@ -47,7 +47,8 @@ var require_module = __commonJS({
 var hub_exports = {};
 __export(hub_exports, {
   SCOPES: () => SCOPES,
-  default: () => createFlareSyncModule
+  default: () => createFlareSyncModule,
+  mergeRounds: () => mergeRounds
 });
 module.exports = __toCommonJS(hub_exports);
 var import_node_child_process = require("node:child_process");
@@ -219,7 +220,8 @@ function createApi(opts) {
 
 // modules/flaresync/types.ts
 var FLARE_ID = "flaresync";
-var SCOPES = ["profile:read", "stash:read", "loadout:read", "quests:read", "hideout:read", "projects:read", "rounds:read"];
+var SCOPES = ["profile:read", "stash:read", "loadout:read", "quests:read", "hideout:read", "projects:read", "rounds:read", "blueprints:read"];
+var OPTIONAL_SCOPES = ["blueprints:read"];
 
 // modules/flaresync/compute.ts
 function itemRef(pub, id) {
@@ -249,11 +251,14 @@ function neededItems(pub, user) {
     n.need += req.qty;
     n.reasons.push({ ...reason, qty: req.qty });
   };
-  const known = new Set(pub.quests.map((q) => q.id));
   for (const q of pub.quests) {
-    if (user.questsDone.has(q.id)) continue;
-    const open = (q.previous ?? []).every((p) => user.questsDone.has(p) || !known.has(p));
-    for (const r of q.requiredItemIds) add(r, { kind: "quest", label: q.name, step: open ? 1 : 2 });
+    if (user.questsDone.has(q.id) || !questOpen(pub, user, q)) continue;
+    for (const r of q.requiredItemIds) add(r, { kind: "quest", label: q.name, step: 1 });
+  }
+  for (const it of pub.items.values()) {
+    if (researchKind(it) !== "perk" || have.has(it.id)) continue;
+    if (it.research.quest && !user.questsDone.has(it.research.quest)) continue;
+    for (const r of it.research.cost) add(r, { kind: "research", label: it.name, step: 1 });
   }
   for (const st of pub.hideout) {
     const cur = user.stations.get(st.id) ?? 0;
@@ -273,31 +278,153 @@ function neededItems(pub, user) {
       for (const r of ph.requirements) add({ itemId: r.itemId, qty: r.qty - (given?.get(r.itemId) ?? 0) }, { kind: "project", label, step: ph.phase - done });
     }
   }
-  for (const n of byId.values()) n.reasons.sort((a, b) => a.step - b.step || KIND_RANK[a.kind] - KIND_RANK[b.kind]);
+  const enemies = enemyNames(pub);
+  for (const n of byId.values()) {
+    n.reasons.sort((a, b) => a.step - b.step || KIND_RANK[a.kind] - KIND_RANK[b.kind]);
+    const where = whereOf(pub, n.id, enemies);
+    if (where) n.where = where;
+  }
   const needed = [];
   const owned = [];
   for (const n of byId.values()) (n.need <= n.have ? owned : needed).push(n);
   return { needed, owned };
 }
-function verdicts(pub, user, needs) {
-  const required = /* @__PURE__ */ new Map();
-  for (const n of [...needs.needed, ...needs.owned]) if (n.need > 0) required.set(n.id, n.need);
-  const qty = haveMap(user);
-  const out = [];
-  for (const [id, q] of qty) {
-    const it = pub.items.get(id);
-    if (!it || q <= 0) continue;
-    let materials = 0;
-    for (const [mat, n] of Object.entries(it.recyclesInto ?? {})) materials += n * (pub.items.get(mat)?.value ?? 0);
-    const need = required.get(id);
-    const kind = need !== void 0 ? "keep" : it.value >= materials ? "sell" : "recycle";
-    const v = { ...ref(pub, id), kind, qty: q, sell: it.value, materials, stackValue: q * (kind === "recycle" ? materials : it.value) };
-    if (need !== void 0 && q > need) v.spare = q - need;
-    out.push(v);
-  }
-  return out.sort((a, b) => b.stackValue - a.stackValue);
+function questOpen(pub, user, q) {
+  return (q.previous ?? []).every((p) => user.questsDone.has(p) || !pub.quests.some((x) => x.id === p));
 }
-var KIND_RANK = { quest: 0, workshop: 1, project: 2 };
+function researchKind(it) {
+  if (!it.research) return void 0;
+  if (it.research.quest || /^research$/i.test(it.type ?? "")) return "perk";
+  if (/blueprint/i.test(it.type ?? "") || it.id.endsWith("_blueprint")) return "blueprint";
+  return "design";
+}
+var firstWord = (s) => s.trim().split(/\s+/)[0] ?? s;
+function frEnemy(s) {
+  const t = s.replace(/\s+endommagée?s?$/i, "").trim();
+  const m = /(?:\s(?:de|du|des)\s|\sd['’])([^]*)$/i.exec(t);
+  return (m ? m[1] : t).trim();
+}
+function enemyNames(pub) {
+  const out = /* @__PURE__ */ new Map();
+  for (const it of pub.items.values()) {
+    if (!it.dropEnemy || /^damaged\s/i.test(it.name.en)) continue;
+    if (out.has(it.dropEnemy)) continue;
+    const name = { en: firstWord(it.name.en) };
+    if (it.name.fr) name.fr = frEnemy(it.name.fr);
+    out.set(it.dropEnemy, name);
+  }
+  for (const it of pub.items.values())
+    if (it.dropEnemy && !out.has(it.dropEnemy)) out.set(it.dropEnemy, { en: it.name.en.replace(/^damaged\s+/i, "").split(/\s+/)[0], ...it.name.fr ? { fr: frEnemy(it.name.fr) } : {} });
+  return out;
+}
+function whereOf(pub, id, enemies = enemyNames(pub)) {
+  const it = pub.items.get(id);
+  if (!it) return void 0;
+  const w = {};
+  if (it.dropEnemy) {
+    const e = enemies.get(it.dropEnemy);
+    if (e) w.enemy = e;
+  }
+  const zones = (it.foundIn ?? "").split(/\s*,\s*/).filter((z) => z && !(w.enemy && /^arc$/i.test(z)));
+  if (zones.length) w.zones = zones;
+  if (it.vendors?.length) w.vendors = it.vendors.map((v) => ({ trader: v.trader, cost: v.cost.map((c) => ({ ...ref(pub, c.itemId), qty: c.qty })) }));
+  return w.enemy || w.zones || w.vendors ? w : void 0;
+}
+function researchRows(pub, user) {
+  const have = haveMap(user);
+  const quests = new Map(pub.quests.map((q) => [q.id, q]));
+  const out = [];
+  for (const it of pub.items.values()) {
+    const kind = researchKind(it);
+    if (!kind) continue;
+    const rs = it.research;
+    let state;
+    if (kind === "perk") state = have.has(it.id) ? "done" : rs.quest && !user.questsDone.has(rs.quest) ? "task" : "available";
+    else if (kind === "blueprint") state = !user.blueprintsLearned ? "unknown" : user.blueprintsLearned.has(it.id) ? "done" : "available";
+    else state = "unknown";
+    const row = {
+      ...ref(pub, it.id),
+      kind,
+      level: rs.level,
+      points: rs.points,
+      state,
+      cost: rs.cost.map((c) => ({ ...ref(pub, c.itemId), qty: c.qty, have: have.get(c.itemId) ?? 0 }))
+    };
+    const task = rs.quest ? quests.get(rs.quest) : void 0;
+    if (task) {
+      row.task = task.name;
+      if (task.objectives[0]) row.taskGoal = task.objectives[0];
+    }
+    out.push(row);
+  }
+  return out.sort((a, b) => STATE_RANK[a.state] - STATE_RANK[b.state] || a.level - b.level || a.name.en.localeCompare(b.name.en));
+}
+var STATE_RANK = { available: 0, task: 1, unknown: 2, done: 3 };
+function projectRows(pub, user) {
+  const have = haveMap(user);
+  return pub.projects.map((pr) => {
+    const done = user.projectPhasesDone.get(pr.id) ?? 0;
+    const sub = user.projectSubmitted?.get(pr.id);
+    return {
+      id: pr.id,
+      name: pr.name,
+      phases: pr.phases.map((ph) => {
+        const given = sub?.phase === ph.phase ? sub.items : void 0;
+        const p = {
+          phase: ph.phase,
+          done: ph.phase <= done,
+          items: ph.requirements.map((r) => ({
+            ...ref(pub, r.itemId),
+            need: r.qty,
+            given: ph.phase <= done ? r.qty : Math.min(r.qty, given?.get(r.itemId) ?? 0),
+            have: have.get(r.itemId) ?? 0
+          })),
+          rewards: (ph.rewards ?? []).map((r) => ({ ...ref(pub, r.itemId), qty: r.qty }))
+        };
+        if (ph.name) p.name = ph.name;
+        return p;
+      })
+    };
+  });
+}
+function stashState(pub, user) {
+  const info = user.stashInfo;
+  const qty = /* @__PURE__ */ new Map();
+  for (const e of [...user.stash, ...user.overflow ?? []]) qty.set(e.itemId, (qty.get(e.itemId) ?? 0) + e.qty);
+  const items = [...qty].map(([id, q]) => ({ ...ref(pub, id), qty: q, cat: info?.catOf[id] ?? "misc", value: q * (pub.items.get(id)?.value ?? 0) }));
+  const s = {
+    categories: info?.categories ?? [],
+    items: items.sort((a, b) => b.value - a.value || a.name.en.localeCompare(b.name.en)),
+    loadout: (user.loadoutSlots ?? []).map((l) => ({ slot: l.slot, items: l.items.map((i) => ({ ...ref(pub, i.itemId), qty: i.qty })) }))
+  };
+  if (info?.used !== void 0) s.used = info.used;
+  if (info?.max !== void 0) s.max = info.max;
+  if (info?.value !== void 0) s.value = info.value;
+  return s;
+}
+function raidSummary(rounds, total, seriesLen = 40) {
+  const withProfit = rounds.filter((r) => r.profit !== void 0);
+  const withValue = rounds.filter((r) => r.value !== void 0);
+  const profit = withProfit.reduce((n, r) => n + r.profit, 0);
+  const value = withValue.reduce((n, r) => n + r.value, 0);
+  const perMap = {};
+  for (const r of rounds) perMap[r.map] = (perMap[r.map] ?? 0) + 1;
+  const last = [...rounds].sort((a, b) => b.at - a.at).slice(0, seriesLen).reverse();
+  const s = {
+    count: rounds.length,
+    profit,
+    avgProfit: withProfit.length ? Math.round(profit / withProfit.length) : 0,
+    withProfit: withProfit.length,
+    value,
+    avgValue: withValue.length ? Math.round(value / withValue.length) : 0,
+    withValue: withValue.length,
+    perMap,
+    series: { profit: last.map((r) => r.profit ?? 0), value: last.map((r) => r.value ?? 0), xp: last.map((r) => r.xp ?? 0) }
+  };
+  if (total !== void 0) s.total = total;
+  return s;
+}
+var KIND_RANK = { quest: 0, workshop: 1, project: 2, research: 3 };
 function newestRaid(raids) {
   let best;
   for (const r of raids) if (!best || r.at > best.at) best = r;
@@ -394,6 +521,15 @@ function reqs(v) {
   }
   return out;
 }
+function dictReqs(v) {
+  if (!isObj(v)) return reqs(v);
+  const out = [];
+  for (const [itemId, q] of Object.entries(v)) {
+    const qty = num(q);
+    if (qty !== void 0 && qty > 0) out.push({ itemId, qty });
+  }
+  return out;
+}
 var IMAGE_HOST = "cdn.arctracker.io";
 function imageUrl(v) {
   const s = str(v, 500);
@@ -434,6 +570,29 @@ function toPublicData(raw) {
     }
     const image = imageUrl(pick(v, ["imageFilename", "image", "imageUrl"]));
     if (image) it.image = image;
+    const type = str(v.type, 40);
+    if (type) it.type = type;
+    const rs = values(v.research).find((r) => isObj(r) && (r.station === void 0 || r.station === "research_station"));
+    if (isObj(rs)) {
+      const level = num(rs.level);
+      if (level !== void 0) {
+        const research = { level, points: Math.max(0, num(rs.points) ?? 0), cost: dictReqs(rs.cost) };
+        const quest = values(rs.requires).map((x) => isObj(x) ? str(x.questId) : void 0).find(Boolean);
+        if (quest) research.quest = quest;
+        it.research = research;
+      }
+    }
+    const foundIn = str(v.foundIn, 120);
+    if (foundIn) it.foundIn = foundIn;
+    const cls = isObj(v.mechanics) && isObj(v.mechanics.classification) ? v.mechanics.classification : void 0;
+    const enemy = cls && Array.isArray(cls.dropEnemy) ? str(cls.dropEnemy[0], 60) : void 0;
+    if (enemy) it.dropEnemy = enemy;
+    const vendors = [];
+    for (const s of values(v.vendors)) {
+      const trader = isObj(s) ? str(s.trader, 60) : void 0;
+      if (trader) vendors.push({ trader, cost: dictReqs(s.cost) });
+    }
+    if (vendors.length) it.vendors = vendors;
     items.set(id, it);
   }
   const quests = [];
@@ -453,6 +612,7 @@ function toPublicData(raw) {
       rewards: reqs(v.rewardItemIds ?? v.rewards)
     };
     if (map) q.map = map;
+    if (v.kind === "research" || /^research station$/i.test(q.trader)) q.research = true;
     const slug = str(v.slug);
     if (slug) q.slug = slug;
     if (Array.isArray(v.previousQuestIds)) q.previous = v.previousQuestIds.map((x) => str(x)).filter((x) => !!x);
@@ -482,7 +642,13 @@ function toPublicData(raw) {
     for (const p of values(v.phases)) {
       if (!isObj(p)) continue;
       const phase = num(p.phase);
-      if (phase !== void 0 && phase >= 1) phases.push({ phase, requirements: reqs(p.requirementItemIds ?? p.requirements) });
+      if (phase === void 0 || phase < 1) continue;
+      const ph = { phase, requirements: reqs(p.requirementItemIds ?? p.requirements) };
+      const pname = text(p.name);
+      if (pname) ph.name = pname;
+      const rewards = reqs(p.rewards ?? p.rewardItemIds);
+      if (rewards.length) ph.rewards = rewards;
+      phases.push(ph);
     }
     const pr = { id, name, phases: phases.sort((a, b) => a.phase - b.phase) };
     const s = time(v.startDate);
@@ -689,7 +855,7 @@ function toRounds(v, pub) {
       // Profit: what the raid earned net of what was brought in; value: what was brought back out.
       ["profit", pick(e, ["netValue", "profit", "netProfit", "net_profit", "net"])],
       ["value", pick(e, ["valueExtracted", "value", "lootValue", "loot_value", "totalValue", "extractedValue"])],
-      ["xp", pick(e, ["xp", "xpGained", "xp_gained", "experience"])],
+      ["xp", pick(e, ["xp", "xpGained", "xp_gained", "experience", "score"])],
       ["kills", sumOf(pick(e, ["kills", "killCount", "kill_count"]))],
       ["arcKills", pick(e, ["arcKills", "arc_kills"])],
       ["playerKills", pick(e, ["playerKills", "player_kills"])],
@@ -711,13 +877,89 @@ function toRounds(v, pub) {
   }
   return out;
 }
+var dataOf = (v) => isObj(v) ? isObj(v.data) ? v.data : v : void 0;
+function stashInfoOf(v, itemOf) {
+  const d = dataOf(v);
+  if (!d) return void 0;
+  const keyOf = /* @__PURE__ */ new Map();
+  const categories = [];
+  for (const c of values(d.categories)) {
+    if (!isObj(c)) continue;
+    const k = str(c.key, 40);
+    if (!k) continue;
+    const n = num(c.category);
+    if (n !== void 0) keyOf.set(n, k);
+    categories.push({ key: k, stacks: Math.max(0, num(c.stacks) ?? 0), value: Math.max(0, num(c.value) ?? 0) });
+  }
+  const catOf = {};
+  for (const e of values(d.items)) {
+    if (!isObj(e)) continue;
+    const id = str(pick(e, ITEM_ID_KEYS));
+    const c = num(e.category);
+    const k = c !== void 0 ? keyOf.get(c) : str(e.category, 40);
+    if (id && k) catOf[itemOf(id)] = k;
+  }
+  const info = { categories, catOf };
+  const value = num(d.value);
+  if (value !== void 0) info.value = value;
+  if (isObj(d.slots)) {
+    const used = num(d.slots.used);
+    const max = num(d.slots.max);
+    if (used !== void 0) info.used = used;
+    if (max !== void 0) info.max = max;
+  }
+  return value === void 0 && !categories.length && info.used === void 0 ? void 0 : info;
+}
+var SLOT_KEYS = [
+  ["equipment", ["augment", "shield"]],
+  ["weapons", ["weapon1", "weapon2"]],
+  ["backpack", ["backpack"]],
+  ["quick", ["quickItems", "quickUse"]],
+  ["safe", ["safePocket"]]
+];
+function loadoutSlotsOf(v, itemOf) {
+  const d = dataOf(v);
+  const l = d && isObj(d.loadout) ? d.loadout : d;
+  if (!l) return void 0;
+  const out = [];
+  for (const [slot, keys] of SLOT_KEYS) {
+    const items = [];
+    for (const k of keys) {
+      const x = l[k];
+      for (const e of Array.isArray(x) ? x : [x]) {
+        if (!isObj(e)) continue;
+        const id = str(pick(e, ITEM_ID_KEYS)) ?? (isObj(e.item) ? str(pick(e.item, ["id", ...ITEM_ID_KEYS])) : void 0);
+        const qty = num(pick(e, QTY_KEYS)) ?? 1;
+        if (id && qty > 0) items.push({ itemId: itemOf(id), qty });
+      }
+    }
+    if (items.length) out.push({ slot, items });
+  }
+  return out.length ? out : void 0;
+}
+function blueprintsOf(v, itemOf) {
+  const list = section(v, ["blueprints"]);
+  if (!Array.isArray(list)) return void 0;
+  const out = /* @__PURE__ */ new Set();
+  for (const b of list) {
+    if (!isObj(b) || b.learned !== true) continue;
+    const id = str(pick(b, ["id", "itemId", "targetItemId"]));
+    if (id) out.add(itemOf(id));
+  }
+  return out;
+}
+function roundsTotalOf(v) {
+  const d = dataOf(v);
+  const p = d && isObj(d.pagination) ? d.pagination : void 0;
+  return p ? num(p.total) : void 0;
+}
 function profileOf(v) {
   if (!isObj(v)) return void 0;
   const p = isObj(v.user) ? v.user : isObj(v.profile) ? v.profile : v;
   const name = str(pick(p, ["username", "displayName", "display_name", "name", "embarkName", "embark_name"]), 60);
   const level = num(pick(p, ["level", "playerLevel", "player_level"]));
   if (!name && level === void 0) return void 0;
-  return { name: name ?? "", level: level ?? 0 };
+  return level !== void 0 && level > 1 ? { name: name ?? "", level } : { name: name ?? "" };
 }
 function toUserData(raw, pub, warn = () => {
 }) {
@@ -748,7 +990,15 @@ function toUserData(raw, pub, warn = () => {
   const rounds = guard("rounds", raw.rounds, () => toRounds(raw.rounds, pub), (t) => t.length === 0) ?? [];
   const profile = guard("profile", raw.profile, () => profileOf(raw.profile), (t) => t === void 0);
   const syncedAt = guard("syncedAt", void 0, () => syncedOf(raw), () => false);
+  const stashInfo = guard("stash info", void 0, () => stashInfoOf(raw.stash, itemOf), () => false);
+  const loadoutSlots = guard("loadout slots", void 0, () => loadoutSlotsOf(raw.loadout, itemOf), () => false);
+  const blueprintsLearned = raw.blueprints === void 0 ? void 0 : guard("blueprints", raw.blueprints, () => blueprintsOf(raw.blueprints, itemOf), (t) => t === void 0);
+  const roundsTotal = guard("rounds total", void 0, () => roundsTotalOf(raw.rounds), () => false);
   const user = { stash, loadout, questsDone: q.done, questProgress: q.progress, stations, projectPhasesDone, rounds };
+  if (stashInfo) user.stashInfo = stashInfo;
+  if (loadoutSlots) user.loadoutSlots = loadoutSlots;
+  if (blueprintsLearned) user.blueprintsLearned = blueprintsLearned;
+  if (roundsTotal !== void 0) user.roundsTotal = roundsTotal;
   if (overflow.length) user.overflow = overflow;
   if (projectSubmitted.size) user.projectSubmitted = projectSubmitted;
   if (syncedAt !== void 0) user.syncedAt = syncedAt;
@@ -764,8 +1014,10 @@ var ERROR_RETRY_MS = 5 * MIN;
 var PUBLIC_MS = 24 * HOUR2;
 var MATCH_RETRIES = [1, 2, 3, 5].map((m) => m * MIN);
 var HOURLY_BUDGET = 50;
-var FULL_REFRESH = 8;
+var FULL_REFRESH = 9;
 var MAX_RAIDS = 50;
+var HISTORY_PAGE = 200;
+var HISTORY_PAGES_PER_REFRESH = 3;
 var IMG_MAX = 2 * 1024 * 1024;
 var UA2 = "RaidtechEdge-FlareSync/1.0";
 var USER_CALLS = [
@@ -775,20 +1027,25 @@ var USER_CALLS = [
   ["quests", "/api/v2/user/quests", "quests:read"],
   ["hideout", "/api/v2/user/hideout", "hideout:read"],
   ["projects", "/api/v2/user/projects", "projects:read"],
-  ["rounds", `/api/v2/user/rounds?limit=${MAX_RAIDS}`, "rounds:read"]
+  ["rounds", `/api/v2/user/rounds?limit=${MAX_RAIDS}`, "rounds:read"],
+  ["blueprints", "/api/v2/user/blueprints", "blueprints:read"]
 ];
 var PUBLIC_CALLS = { items: "/api/items", quests: "/api/quests", hideout: "/api/hideout", projects: "/api/projects" };
 var emptyState = (setup) => ({
   setup,
   needed: [],
   owned: [],
-  verdicts: [],
   quests: [],
   completedQuests: 0,
   raids: [],
   stations: [],
   popups: []
 });
+function mergeRounds(history, fresh) {
+  const byId = new Map(history.map((r) => [r.id, r]));
+  for (const r of fresh) byId.set(r.id, r);
+  return [...byId.values()].sort((a, b) => b.at - a.at).map((r, i) => i < MAX_RAIDS || !r.loot.length ? r : { ...r, loot: [] });
+}
 var defaultTimers = {
   set(fn, ms) {
     const t = setTimeout(fn, ms);
@@ -842,18 +1099,15 @@ function writeJson(file, value) {
   import_node_fs.default.renameSync(tmp, file);
 }
 var newest = (s) => s.raids.reduce((b, r) => !b || r.at > b.at ? r : b, void 0);
-function buildState(pub, raw, now, warn) {
+function buildState(pub, raw, now, warn, history) {
   const { user, profile } = toUserData(raw, pub, warn);
   const live = { ...pub, projects: pub.projects.filter((p) => (p.startsAt ?? -Infinity) <= now && now < (p.endsAt ?? Infinity)) };
   const { needed, owned } = neededItems(live, user);
-  const verdictList = verdicts(live, user, { needed, owned });
   const quests = [];
-  const known = new Set(pub.quests.map((q) => q.id));
   for (const q of pub.quests) {
     if (user.questsDone.has(q.id)) continue;
     const progress = user.questProgress.get(q.id);
-    const unlocked = (q.previous ?? []).every((p) => user.questsDone.has(p) || !known.has(p));
-    if (!unlocked && !progress) continue;
+    if (!questOpen(pub, user, q) && !progress) continue;
     const total = q.objectives.length;
     const done = Math.min(progress ?? 0, total);
     const row = {
@@ -868,41 +1122,45 @@ function buildState(pub, raw, now, warn) {
       rewards: q.rewards.map((r) => ({ ...itemRef(pub, r.itemId), qty: r.qty }))
     };
     if (q.map) row.map = q.map;
+    if (q.research) row.research = true;
     quests.push(row);
   }
-  quests.sort((a, b) => Number(b.ready) - Number(a.ready) || b.done / (b.total || 1) - a.done / (a.total || 1));
+  quests.sort((a, b) => Number(b.ready) - Number(a.ready) || Number(!!a.research) - Number(!!b.research) || b.done / (b.total || 1) - a.done / (a.total || 1));
   const stations = pub.hideout.map((s) => ({
     id: s.id,
     name: s.name,
     level: user.stations.get(s.id) ?? 0,
     max: Math.max(...s.levels.map((l) => l.level))
   }));
-  const raids = [...user.rounds].sort((a, b) => b.at - a.at).slice(0, MAX_RAIDS);
-  const withProfit = raids.filter((r) => r.profit !== void 0);
-  const profit = withProfit.reduce((n, r) => n + (r.profit ?? 0), 0);
-  const perMap = {};
-  for (const r of raids) perMap[r.map] = (perMap[r.map] ?? 0) + 1;
-  const stashValue = [...user.stash, ...user.overflow ?? []].reduce((n, e) => n + e.qty * (pub.items.get(e.itemId)?.value ?? 0), 0);
+  const all = mergeRounds(history ?? [], user.rounds);
+  const raids = all.slice(0, MAX_RAIDS);
+  const stash = stashState(pub, user);
+  const quick = [...user.stash, ...user.overflow ?? []].reduce((n, e) => n + e.qty * (pub.items.get(e.itemId)?.value ?? 0), 0);
+  const counters = {
+    ready: quests.filter((q) => q.ready).length,
+    quests: quests.filter((q) => !q.research).length,
+    tasks: quests.filter((q) => q.research).length,
+    toFind: needed.reduce((n, x) => n + Math.max(0, x.need - x.have), 0),
+    toFindItems: needed.length,
+    stash: stash.used ?? user.stash.length,
+    stashValue: stash.value ?? quick
+  };
+  if (stash.max !== void 0) counters.stashMax = stash.max;
   const state = {
     setup: "ok",
     fetchedAt: now,
-    counters: {
-      ready: quests.filter((q) => q.ready).length,
-      quests: quests.length,
-      toFind: needed.reduce((n, x) => n + Math.max(0, x.need - x.have), 0),
-      toFindItems: needed.length,
-      stash: user.stash.length,
-      stashValue
-    },
+    counters,
     needed,
     owned,
-    verdicts: verdictList,
     quests,
     completedQuests: user.questsDone.size,
     raids,
-    raidSummary: { profit, avgProfit: withProfit.length ? Math.round(profit / withProfit.length) : 0, perMap },
+    raidSummary: raidSummary(all, user.roundsTotal),
     stations,
-    popups: []
+    popups: [],
+    research: researchRows(pub, user),
+    projects: projectRows(live, user),
+    stash
   };
   if (profile) state.profile = profile;
   if (user.syncedAt !== void 0) state.syncedAt = user.syncedAt;
@@ -920,6 +1178,8 @@ function createFlareSyncModule(opts = {}) {
   let pub;
   let pubAt = 0;
   let state = emptyState("keys-missing");
+  let history = [];
+  let cursor = 0;
   let lastOk;
   let triedAt = 0;
   let inflight;
@@ -950,6 +1210,11 @@ function createFlareSyncModule(opts = {}) {
     keys = p.keys;
     setup = { setup: p.setup, ...p.detail ? { detail: p.detail } : {} };
     if (before?.appKey !== keys?.appKey || before?.userKey !== keys?.userKey) lastOk = void 0;
+    if (before && keys && before.userKey !== keys.userKey) {
+      history = [];
+      cursor = 0;
+      import_node_fs.default.rmSync(file("rounds.json"), { force: true });
+    }
     if (p.setup !== "ok") ctx.log.info(`keys.json: ${p.setup}${p.detail ? ` (${p.detail.en})` : ""}`);
     applySetup(setup.setup, setup.detail);
     return true;
@@ -1009,6 +1274,10 @@ function createFlareSyncModule(opts = {}) {
         }
       } catch (err) {
         if (err instanceof ApiError && err.kind === "scope-missing") {
+          if (OPTIONAL_SCOPES.includes(scope)) {
+            warn(`${name}: the personal key lacks ${scope}`);
+            continue;
+          }
           missing.push(...err.scopes.length ? err.scopes : [scope]);
           raw[name] = null;
           continue;
@@ -1037,7 +1306,14 @@ function createFlareSyncModule(opts = {}) {
       delete state.error;
       return;
     }
-    const next = buildState(pub, raw, now(), warn);
+    history = mergeRounds(history, toRounds(raw.rounds, pub));
+    await backfill(roundsTotalOf(raw.rounds));
+    try {
+      writeJson(file("rounds.json"), { rounds: history, cursor });
+    } catch (err) {
+      warn(`rounds.json not saved: ${errText(err)}`);
+    }
+    const next = buildState(pub, raw, now(), warn, history);
     next.popups = popupsBetween(lastOk, next);
     lastOk = next;
     state = next;
@@ -1045,6 +1321,27 @@ function createFlareSyncModule(opts = {}) {
       writeJson(file("state.json"), { ...next, popups: [] });
     } catch (err) {
       warn(`state.json not saved: ${errText(err)}`);
+    }
+  }
+  async function backfill(total) {
+    if (total === void 0 || !pub) return;
+    for (let i = 0; i < HISTORY_PAGES_PER_REFRESH && history.length < total; i++) {
+      if (api.retryAt() || api.budgetFreeAt(HOURLY_BUDGET, FULL_REFRESH + 1)) return;
+      if (cursor >= total) cursor = 0;
+      if (cursor === 0) cursor = Math.max(0, MAX_RAIDS - 10);
+      try {
+        const r = await api.getUser(`/api/v2/user/rounds?limit=${HISTORY_PAGE}&offset=${cursor}`);
+        const page = toRounds(r?.data ?? null, pub);
+        if (!page.length) {
+          cursor = total;
+          continue;
+        }
+        history = mergeRounds(history, page);
+      } catch (err) {
+        warn(`older raids: ${errText(err)}`);
+        return;
+      }
+      cursor += HISTORY_PAGE - 10;
     }
   }
   function refresh() {
@@ -1141,7 +1438,7 @@ function createFlareSyncModule(opts = {}) {
     return true;
   }
   return {
-    info: { id: FLARE_ID, name: "FlareSync", version: "1.1.0" },
+    info: { id: FLARE_ID, name: "FlareSync", version: "1.2.0" },
     start(context) {
       ctx = context;
       stopped = false;
@@ -1150,6 +1447,12 @@ function createFlareSyncModule(opts = {}) {
       if (cached) {
         pub = cached.pub;
         pubAt = cached.fetchedAt;
+      }
+      const rounds = safeJson(readText(file("rounds.json")));
+      if (rounds && typeof rounds === "object" && Array.isArray(rounds.rounds)) {
+        history = rounds.rounds.filter((r) => r && typeof r.id === "string" && typeof r.at === "number" && Array.isArray(r.loot));
+        const c = rounds.cursor;
+        cursor = typeof c === "number" && c >= 0 ? c : 0;
       }
       const saved = safeJson(readText(file("state.json")));
       if (isSavedState(saved)) state = { ...emptyState("ok"), ...saved, popups: [] };
@@ -1250,7 +1553,7 @@ function safeJson(text2) {
 function isSavedState(v) {
   if (!v || typeof v !== "object") return false;
   const s = v;
-  return ["needed", "owned", "verdicts", "quests", "raids", "stations"].every((k) => Array.isArray(s[k])) && typeof s.fetchedAt === "number";
+  return ["needed", "owned", "quests", "raids", "stations"].every((k) => Array.isArray(s[k])) && typeof s.fetchedAt === "number";
 }
 function morePages(meta, data) {
   const obj = (v) => v && typeof v === "object" && !Array.isArray(v) ? v : void 0;
@@ -1269,5 +1572,6 @@ function joinPages(a, b) {
 }
 // Annotate the CommonJS export names for ESM import in node:
 0 && (module.exports = {
-  SCOPES
+  SCOPES,
+  mergeRounds
 });
