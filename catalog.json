@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "repo": "raidoudou/raidtech-edge-modules",
-  "generated": "2026-12-06T02:00:45.090Z",
+  "generated": "2026-12-06T02:17:41.687Z",
   "modules": [
     {
       "id": "arc-raiders",
@@ -46,7 +46,7 @@
         "style": "view.css",
         "icon": "icon.svg"
       },
-      "commit": "f2e84c262003b8eb909bdf96021aaea981e5a236"
+      "commit": "32ae4ab5fd5420bd5806c365c627c73303150f00"
     },
     {
       "id": "discord",
@@ -95,11 +95,11 @@
         "style": "view.css",
         "icon": "icon.svg"
       },
-      "commit": "f2e84c262003b8eb909bdf96021aaea981e5a236"
+      "commit": "32ae4ab5fd5420bd5806c365c627c73303150f00"
     },
     {
       "id": "edgeplay",
-      "version": "1.0.1",
+      "version": "1.0.2",
       "verified": true,
       "path": "modules/edgeplay",
       "files": {
@@ -116,22 +116,22 @@
           "size": 748
         },
         "manifest.json": {
-          "sha256": "cf45d94335a785496fbd51d67fb2f1a334368c224157795dab5648dde5bfa1dc",
+          "sha256": "7949c432ddd17f66ea6460e3d5b448179b9f50ef741656a0dda29bfada099e79",
           "size": 580
         },
         "view.css": {
-          "sha256": "fd4ab13383c0f6346498e76c60243e6e12810094d2736d10d280b8a3cd194d46",
-          "size": 30126
+          "sha256": "fa1de9de6923875aad42c984600daf9c4be27fba9420b7ce92af766f191bfee6",
+          "size": 30117
         },
         "view.js": {
-          "sha256": "ddfae274f0298745c03b3b21ff666978e853a33a8e5d91aa251141ba27ac9ff3",
-          "size": 53396
+          "sha256": "0b3120e3be9d6b25f9a3e168f4eaf3f71f15e215078327722591536de8d3cf57",
+          "size": 54347
         }
       },
       "manifest": {
         "id": "edgeplay",
         "name": "EdgePlay",
-        "version": "1.0.1",
+        "version": "1.0.2",
         "description": {
           "en": "Your installed games on your Xeneon: covers, a sheet with your playtime and last session, a Play button, and a timer while you play. Steam and Epic.",
           "fr": "Tes jeux installés sur ton Xeneon : jaquettes, une fiche avec ton temps de jeu et ta dernière partie, un bouton Jouer, et un chrono pendant que tu joues. Steam et Epic."
@@ -144,7 +144,7 @@
         "style": "view.css",
         "icon": "icon.svg"
       },
-      "commit": "f2e84c262003b8eb909bdf96021aaea981e5a236"
+      "commit": "32ae4ab5fd5420bd5806c365c627c73303150f00"
     },
     {
       "id": "flaresync",
@@ -191,7 +191,7 @@
         "style": "view.css",
         "icon": "icon.svg"
       },
-      "commit": "f2e84c262003b8eb909bdf96021aaea981e5a236"
+      "commit": "32ae4ab5fd5420bd5806c365c627c73303150f00"
     }
   ],
   "revoked": []
