@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "repo": "raidoudou/raidtech-edge-modules",
-  "generated": "2026-12-06T03:47:11.801Z",
+  "generated": "2026-12-06T03:50:15.177Z",
   "modules": [
     {
       "id": "arc-raiders",
@@ -46,7 +46,7 @@
         "style": "view.css",
         "icon": "icon.svg"
       },
-      "commit": "d2eb3208daf465da890b47cf208c10ee13a82708"
+      "commit": "9de204ac2e15ab3ffa9cfa6c23a78bd3ead0dd1e"
     },
     {
       "id": "discord",
@@ -95,7 +95,7 @@
         "style": "view.css",
         "icon": "icon.svg"
       },
-      "commit": "d2eb3208daf465da890b47cf208c10ee13a82708"
+      "commit": "9de204ac2e15ab3ffa9cfa6c23a78bd3ead0dd1e"
     },
     {
       "id": "edgeplay",
@@ -144,16 +144,16 @@
         "style": "view.css",
         "icon": "icon.svg"
       },
-      "commit": "d2eb3208daf465da890b47cf208c10ee13a82708"
+      "commit": "9de204ac2e15ab3ffa9cfa6c23a78bd3ead0dd1e"
     },
     {
       "id": "flaresync",
-      "version": "1.5.2",
+      "version": "1.5.3",
       "verified": true,
       "path": "modules/flaresync",
       "files": {
         "hub.js": {
-          "sha256": "e3a40160d12ccc834c08caa84b7271ed3b32152357c413b4fd5ccc61887cf8bc",
+          "sha256": "b420061eb468d58093afb59d5f0664fea624ddadaa2fd5c5712d7a053fe6c885",
           "size": 100278
         },
         "icon.svg": {
@@ -161,22 +161,22 @@
           "size": 807
         },
         "manifest.json": {
-          "sha256": "3a5724732fc98bfa76d09a5c002079ca360b0c1ad1a279a519da809a6af00874",
-          "size": 1425
+          "sha256": "78762c235fa2c36bcfab72a9e851625fbabd2f13fd827e464faa21b5a68d0e80",
+          "size": 3396
         },
         "view.css": {
-          "sha256": "61ce3097b83fa7e7e4e71e60c2f6ceafffa6fd3f1cb2135a80a7a2dd05b0625a",
-          "size": 27459
+          "sha256": "54444394a7e06faeb14c306f64b5be04fa23fc3503a2fed3ad77872c53b5ec7a",
+          "size": 27554
         },
         "view.js": {
-          "sha256": "f73d7b7791fa6fe689fd15ae48a064f12c0be1c075ce9c87d1fbb0e232f1c50c",
-          "size": 55998
+          "sha256": "b182c325a2eaf8202db77f7cb62852365095ed817c71a6fdf1028fcc437fe465",
+          "size": 56006
         }
       },
       "manifest": {
         "id": "flaresync",
         "name": "FlareSync",
-        "version": "1.5.2",
+        "version": "1.5.3",
         "description": {
           "en": "An unofficial add-on to RaiderFlare for ArcTracker users: your ArcTracker account in a FlareSync tab on your Xeneon. Items still needed for quests, workshop and projects (with the stash room they take, what you can craft now and where to find them), weapon upgrades you can make, quests in progress, research, stash, recent raids and workshop levels, with a pop-up when a sync brings progress. Uses your own ArcTracker app and personal keys, kept on your PC. Not affiliated with ArcTracker or Embark Studios.",
           "fr": "Un module complémentaire non officiel de RaiderFlare pour les utilisateurs d'ArcTracker : ton compte ArcTracker dans un onglet FlareSync sur ton Xeneon. Objets encore à trouver pour les quêtes, l'atelier et les projets (avec la place qu'ils prennent, ce que tu peux fabriquer tout de suite et où les trouver), améliorations d'armes possibles, quêtes en cours, recherche, réserve, derniers raids et niveaux de l'atelier, avec une notification quand une synchro apporte du progrès. Utilise ta propre app et tes clés ArcTracker, gardées sur ton PC. Sans lien avec ArcTracker ni Embark Studios."
@@ -186,12 +186,75 @@
         "minHub": "0.14.0",
         "addonOf": "arc-raiders",
         "addonOfMin": "1.7.0",
+        "changelog": [
+          {
+            "version": "1.5.3",
+            "notes": [
+              {
+                "en": "Bigger menu buttons.",
+                "fr": "Boutons du menu plus grands."
+              },
+              {
+                "en": "Credit moved to the bottom right corner.",
+                "fr": "Crédit déplacé en bas à droite."
+              },
+              {
+                "en": "The pick pop-up stays inside the menu.",
+                "fr": "La fenêtre de choix reste dans le menu."
+              }
+            ]
+          },
+          {
+            "version": "1.5.1",
+            "notes": [
+              {
+                "en": "Research perks whose task is in progress count in Needed items.",
+                "fr": "Les bonus de recherche dont la tâche est en cours comptent dans les objets à trouver."
+              },
+              {
+                "en": "Bigger name and level.",
+                "fr": "Nom et niveau plus grands."
+              }
+            ]
+          },
+          {
+            "version": "1.5.0",
+            "notes": [
+              {
+                "en": "The 24 ARC from arctracker.io/arc.",
+                "fr": "Les 24 ARC d'arctracker.io/arc."
+              }
+            ]
+          },
+          {
+            "version": "1.4.0",
+            "notes": [
+              {
+                "en": "ARC data from RaidTheory's arcraiders-data.",
+                "fr": "Données des ARC tirées d'arcraiders-data de RaidTheory."
+              }
+            ]
+          },
+          {
+            "version": "1.3.0",
+            "notes": [
+              {
+                "en": "Reads ARC Tracker's PC app data on this PC (read-only): real level, items tracked in its overlay (a Tracked filter in Needed items), quests in progress, Research Station states and raid totals.",
+                "fr": "Lit les données de l'app PC d'ARC Tracker sur ce PC (lecture seule) : vrai niveau, objets suivis dans son overlay (filtre Suivis dans les objets à trouver), quêtes en cours, états de la station de recherche et totaux des raids."
+              },
+              {
+                "en": "Rebuilt when that file changes, without API calls.",
+                "fr": "Mis à jour quand ce fichier change, sans appel à l'API."
+              }
+            ]
+          }
+        ],
         "hub": "hub.js",
         "view": "view.js",
         "style": "view.css",
         "icon": "icon.svg"
       },
-      "commit": "d2eb3208daf465da890b47cf208c10ee13a82708"
+      "commit": "9de204ac2e15ab3ffa9cfa6c23a78bd3ead0dd1e"
     }
   ],
   "revoked": []
