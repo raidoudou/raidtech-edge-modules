@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "repo": "raidoudou/raidtech-edge-modules",
-  "generated": "2026-12-06T04:46:02.393Z",
+  "generated": "2026-12-06T04:53:44.557Z",
   "modules": [
     {
       "id": "arc-raiders",
@@ -97,11 +97,11 @@
         "style": "view.css",
         "icon": "icon.svg"
       },
-      "commit": "672606c550a99aaec4c95cbf4e9e38114ba7fe4d"
+      "commit": "755afae5a08a3cac2dca5da49c03f2ed0c50278c"
     },
     {
       "id": "discord",
-      "version": "1.2.2",
+      "version": "1.2.3",
       "verified": true,
       "path": "modules/discord",
       "files": {
@@ -118,22 +118,22 @@
           "size": 8983
         },
         "manifest.json": {
-          "sha256": "c6388a180a43740bfd4de69e9803005af646bf8c0eb9494d605fbc74728cc80d",
-          "size": 611
+          "sha256": "b0838fd97d85c39d358ded79cffa12d6698980b7591b819d38f87c4265be0604",
+          "size": 1097
         },
         "view.css": {
-          "sha256": "005dc502c2fdc70b4ac7eac66c6a414824f4a48a4724cf586435383b4b1d142d",
-          "size": 53798
+          "sha256": "ad395ee873bb3e3e040a446ad004e88688f5be9a1c02a71df7df0e83f1d99168",
+          "size": 53857
         },
         "view.js": {
-          "sha256": "9af67d521170f926e434c0de699008852c0a1ad8af27bbb407e02978f068d8db",
-          "size": 64569
+          "sha256": "4fdd0d7c74ec70d2ba12fbab4f8a19e8404f5bb3a1086e766a1c6ac27abbd7ce",
+          "size": 66625
         }
       },
       "manifest": {
         "id": "discord",
         "name": "EdgeCord",
-        "version": "1.2.2",
+        "version": "1.2.3",
         "description": {
           "en": "An unofficial companion for Discord on your Xeneon: your voice channel, chat, DMs, soundboard and notifications by touch, with the Edge Island. Not affiliated with Discord.",
           "fr": "Un compagnon non officiel pour Discord sur ton Xeneon : ton salon vocal, le chat, les MP, la soundboard et les notifications au doigt, avec l'Edge Island. Sans lien avec Discord."
@@ -144,9 +144,20 @@
         "hub": "hub.js",
         "view": "view.js",
         "style": "view.css",
-        "icon": "icon.svg"
+        "icon": "icon.svg",
+        "changelog": [
+          {
+            "version": "1.2.3",
+            "notes": [
+              {
+                "en": "Another Edge's island (a raid, a game, a FlareSync pop-up) no longer pushes EdgeCord down: it moves to a free spot of the header, or hides when there is none.",
+                "fr": "L'Island d'un autre Edge (un raid, un jeu, une pop-up FlareSync) ne pousse plus EdgeCord vers le bas : elle se place dans un espace libre de l'en-tête, ou se masque s'il n'y en a pas."
+              }
+            ]
+          }
+        ]
       },
-      "commit": "672606c550a99aaec4c95cbf4e9e38114ba7fe4d"
+      "commit": "755afae5a08a3cac2dca5da49c03f2ed0c50278c"
     },
     {
       "id": "edgeplay",
@@ -195,7 +206,7 @@
         "style": "view.css",
         "icon": "icon.svg"
       },
-      "commit": "672606c550a99aaec4c95cbf4e9e38114ba7fe4d"
+      "commit": "755afae5a08a3cac2dca5da49c03f2ed0c50278c"
     },
     {
       "id": "flaresync",
@@ -305,7 +316,7 @@
         "style": "view.css",
         "icon": "icon.svg"
       },
-      "commit": "672606c550a99aaec4c95cbf4e9e38114ba7fe4d"
+      "commit": "755afae5a08a3cac2dca5da49c03f2ed0c50278c"
     }
   ],
   "revoked": []
