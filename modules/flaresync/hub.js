@@ -52,8 +52,8 @@ __export(hub_exports, {
 });
 module.exports = __toCommonJS(hub_exports);
 var import_node_child_process = require("node:child_process");
-var import_node_fs = __toESM(require("node:fs"), 1);
-var import_node_path = __toESM(require("node:path"), 1);
+var import_node_fs2 = __toESM(require("node:fs"), 1);
+var import_node_path2 = __toESM(require("node:path"), 1);
 var import_i18n2 = __toESM(require_i18n(), 1);
 var import_module = __toESM(require_module(), 1);
 
@@ -144,16 +144,16 @@ function createApi(opts) {
   const timeout = opts.timeoutMs ?? 2e4;
   let limitedUntil;
   const sent = [];
-  const get = (path2, headers) => opts.fetch(base + path2, { headers: { Accept: "application/json", "User-Agent": UA, ...headers }, signal: AbortSignal.timeout(timeout) });
+  const get = (path3, headers) => opts.fetch(base + path3, { headers: { Accept: "application/json", "User-Agent": UA, ...headers }, signal: AbortSignal.timeout(timeout) });
   const prune = () => {
     const from = opts.now() - HOUR;
     while (sent.length && sent[0] <= from) sent.shift();
   };
   return {
-    async getPublic(path2) {
+    async getPublic(path3) {
       let res;
       try {
-        res = await get(path2, {});
+        res = await get(path3, {});
       } catch (err) {
         throw unreachable(err);
       }
@@ -164,7 +164,7 @@ function createApi(opts) {
         throw new ApiError("http", (0, import_i18n.tr)("ArcTracker: unexpected answer", "ArcTracker : r\xE9ponse inattendue"), { status: res.status });
       }
     },
-    async getUser(path2) {
+    async getUser(path3) {
       const keys = opts.keys();
       if (!keys) throw new ApiError("user-key-rejected", (0, import_i18n.tr)("No keys", "Pas de cl\xE9s"));
       const now = opts.now();
@@ -173,7 +173,7 @@ function createApi(opts) {
       sent.push(now);
       let res;
       try {
-        res = await get(path2, { "X-App-Key": keys.appKey, Authorization: `Bearer ${keys.userKey}` });
+        res = await get(path3, { "X-App-Key": keys.appKey, Authorization: `Bearer ${keys.userKey}` });
       } catch (err) {
         throw unreachable(err);
       }
@@ -256,10 +256,12 @@ function neededItems(pub, user) {
     for (const r of q.requiredItemIds) add(r, { kind: "quest", label: q.name, step: 1 });
   }
   for (const it of pub.items.values()) {
-    if (researchKind(it) !== "perk" || have.has(it.id)) continue;
+    if (researchKind(it) !== "perk" || isResearched(user, have, it.id)) continue;
     if (it.research.quest && !user.questsDone.has(it.research.quest)) continue;
     for (const r of it.research.cost) add(r, { kind: "research", label: it.name, step: 1 });
   }
+  const trackedLabel = { en: "in ARC Tracker", fr: "dans ARC Tracker" };
+  for (const t of user.tracked ?? []) add({ itemId: t.itemId, qty: t.amount ?? 1 }, { kind: "tracked", label: trackedLabel, step: 1 });
   for (const st of pub.hideout) {
     const cur = user.stations.get(st.id) ?? 0;
     for (const lv of st.levels) {
@@ -290,7 +292,28 @@ function neededItems(pub, user) {
   return { needed, owned };
 }
 function questOpen(pub, user, q) {
+  if (user.questsOpen) return user.questsOpen.has(q.id) || !!q.slug && user.questsOpen.has(q.slug);
   return (q.previous ?? []).every((p) => user.questsDone.has(p) || !pub.quests.some((x) => x.id === p));
+}
+var isResearched = (user, have, id) => user.researched?.has(id) ?? have.has(id);
+function withLocal(user, local) {
+  if (!local) return user;
+  const u = { ...user, questsDone: new Set(user.questsDone), questProgress: new Map(user.questProgress) };
+  if (local.quests.size) {
+    u.questsOpen = /* @__PURE__ */ new Set();
+    for (const [id, q] of local.quests) {
+      if (q.state === "completed") u.questsDone.add(id);
+      else u.questsDone.delete(id);
+      if (q.state === "in_progress") {
+        u.questsOpen.add(id);
+        if (q.done !== void 0) u.questProgress.set(id, q.done);
+      }
+    }
+  }
+  if (local.research.size) u.researched = new Set([...local.research].filter(([, v]) => v > 0).map(([k]) => k));
+  if (!u.blueprintsLearned && local.blueprints.size) u.blueprintsLearned = new Set([...local.blueprints].filter(([, v]) => v).map(([k]) => k));
+  u.tracked = local.tracked;
+  return u;
 }
 function researchKind(it) {
   if (!it.research) return void 0;
@@ -339,9 +362,9 @@ function researchRows(pub, user) {
     if (!kind) continue;
     const rs = it.research;
     let state;
-    if (kind === "perk") state = have.has(it.id) ? "done" : rs.quest && !user.questsDone.has(rs.quest) ? "task" : "available";
+    if (kind === "perk") state = isResearched(user, have, it.id) ? "done" : rs.quest && !user.questsDone.has(rs.quest) ? "task" : "available";
     else if (kind === "blueprint") state = !user.blueprintsLearned ? "unknown" : user.blueprintsLearned.has(it.id) ? "done" : "available";
-    else state = "unknown";
+    else state = !user.researched ? "unknown" : user.researched.has(it.id) ? "done" : "available";
     const row = {
       ...ref(pub, it.id),
       kind,
@@ -424,7 +447,22 @@ function raidSummary(rounds, total, seriesLen = 40) {
   if (total !== void 0) s.total = total;
   return s;
 }
-var KIND_RANK = { quest: 0, workshop: 1, project: 2, research: 3 };
+function withLocalRaids(s, l) {
+  if (!l || l.count <= 0) return s;
+  const out = { ...s, count: l.count, total: l.count, perMap: Object.keys(l.perMap).length ? l.perMap : s.perMap };
+  if (l.profit !== void 0 && l.profitRaids) {
+    out.profit = l.profit;
+    out.withProfit = l.profitRaids;
+    out.avgProfit = Math.round(l.profit / l.profitRaids);
+  }
+  if (l.value !== void 0 && l.valueRaids) {
+    out.value = l.value;
+    out.withValue = l.valueRaids;
+    out.avgValue = Math.round(l.value / l.valueRaids);
+  }
+  return out;
+}
+var KIND_RANK = { tracked: 0, quest: 1, workshop: 2, project: 3, research: 4 };
 function newestRaid(raids) {
   let best;
   for (const r of raids) if (!best || r.at > best.at) best = r;
@@ -478,10 +516,133 @@ function popupsBetween(prev, next) {
   return out;
 }
 
+// modules/flaresync/local.ts
+var import_node_fs = __toESM(require("node:fs"), 1);
+var import_node_path = __toESM(require("node:path"), 1);
+var defaultLocalDb = () => process.env.APPDATA ? import_node_path.default.join(process.env.APPDATA, "ARC Tracker", "arctracker-local.sqlite") : void 0;
+function localStamp(file) {
+  let best;
+  for (const f of [file, `${file}-wal`]) {
+    try {
+      const t = import_node_fs.default.statSync(f).mtimeMs;
+      if (best === void 0 || t > best) best = t;
+    } catch {
+    }
+  }
+  return best;
+}
+var num = (v) => typeof v === "number" && Number.isFinite(v) ? v : typeof v === "bigint" ? Number(v) : void 0;
+var json = (v) => {
+  if (typeof v !== "string") return void 0;
+  try {
+    return JSON.parse(v);
+  } catch {
+    return void 0;
+  }
+};
+var obj = (v) => v && typeof v === "object" && !Array.isArray(v) ? v : void 0;
+function readLocal(file, warn = () => {
+}) {
+  if (!file) return void 0;
+  const at = localStamp(file);
+  if (at === void 0 || !import_node_fs.default.existsSync(file)) return void 0;
+  const sqlite = process.getBuiltinModule?.("node:sqlite");
+  if (!sqlite?.DatabaseSync) {
+    warn("ARC Tracker's local data: this Node has no SQLite");
+    return void 0;
+  }
+  let db;
+  try {
+    db = new sqlite.DatabaseSync(file, { readOnly: true, timeout: 2e3 });
+  } catch (err) {
+    warn(`ARC Tracker's local data not opened: ${err instanceof Error ? err.message : String(err)}`);
+    return void 0;
+  }
+  const rows = (name, sql, ...args) => {
+    try {
+      return db.prepare(sql).all(...args);
+    } catch (err) {
+      warn(`ARC Tracker's local data, ${name}: ${err instanceof Error ? err.message : String(err)}`);
+      return [];
+    }
+  };
+  const out = { at, tracked: [], quests: /* @__PURE__ */ new Map(), research: /* @__PURE__ */ new Map(), blueprints: /* @__PURE__ */ new Map() };
+  try {
+    for (const r of rows("account", "select kind, key, record from account_records where kind in ('player', 'quest', 'research', 'blueprint')")) {
+      const key2 = typeof r.key === "string" ? r.key : void 0;
+      const value = obj(json(r.record))?.value;
+      if (!key2) continue;
+      switch (r.kind) {
+        case "player": {
+          const level = num(obj(value)?.level);
+          if (level !== void 0 && level > 0) out.level = level;
+          break;
+        }
+        case "quest": {
+          const v = obj(value);
+          if (typeof v?.state !== "string") break;
+          const q = { state: v.state };
+          const done = num(v.done);
+          const total = num(v.total);
+          if (done !== void 0) q.done = done;
+          if (total !== void 0) q.total = total;
+          out.quests.set(key2, q);
+          break;
+        }
+        case "research": {
+          const n = num(value);
+          if (n !== void 0) out.research.set(key2, n);
+          break;
+        }
+        case "blueprint":
+          if (typeof value === "boolean") out.blueprints.set(key2, value);
+          break;
+      }
+    }
+    if (out.level === void 0) {
+      const p = rows("player", "select level from player where id = 1")[0];
+      const level = num(p?.level);
+      if (level !== void 0 && level > 0) out.level = level;
+    }
+    for (const r of rows("tracking", "select json from tracking_items where removed_at is null")) {
+      const t = obj(json(r.json));
+      const target = obj(t?.target);
+      if (target?.kind !== "item" || typeof target.id !== "string" || t?.removedAt || t?.pausedAt) continue;
+      const amount = num(t?.amount);
+      out.tracked.push(amount !== void 0 && amount > 0 ? { itemId: target.id, amount } : { itemId: target.id });
+    }
+    const stats = obj(json(rows("raids", "select json from companion_cache where key = 'raids_stats'")[0]?.json));
+    const totals = obj(stats?.totals);
+    const count2 = num(totals?.raids);
+    if (totals && count2 !== void 0) {
+      const raids = { count: count2, perMap: {} };
+      const set = (k, v) => {
+        const n = num(v);
+        if (n !== void 0) raids[k] = n;
+      };
+      set("profit", totals.profit);
+      set("profitRaids", totals.profitRaids);
+      set("value", totals.valueOut);
+      set("valueRaids", totals.valueRaids);
+      set("xp", totals.xp);
+      for (const m of Array.isArray(stats?.maps) ? stats.maps : []) {
+        const o = obj(m);
+        const n = num(o?.raids);
+        if (o && n !== void 0) raids.perMap[typeof o.mapId === "string" && o.mapId ? o.mapId : "unknown"] = n;
+      }
+      out.raids = raids;
+    }
+  } finally {
+    db.close();
+  }
+  const any = out.level !== void 0 || out.tracked.length || out.quests.size || out.research.size || out.raids;
+  return any ? out : void 0;
+}
+
 // modules/flaresync/normalize.ts
 var isObj = (v) => !!v && typeof v === "object" && !Array.isArray(v);
 var str = (v, max = 200) => typeof v === "string" && v.trim() ? v.trim().slice(0, max) : typeof v === "number" && Number.isFinite(v) ? String(v) : void 0;
-var num = (v) => {
+var num2 = (v) => {
   const n = typeof v === "string" && v.trim() ? Number(v) : v;
   return typeof n === "number" && Number.isFinite(n) ? n : void 0;
 };
@@ -516,7 +677,7 @@ function reqs(v) {
   for (const r of values(v)) {
     if (!isObj(r)) continue;
     const itemId = str(pick(r, ["itemId", "item_id", "id"]));
-    const qty = num(pick(r, ["quantity", "qty", "amount", "count"])) ?? 1;
+    const qty = num2(pick(r, ["quantity", "qty", "amount", "count"])) ?? 1;
     if (itemId && qty > 0) out.push({ itemId, qty });
   }
   return out;
@@ -525,7 +686,7 @@ function dictReqs(v) {
   if (!isObj(v)) return reqs(v);
   const out = [];
   for (const [itemId, q] of Object.entries(v)) {
-    const qty = num(q);
+    const qty = num2(q);
     if (qty !== void 0 && qty > 0) out.push({ itemId, qty });
   }
   return out;
@@ -542,7 +703,7 @@ function imageUrl(v) {
   }
 }
 function time(v) {
-  const n = num(v);
+  const n = num2(v);
   if (n !== void 0) return n > 1e12 ? n : n > 0 ? n * 1e3 : void 0;
   if (typeof v === "string") {
     const t = Date.parse(v);
@@ -557,13 +718,13 @@ function toPublicData(raw) {
     const id = str(v.id);
     const name = text(v.name);
     if (!id || !name) continue;
-    const it = { id, name, value: Math.max(0, num(v.value) ?? 0) };
+    const it = { id, name, value: Math.max(0, num2(v.value) ?? 0) };
     const rarity = str(v.rarity, 40);
     if (rarity) it.rarity = rarity;
     if (isObj(v.recyclesInto)) {
       const rec = {};
       for (const [m, q] of Object.entries(v.recyclesInto)) {
-        const n = num(q);
+        const n = num2(q);
         if (n !== void 0 && n > 0) rec[m] = n;
       }
       if (Object.keys(rec).length) it.recyclesInto = rec;
@@ -574,9 +735,9 @@ function toPublicData(raw) {
     if (type) it.type = type;
     const rs = values(v.research).find((r) => isObj(r) && (r.station === void 0 || r.station === "research_station"));
     if (isObj(rs)) {
-      const level = num(rs.level);
+      const level = num2(rs.level);
       if (level !== void 0) {
-        const research = { level, points: Math.max(0, num(rs.points) ?? 0), cost: dictReqs(rs.cost) };
+        const research = { level, points: Math.max(0, num2(rs.points) ?? 0), cost: dictReqs(rs.cost) };
         const quest = values(rs.requires).map((x) => isObj(x) ? str(x.questId) : void 0).find(Boolean);
         if (quest) research.quest = quest;
         it.research = research;
@@ -606,7 +767,7 @@ function toPublicData(raw) {
       id,
       name,
       trader: str(v.trader, 60) ?? "",
-      xp: num(v.xp) ?? 0,
+      xp: num2(v.xp) ?? 0,
       objectives: values(v.objectives).map(text).filter((t) => !!t),
       requiredItemIds: reqs(v.requiredItemIds),
       rewards: reqs(v.rewardItemIds ?? v.rewards)
@@ -627,7 +788,7 @@ function toPublicData(raw) {
     const levels = [];
     for (const l of values(v.levels)) {
       if (!isObj(l)) continue;
-      const level = num(l.level);
+      const level = num2(l.level);
       if (level !== void 0 && level >= 1) levels.push({ level, requirements: reqs(l.requirementItemIds ?? l.requirements) });
     }
     if (levels.length) hideout.push({ id, name, levels: levels.sort((a, b) => a.level - b.level) });
@@ -641,7 +802,7 @@ function toPublicData(raw) {
     const phases = [];
     for (const p of values(v.phases)) {
       if (!isObj(p)) continue;
-      const phase = num(p.phase);
+      const phase = num2(p.phase);
       if (phase === void 0 || phase < 1) continue;
       const ph = { phase, requirements: reqs(p.requirementItemIds ?? p.requirements) };
       const pname = text(p.name);
@@ -662,7 +823,7 @@ function toPublicData(raw) {
 var toCache = (p, fetchedAt) => ({ fetchedAt, items: [...p.items.values()], quests: p.quests, hideout: p.hideout, projects: p.projects });
 function fromCache(c) {
   if (!isObj(c) || !Array.isArray(c.items) || !Array.isArray(c.quests) || !Array.isArray(c.hideout) || !Array.isArray(c.projects)) return void 0;
-  const fetchedAt = num(c.fetchedAt);
+  const fetchedAt = num2(c.fetchedAt);
   if (fetchedAt === void 0) return void 0;
   const items = /* @__PURE__ */ new Map();
   for (const i of c.items) if (isObj(i) && typeof i.id === "string") items.set(i.id, i);
@@ -692,7 +853,7 @@ function stashOf(v, itemOf, known) {
       if (plain && known(itemOf(plain))) id = plain;
     }
     if (!id) continue;
-    const qty = num(pick(e, QTY_KEYS)) ?? 1;
+    const qty = num2(pick(e, QTY_KEYS)) ?? 1;
     if (qty > 0) out.push({ itemId: itemOf(id), qty });
   }
   return out;
@@ -713,7 +874,7 @@ function loadoutOf(v, itemOf, known) {
       if (plain && known(itemOf(plain))) id = plain;
     }
     if (id) {
-      const qty = num(pick(x, QTY_KEYS)) ?? 1;
+      const qty = num2(pick(x, QTY_KEYS)) ?? 1;
       if (qty > 0) out.push({ itemId: itemOf(id), qty });
     }
     for (const [k, y] of Object.entries(x)) if (!ITEM_INFO_KEYS.has(k) && typeof y === "object") walk(y, depth + 1);
@@ -724,7 +885,7 @@ function loadoutOf(v, itemOf, known) {
 var DONE_RE = /^(complete|completed|done|finished|turned.?in|handed.?in)$/i;
 function count(v) {
   if (Array.isArray(v)) return v.length;
-  return num(v);
+  return num2(v);
 }
 function questsOf(v, questOf) {
   const done = /* @__PURE__ */ new Set();
@@ -770,7 +931,7 @@ function levelsOf(v, listKeys, idKeys, valueKeys, idOf, current = false) {
     if (!raw) continue;
     let n = count(pick(e, valueKeys));
     if (n === void 0 && current) {
-      const cur = num(pick(e, ["currentPhase", "current_phase"]));
+      const cur = num2(pick(e, ["currentPhase", "current_phase"]));
       if (cur !== void 0) n = Math.max(0, cur - 1);
     }
     if (n === void 0 && Array.isArray(e.phases))
@@ -785,16 +946,16 @@ function submittedOf(v, projectOf, itemOf) {
     if (!isObj(e) || !Array.isArray(e.phases)) continue;
     const raw = str(pick(e, ["projectId", "project_id", "id", "slug"])) ?? k;
     if (!raw) continue;
-    const open = e.phases.filter((p) => isObj(p) && num(p.phase) !== void 0 && p.completed !== true && p.done !== true && p.isCompleted !== true).sort((a, b) => num(a.phase) - num(b.phase))[0];
+    const open = e.phases.filter((p) => isObj(p) && num2(p.phase) !== void 0 && p.completed !== true && p.done !== true && p.isCompleted !== true).sort((a, b) => num2(a.phase) - num2(b.phase))[0];
     if (!open) continue;
     const items = /* @__PURE__ */ new Map();
     for (const r of values(open.requirements)) {
       if (!isObj(r)) continue;
       const itemId = str(pick(r, ["itemId", "item_id", "id"]));
-      const n = num(pick(r, ["submitted", "delivered", "handedIn", "contributed"]));
+      const n = num2(pick(r, ["submitted", "delivered", "handedIn", "contributed"]));
       if (itemId && n !== void 0 && n > 0) items.set(itemOf(itemId), (items.get(itemOf(itemId)) ?? 0) + n);
     }
-    if (items.size) out.set(projectOf(raw), { phase: num(open.phase), items });
+    if (items.size) out.set(projectOf(raw), { phase: num2(open.phase), items });
   }
   return out;
 }
@@ -823,7 +984,7 @@ function sumOf(v) {
     let n = 0;
     let any = false;
     for (const x of Object.values(v)) {
-      const y = num(x);
+      const y = num2(x);
       if (y !== void 0) {
         n += y;
         any = true;
@@ -831,7 +992,7 @@ function sumOf(v) {
     }
     return any ? n : void 0;
   }
-  return num(v);
+  return num2(v);
 }
 function toRounds(v, pub) {
   const itemOf = resolver([...pub.items.keys()].map((id) => [id, void 0]));
@@ -849,7 +1010,7 @@ function toRounds(v, pub) {
     const killer = pick(e, ["killedBy", "killed_by", "killer"]);
     const killedBy = isObj(killer) ? str(pick(killer, ["name", "displayName", "type"])) ?? text(killer.name)?.en : str(killer);
     if (killedBy) row.killedBy = killedBy;
-    const ms = num(pick(e, ["durationMs", "duration_ms"]));
+    const ms = num2(pick(e, ["durationMs", "duration_ms"]));
     const nums = [
       ["durationS", ms !== void 0 ? ms / 1e3 : pick(e, ["durationS", "durationSeconds", "duration_s", "duration"])],
       // Profit: what the raid earned net of what was brought in; value: what was brought back out.
@@ -862,7 +1023,7 @@ function toRounds(v, pub) {
       ["damage", sumOf(pick(e, ["damage", "damageDealt", "damage_dealt", "totalDamage"]))]
     ];
     for (const [k, x] of nums) {
-      const n = num(x);
+      const n = num2(x);
       if (n !== void 0) row[k] = n;
     }
     const lootRaw = pick(e, ["loot", "lootedItems", "looted_items", "items"]);
@@ -870,7 +1031,7 @@ function toRounds(v, pub) {
     for (const l of values(lootList)) {
       if (!isObj(l)) continue;
       const lid = str(pick(l, [...ITEM_ID_KEYS, "id"])) ?? (isObj(l.item) ? str(pick(l.item, ["id", ...ITEM_ID_KEYS])) : void 0);
-      const qty = num(pick(l, QTY_KEYS)) ?? 1;
+      const qty = num2(pick(l, QTY_KEYS)) ?? 1;
       if (lid && qty > 0) row.loot.push({ ...itemRef(pub, itemOf(lid)), qty });
     }
     out.push(row);
@@ -887,24 +1048,24 @@ function stashInfoOf(v, itemOf) {
     if (!isObj(c)) continue;
     const k = str(c.key, 40);
     if (!k) continue;
-    const n = num(c.category);
+    const n = num2(c.category);
     if (n !== void 0) keyOf.set(n, k);
-    categories.push({ key: k, stacks: Math.max(0, num(c.stacks) ?? 0), value: Math.max(0, num(c.value) ?? 0) });
+    categories.push({ key: k, stacks: Math.max(0, num2(c.stacks) ?? 0), value: Math.max(0, num2(c.value) ?? 0) });
   }
   const catOf = {};
   for (const e of values(d.items)) {
     if (!isObj(e)) continue;
     const id = str(pick(e, ITEM_ID_KEYS));
-    const c = num(e.category);
+    const c = num2(e.category);
     const k = c !== void 0 ? keyOf.get(c) : str(e.category, 40);
     if (id && k) catOf[itemOf(id)] = k;
   }
   const info = { categories, catOf };
-  const value = num(d.value);
+  const value = num2(d.value);
   if (value !== void 0) info.value = value;
   if (isObj(d.slots)) {
-    const used = num(d.slots.used);
-    const max = num(d.slots.max);
+    const used = num2(d.slots.used);
+    const max = num2(d.slots.max);
     if (used !== void 0) info.used = used;
     if (max !== void 0) info.max = max;
   }
@@ -929,7 +1090,7 @@ function loadoutSlotsOf(v, itemOf) {
       for (const e of Array.isArray(x) ? x : [x]) {
         if (!isObj(e)) continue;
         const id = str(pick(e, ITEM_ID_KEYS)) ?? (isObj(e.item) ? str(pick(e.item, ["id", ...ITEM_ID_KEYS])) : void 0);
-        const qty = num(pick(e, QTY_KEYS)) ?? 1;
+        const qty = num2(pick(e, QTY_KEYS)) ?? 1;
         if (id && qty > 0) items.push({ itemId: itemOf(id), qty });
       }
     }
@@ -951,13 +1112,13 @@ function blueprintsOf(v, itemOf) {
 function roundsTotalOf(v) {
   const d = dataOf(v);
   const p = d && isObj(d.pagination) ? d.pagination : void 0;
-  return p ? num(p.total) : void 0;
+  return p ? num2(p.total) : void 0;
 }
 function profileOf(v) {
   if (!isObj(v)) return void 0;
   const p = isObj(v.user) ? v.user : isObj(v.profile) ? v.profile : v;
   const name = str(pick(p, ["username", "displayName", "display_name", "name", "embarkName", "embark_name"]), 60);
-  const level = num(pick(p, ["level", "playerLevel", "player_level"]));
+  const level = num2(pick(p, ["level", "playerLevel", "player_level"]));
   if (!name && level === void 0) return void 0;
   return level !== void 0 && level > 1 ? { name: name ?? "", level } : { name: name ?? "" };
 }
@@ -1031,6 +1192,7 @@ var USER_CALLS = [
   ["blueprints", "/api/v2/user/blueprints", "blueprints:read"]
 ];
 var PUBLIC_CALLS = { items: "/api/items", quests: "/api/quests", hideout: "/api/hideout", projects: "/api/projects" };
+var LOCAL_CHECK_MS = 3e4;
 var emptyState = (setup) => ({
   setup,
   needed: [],
@@ -1087,27 +1249,29 @@ function setupText(kind, scopes = []) {
 }
 function readText(file) {
   try {
-    return import_node_fs.default.readFileSync(file, "utf8");
+    return import_node_fs2.default.readFileSync(file, "utf8");
   } catch {
     return void 0;
   }
 }
 function writeJson(file, value) {
-  import_node_fs.default.mkdirSync(import_node_path.default.dirname(file), { recursive: true });
+  import_node_fs2.default.mkdirSync(import_node_path2.default.dirname(file), { recursive: true });
   const tmp = `${file}.tmp`;
-  import_node_fs.default.writeFileSync(tmp, JSON.stringify(value));
-  import_node_fs.default.renameSync(tmp, file);
+  import_node_fs2.default.writeFileSync(tmp, JSON.stringify(value));
+  import_node_fs2.default.renameSync(tmp, file);
 }
 var newest = (s) => s.raids.reduce((b, r) => !b || r.at > b.at ? r : b, void 0);
-function buildState(pub, raw, now, warn, history) {
-  const { user, profile } = toUserData(raw, pub, warn);
+function buildState(pub, raw, now, warn, history, local) {
+  const read = toUserData(raw, pub, warn);
+  const user = withLocal(read.user, local);
+  const profile = read.profile && local?.level ? { ...read.profile, level: local.level } : read.profile;
   const live = { ...pub, projects: pub.projects.filter((p) => (p.startsAt ?? -Infinity) <= now && now < (p.endsAt ?? Infinity)) };
   const { needed, owned } = neededItems(live, user);
   const quests = [];
   for (const q of pub.quests) {
     if (user.questsDone.has(q.id)) continue;
     const progress = user.questProgress.get(q.id);
-    if (!questOpen(pub, user, q) && !progress) continue;
+    if (!questOpen(pub, user, q) && (user.questsOpen || !progress)) continue;
     const total = q.objectives.length;
     const done = Math.min(progress ?? 0, total);
     const row = {
@@ -1155,7 +1319,7 @@ function buildState(pub, raw, now, warn, history) {
     quests,
     completedQuests: user.questsDone.size,
     raids,
-    raidSummary: raidSummary(all, user.roundsTotal),
+    raidSummary: withLocalRaids(raidSummary(all, user.roundsTotal), local?.raids),
     stations,
     popups: [],
     research: researchRows(pub, user),
@@ -1164,6 +1328,7 @@ function buildState(pub, raw, now, warn, history) {
   };
   if (profile) state.profile = profile;
   if (user.syncedAt !== void 0) state.syncedAt = user.syncedAt;
+  if (local) state.localAt = local.at;
   return state;
 }
 function createFlareSyncModule(opts = {}) {
@@ -1189,10 +1354,14 @@ function createFlareSyncModule(opts = {}) {
   let watcher;
   let reloadTimer;
   let stopped = false;
+  const localFile = opts.localDb === void 0 ? defaultLocalDb() : opts.localDb ?? void 0;
+  let localSeen;
+  let lastRaw;
+  let localTimer;
   const imgFailed = /* @__PURE__ */ new Map();
   let imgWrites = 0;
   const api = createApi({ fetch: doFetch, keys: () => keys, now });
-  const file = (name) => import_node_path.default.join(ctx.dir, name);
+  const file = (name) => import_node_path2.default.join(ctx.dir, name);
   const push = () => ctx.broadcast("state", state);
   const warned = /* @__PURE__ */ new Set();
   const warn = (m) => {
@@ -1213,7 +1382,7 @@ function createFlareSyncModule(opts = {}) {
     if (before && keys && before.userKey !== keys.userKey) {
       history = [];
       cursor = 0;
-      import_node_fs.default.rmSync(file("rounds.json"), { force: true });
+      import_node_fs2.default.rmSync(file("rounds.json"), { force: true });
     }
     if (p.setup !== "ok") ctx.log.info(`keys.json: ${p.setup}${p.detail ? ` (${p.detail.en})` : ""}`);
     applySetup(setup.setup, setup.detail);
@@ -1313,7 +1482,11 @@ function createFlareSyncModule(opts = {}) {
     } catch (err) {
       warn(`rounds.json not saved: ${errText(err)}`);
     }
-    const next = buildState(pub, raw, now(), warn, history);
+    lastRaw = raw;
+    localSeen = localFile ? localStamp(localFile) : void 0;
+    publish(buildState(pub, raw, now(), warn, history, readLocal(localFile, warn)));
+  }
+  function publish(next) {
     next.popups = popupsBetween(lastOk, next);
     lastOk = next;
     state = next;
@@ -1322,6 +1495,23 @@ function createFlareSyncModule(opts = {}) {
     } catch (err) {
       warn(`state.json not saved: ${errText(err)}`);
     }
+  }
+  function checkLocal() {
+    localTimer = void 0;
+    if (stopped || !localFile) return;
+    try {
+      const stamp = localStamp(localFile);
+      if (stamp !== localSeen && lastRaw && pub && !inflight && state.setup === "ok") {
+        localSeen = stamp;
+        const next = buildState(pub, lastRaw, now(), warn, history, readLocal(localFile, warn));
+        if (state.fetchedAt !== void 0) next.fetchedAt = state.fetchedAt;
+        publish(next);
+        push();
+      }
+    } catch (err) {
+      warn(`ARC Tracker's local data: ${errText(err)}`);
+    }
+    localTimer = timers.set(checkLocal, LOCAL_CHECK_MS);
   }
   async function backfill(total) {
     if (total === void 0 || !pub) return;
@@ -1406,10 +1596,10 @@ function createFlareSyncModule(opts = {}) {
     const ext = /\.(png|webp|jpe?g)$/i.exec(new URL(url).pathname)?.[1]?.toLowerCase();
     if (!ext) return false;
     const type = ext === "png" ? "image/png" : ext === "webp" ? "image/webp" : "image/jpeg";
-    const local = file(import_node_path.default.join("img", `${id}.${ext}`));
+    const local = file(import_node_path2.default.join("img", `${id}.${ext}`));
     let body;
     try {
-      body = import_node_fs.default.readFileSync(local);
+      body = import_node_fs2.default.readFileSync(local);
     } catch {
       const failed = imgFailed.get(id);
       if (failed && now() - failed < HOUR2) return false;
@@ -1418,13 +1608,13 @@ function createFlareSyncModule(opts = {}) {
         if (!r.ok) throw new Error(`HTTP ${r.status}`);
         body = Buffer.from(await r.arrayBuffer());
         if (!body.length || body.length > IMG_MAX) throw new Error(`size ${body.length}`);
-        import_node_fs.default.mkdirSync(import_node_path.default.dirname(local), { recursive: true });
+        import_node_fs2.default.mkdirSync(import_node_path2.default.dirname(local), { recursive: true });
         const tmp = `${local}.${process.pid}.${++imgWrites}.tmp`;
         try {
-          import_node_fs.default.writeFileSync(tmp, body);
-          import_node_fs.default.renameSync(tmp, local);
+          import_node_fs2.default.writeFileSync(tmp, body);
+          import_node_fs2.default.renameSync(tmp, local);
         } catch (err) {
-          import_node_fs.default.rmSync(tmp, { force: true });
+          import_node_fs2.default.rmSync(tmp, { force: true });
           throw err;
         }
       } catch (err) {
@@ -1438,11 +1628,11 @@ function createFlareSyncModule(opts = {}) {
     return true;
   }
   return {
-    info: { id: FLARE_ID, name: "FlareSync", version: "1.2.0" },
+    info: { id: FLARE_ID, name: "FlareSync", version: "1.3.0" },
     start(context) {
       ctx = context;
       stopped = false;
-      import_node_fs.default.mkdirSync(ctx.dir, { recursive: true });
+      import_node_fs2.default.mkdirSync(ctx.dir, { recursive: true });
       const cached = fromCache(safeJson(readText(file("public.json"))));
       if (cached) {
         pub = cached.pub;
@@ -1461,7 +1651,7 @@ function createFlareSyncModule(opts = {}) {
       reloadKeys();
       if (opts.watch !== false) {
         try {
-          watcher = import_node_fs.default.watch(ctx.dir, (_e, name) => {
+          watcher = import_node_fs2.default.watch(ctx.dir, (_e, name) => {
             if (name !== "keys.json") return;
             if (reloadTimer !== void 0) timers.clear(reloadTimer);
             reloadTimer = timers.set(() => {
@@ -1478,11 +1668,13 @@ function createFlareSyncModule(opts = {}) {
       }
       if (keys && (!state.fetchedAt || now() - state.fetchedAt > STALE_MS)) void refresh();
       else schedule();
+      if (localFile) localTimer = timers.set(checkLocal, LOCAL_CHECK_MS);
     },
     stop() {
       stopped = true;
       watcher?.close();
       if (timer !== void 0) timers.clear(timer);
+      if (localTimer !== void 0) timers.clear(localTimer);
       if (reloadTimer !== void 0) timers.clear(reloadTimer);
       cancelMatch();
     },
@@ -1524,8 +1716,8 @@ function createFlareSyncModule(opts = {}) {
         }
         case "open-keys": {
           const f = file("keys.json");
-          if (!import_node_fs.default.existsSync(f)) {
-            import_node_fs.default.writeFileSync(f, keysTemplate(), "utf8");
+          if (!import_node_fs2.default.existsSync(f)) {
+            import_node_fs2.default.writeFileSync(f, keysTemplate(), "utf8");
             ctx.log.info(`created ${f}`);
           }
           openFile(f);
@@ -1556,9 +1748,9 @@ function isSavedState(v) {
   return ["needed", "owned", "quests", "raids", "stations"].every((k) => Array.isArray(s[k])) && typeof s.fetchedAt === "number";
 }
 function morePages(meta, data) {
-  const obj = (v) => v && typeof v === "object" && !Array.isArray(v) ? v : void 0;
-  const m = obj(meta) ?? {};
-  const p = obj(m.pagination) ?? obj(obj(data)?.pagination) ?? m;
+  const obj2 = (v) => v && typeof v === "object" && !Array.isArray(v) ? v : void 0;
+  const m = obj2(meta) ?? {};
+  const p = obj2(m.pagination) ?? obj2(obj2(data)?.pagination) ?? m;
   const pages = Number(p.totalPages ?? p.total_pages ?? p.pages ?? p.lastPage ?? p.last_page);
   if (Number.isFinite(pages)) return pages > 1;
   if (p.hasMore === true || p.has_more === true || p.hasNextPage === true) return true;
