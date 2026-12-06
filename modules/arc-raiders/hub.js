@@ -515,7 +515,7 @@ function createArcRaidersModule() {
     return true;
   }
   return {
-    info: { id: ARC_ID, name: "RaiderFlare", version: "1.8.0" },
+    info: { id: ARC_ID, name: "RaiderFlare", version: "1.9.0" },
     start(context) {
       ctx = context;
       const saved = readJson(file("settings.json"));

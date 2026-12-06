@@ -219,239 +219,489 @@ function createApi(opts) {
 }
 
 // modules/arc-raiders/arcs.ts
-var THREAT_RANK = { low: 0, moderate: 1, high: 2, critical: 3, extreme: 4 };
-var ALL = ["dam-battleground", "the-spaceport", "blue-gate", "buried-city", "stella-montis"];
-var SURFACE = ["dam-battleground", "the-spaceport", "blue-gate", "buried-city"];
+var MARKED = { en: "The game marks a weak point on it.", fr: "Le jeu indique un point faible sur elle." };
 var ARCS = [
+  // ---- flying ----
   {
-    id: "arc_bastion",
-    name: { en: "Bastion", fr: "Bastion" },
-    kind: { en: "Heavy assault", fr: "Assaut lourd" },
-    threat: "critical",
-    weakness: { en: "Destroy the canister on its back to expose its weak point.", fr: "D\xE9truis la cartouche sur son dos pour exposer son point faible." },
+    id: "arc-turbine",
+    name: { en: "ARC Turbine", fr: "Turbine ARC" },
+    move: "flying",
+    tough: "heavy",
+    rank: 3,
+    spot: 75,
+    weakness: { en: "Its armor opens when it lands to start its turbine: hit the machinery then.", fr: "Son blindage s'ouvre quand elle se pose pour lancer sa turbine : vise la m\xE9canique \xE0 ce moment-l\xE0." },
+    spawns: [{ map: "the-spaceport", sites: 12 }, { map: "blue-gate", sites: 11 }, { map: "dam-battleground", sites: 11 }, { map: "riven-tides", sites: 9 }, { map: "buried-city", sites: 8 }, { map: "pendola-pass", sites: 6 }],
+    codes: ["Monolith"],
+    drops: ["turbine_compressor", "advanced_arc_powercell", "arc_coolant", "arc_flex_rubber", "arc_motion_core", "arc_performance_steel", "arc_synthetic_resin", "arc_thermo_lining", "launcher_ammo", "medium_gun_parts", "arc_alloy", "arc_powercell"]
+  },
+  {
+    id: "vaporizer",
+    name: { en: "Vaporizer", fr: "Vaporisateur" },
+    move: "flying",
+    tough: "heavy",
+    rank: 7,
+    spot: 150,
+    weakness: MARKED,
+    spawns: [
+      { map: "the-spaceport", sites: 8, escort: 6, more: ["Hurricane"] },
+      { map: "blue-gate", sites: 7, escort: 7, more: ["Night Raid", "Hurricane"] },
+      { map: "riven-tides", sites: 6, escort: 1, more: ["Night Raid"] },
+      { map: "dam-battleground", sites: 5, escort: 6 },
+      { map: "buried-city", sites: 2, escort: 6, more: ["Night Raid"] },
+      { map: "stella-montis", sites: 1 }
+    ],
+    codes: ["LaserRocketeer"],
+    drops: ["vaporizer_regulator", "advanced_arc_powercell", "arc_circuitry", "arc_flex_rubber", "energy_clip", "heavy_gun_parts", "arc_alloy", "electrical_components", "arc_powercell"]
+  },
+  {
+    id: "rocketeer",
+    name: { en: "Rocketeer", fr: "Artificier" },
+    move: "flying",
+    tough: "heavy",
+    rank: 8,
+    spot: 150,
+    weakness: { en: "Destroy two thrusters, or shoot its core underneath.", fr: "D\xE9truis deux propulseurs, ou vise son noyau, en dessous." },
     destroyXp: 500,
-    lootXp: 250,
-    maps: ALL,
-    codes: ["Chonk"],
-    drops: ["arc_alloy", "arc_powercell", "arc_motion_core", "arc_circuitry", "bastion_cell"]
+    lootXp: 500,
+    spawns: [
+      { map: "dam-battleground", sites: 22, more: ["Night Raid", "Hurricane"] },
+      { map: "the-spaceport", sites: 19, more: ["Hurricane"] },
+      { map: "blue-gate", sites: 12, more: ["Night Raid", "Hurricane"] },
+      { map: "riven-tides", sites: 8, more: ["Night Raid"] },
+      { map: "buried-city", sites: 6, more: ["Night Raid"] }
+    ],
+    codes: ["Rocketeer"],
+    drops: ["rocketeer_driver", "advanced_arc_powercell", "arc_circuitry", "arc_motion_core", "heavy_gun_parts", "launcher_ammo", "arc_alloy", "electrical_components", "arc_powercell"]
   },
   {
-    id: "arc_bombardier",
-    name: { en: "Bombardier", fr: "Bombardier" },
-    kind: { en: "Heavy artillery", fr: "Artillerie lourde" },
-    threat: "critical",
-    weakness: { en: "Shooting the yellow canister on its back hits its core directly.", fr: "Tirer sur la cartouche jaune \xE0 l'arri\xE8re touche directement son noyau." },
-    destroyXp: 500,
-    lootXp: 300,
-    maps: SURFACE,
-    codes: ["Monk"],
-    drops: ["arc_alloy", "advanced_arc_powercell", "bombardier_cell", "launcher_ammo"]
+    id: "firefly",
+    name: { en: "Firefly", fr: "Luciole" },
+    move: "flying",
+    tough: "light",
+    rank: 15,
+    spot: 65,
+    weakness: { en: "Its flamethrower's fuel tank: one good shot makes it blow up.", fr: "Le r\xE9servoir de son lance-flammes : un tir bien plac\xE9 la fait exploser." },
+    spawns: [
+      { map: "the-spaceport", sites: 55, escort: 22, more: ["Hurricane", "Night Raid"] },
+      { map: "blue-gate", sites: 46, escort: 24, more: ["Hurricane", "Night Raid"] },
+      { map: "dam-battleground", sites: 31, escort: 25, more: ["Hurricane"] },
+      { map: "buried-city", sites: 22, escort: 14, more: ["Hurricane", "Night Raid"] },
+      { map: "riven-tides", sites: 13, escort: 14 },
+      { map: "pendola-pass", sites: 8, escort: 1 },
+      { map: "stella-montis", sites: 5, escort: 2, more: ["Night Raid"] }
+    ],
+    codes: [],
+    drops: ["arc_synthetic_resin", "firefly_burner", "synthesized_fuel", "arc_alloy", "simple_gun_parts", "arc_powercell", "chemicals"]
   },
   {
-    id: "arc_fireball",
-    name: { en: "Fireball", fr: "Bolide" },
-    kind: { en: "Area denial", fr: "Interdiction de zone" },
-    threat: "high",
-    weakness: { en: "Its core shows while it uses the flamethrower.", fr: "Son noyau est expos\xE9 quand il utilise le lance-flammes." },
-    destroyXp: 100,
-    lootXp: 100,
-    maps: ALL,
-    codes: ["Fireball"],
-    drops: ["arc_alloy", "arc_powercell", "fireball_burner"]
-  },
-  {
-    id: "arc_hornet",
+    id: "hornet",
     name: { en: "Hornet", fr: "Frelon" },
-    kind: { en: "Medium drone", fr: "Drone moyen" },
-    threat: "high",
+    move: "flying",
+    tough: "light",
+    rank: 15,
+    spot: 65,
     weakness: { en: "Unarmored rear thrusters.", fr: "Propulseurs arri\xE8re sans blindage." },
     destroyXp: 150,
     lootXp: 250,
-    maps: SURFACE,
+    spawns: [
+      { map: "the-spaceport", sites: 62, escort: 32, more: ["Hurricane", "Night Raid"] },
+      { map: "dam-battleground", sites: 42, escort: 37, more: ["Hurricane"] },
+      { map: "blue-gate", sites: 27, escort: 45, more: ["Hurricane", "Night Raid"] },
+      { map: "buried-city", sites: 20, escort: 22, more: ["Night Raid", "Hurricane"] },
+      { map: "riven-tides", sites: 17, escort: 13 },
+      { map: "pendola-pass", sites: 16, escort: 13, more: ["Night Raid"] },
+      { map: "stella-montis", sites: 2, escort: 4, more: ["Night Raid"] }
+    ],
     codes: ["Hornet"],
-    drops: ["arc_alloy", "arc_powercell", "hornet_driver", "simple_gun_parts", "medium_ammo"]
+    drops: ["arc_performance_steel", "arc_synthetic_resin", "hornet_driver", "arc_alloy", "simple_gun_parts", "arc_powercell", "damaged_hornet_driver", "medium_ammo"]
   },
   {
-    id: "arc_leaper",
+    id: "snitch",
+    name: { en: "Snitch", fr: "Mouchard" },
+    move: "flying",
+    tough: "light",
+    rank: 17,
+    spot: 100,
+    weakness: { en: "Thrusters, or the plating underneath.", fr: "Les propulseurs, ou le blindage du dessous." },
+    destroyXp: 100,
+    lootXp: 200,
+    spawns: [
+      { map: "dam-battleground", sites: 14, more: ["Hurricane", "Night Raid"] },
+      { map: "the-spaceport", sites: 12, more: ["Hurricane"] },
+      { map: "blue-gate", sites: 10, more: ["Hurricane"] },
+      { map: "buried-city", sites: 9, more: ["Hurricane"] },
+      { map: "pendola-pass", sites: 6, more: ["Night Raid"] },
+      { map: "riven-tides", sites: 3 }
+    ],
+    codes: [],
+    drops: ["arc_synthetic_resin", "arc_thermo_lining", "sensors", "arc_alloy", "snitch_scanner", "arc_powercell"]
+  },
+  {
+    id: "wasp",
+    name: { en: "Wasp", fr: "Gu\xEApe" },
+    move: "flying",
+    tough: "light",
+    rank: 19,
+    spot: 65,
+    weakness: { en: "Unarmored thrusters.", fr: "Propulseurs sans blindage." },
+    destroyXp: 100,
+    lootXp: 200,
+    spawns: [
+      { map: "dam-battleground", sites: 20, escort: 62, more: ["Hurricane", "Night Raid"] },
+      { map: "pendola-pass", sites: 12, escort: 21 },
+      { map: "riven-tides", sites: 8, escort: 23 },
+      { map: "the-spaceport", sites: 6, escort: 58, more: ["Hurricane"] },
+      { map: "buried-city", sites: 4, escort: 30 },
+      { map: "blue-gate", sites: 3, escort: 48 },
+      { map: "stella-montis", sites: 1, escort: 5 }
+    ],
+    codes: ["Wasp"],
+    drops: ["arc_synthetic_resin", "arc_thermo_lining", "wasp_driver", "arc_alloy", "simple_gun_parts", "arc_powercell", "damaged_wasp_driver", "light_ammo"]
+  },
+  {
+    id: "spotter",
+    name: { en: "Spotter", fr: "Observateur" },
+    move: "flying",
+    tough: "light",
+    rank: 20,
+    spot: 80,
+    weakness: { en: "Unarmored thrusters.", fr: "Propulseurs sans blindage." },
+    destroyXp: 100,
+    lootXp: 200,
+    spawns: [],
+    // no fixed spawn: it comes with other ARC
+    codes: ["Pinger"],
+    drops: ["arc_synthetic_resin", "arc_thermo_lining", "sensors", "arc_alloy", "spotter_relay", "arc_powercell"]
+  },
+  // ---- ground ----
+  {
+    id: "bully",
+    name: { en: "Bully", fr: "Brute" },
+    move: "ground",
+    tough: "heavy",
+    rank: 4,
+    spot: 150,
+    weakness: { en: "It charges: tight passages and uneven ground slow it down.", fr: "Elle charge : les passages \xE9troits et le terrain accident\xE9 la freinent." },
+    spawns: [{ map: "pendola-pass", sites: 8 }],
+    codes: ["Tarragon"],
+    drops: ["bully_fragmenter", "arc_alloy", "arc_powercell"]
+  },
+  {
+    id: "bombardier",
+    name: { en: "Bombardier", fr: "Bombardier" },
+    move: "ground",
+    tough: "heavy",
+    rank: 5,
+    spot: 60,
+    weakness: { en: "Shooting the yellow canister on its back hits its core directly.", fr: "Tirer sur la cartouche jaune \xE0 l'arri\xE8re touche directement son noyau." },
+    destroyXp: 500,
+    lootXp: 300,
+    spawns: [
+      { map: "blue-gate", sites: 8, more: ["Hurricane"] },
+      { map: "the-spaceport", sites: 8, more: ["Hurricane", "Night Raid"] },
+      { map: "dam-battleground", sites: 5, more: ["Hurricane"] },
+      { map: "riven-tides", sites: 5, more: ["Night Raid"] },
+      { map: "pendola-pass", sites: 4 },
+      { map: "buried-city", sites: 3 }
+    ],
+    codes: ["Monk"],
+    drops: ["bombardier_cell", "advanced_arc_powercell", "arc_flex_rubber", "arc_motion_core", "arc_performance_steel", "heavy_gun_parts", "launcher_ammo", "arc_alloy", "mechanical_components", "arc_powercell"]
+  },
+  {
+    id: "bastion",
+    name: { en: "Bastion", fr: "Bastion" },
+    move: "ground",
+    tough: "heavy",
+    rank: 6,
+    spot: 60,
+    weakness: { en: "Destroy the canister on its back to expose its weak point.", fr: "D\xE9truis la cartouche sur son dos pour exposer son point faible." },
+    destroyXp: 500,
+    lootXp: 250,
+    spawns: [
+      { map: "dam-battleground", sites: 9, more: ["Hurricane"] },
+      { map: "the-spaceport", sites: 9, more: ["Hurricane"] },
+      { map: "buried-city", sites: 6, more: ["Night Raid"] },
+      { map: "blue-gate", sites: 5, more: ["Hurricane"] },
+      { map: "riven-tides", sites: 5, more: ["Night Raid"] },
+      { map: "pendola-pass", sites: 4 },
+      { map: "stella-montis", sites: 1 }
+    ],
+    codes: ["Chonk"],
+    drops: ["bastion_cell", "advanced_arc_powercell", "arc_circuitry", "arc_flex_rubber", "arc_motion_core", "arc_performance_steel", "medium_gun_parts", "arc_alloy", "mechanical_components", "arc_powercell", "medium_ammo"]
+  },
+  {
+    id: "leaper",
     name: { en: "Leaper", fr: "Bondisseur" },
-    kind: { en: "Siege engine", fr: "Engin de si\xE8ge" },
-    threat: "critical",
+    move: "ground",
+    tough: "heavy",
+    rank: 8,
+    spot: 100,
     weakness: { en: "Fire works best; you can also shoot its eye.", fr: "Le feu est le plus efficace ; tu peux aussi viser son \u0153il." },
     destroyXp: 500,
     lootXp: 500,
-    maps: SURFACE,
+    spawns: [
+      { map: "blue-gate", sites: 12, more: ["Hurricane"] },
+      { map: "dam-battleground", sites: 12, more: ["Hurricane", "Night Raid"] },
+      { map: "buried-city", sites: 6 },
+      { map: "the-spaceport", sites: 6, more: ["Hurricane"] },
+      { map: "pendola-pass", sites: 5 },
+      { map: "riven-tides", sites: 3 }
+    ],
     codes: [],
-    drops: ["advanced_arc_powercell", "arc_alloy", "arc_circuitry", "arc_flex_rubber", "arc_motion_core", "arc_performance_steel", "arc_powercell", "explosive_compound", "leaper_pulse_unit", "mechanical_components"]
+    drops: ["leaper_pulse_unit", "advanced_arc_powercell", "arc_flex_rubber", "arc_motion_core", "arc_performance_steel", "explosive_compound", "arc_alloy", "mechanical_components", "arc_powercell"]
   },
   {
-    id: "arc_matriarch",
+    id: "shredder",
+    name: { en: "Shredder", fr: "D\xE9chiqueteuse" },
+    move: "ground",
+    tough: "sturdy",
+    rank: 11,
+    spot: 45,
+    weakness: { en: "The bar of eyes on its head; the orange core between its plates too.", fr: "La barre d'yeux sur sa t\xEAte ; le noyau orange entre ses plaques aussi." },
+    destroyXp: 200,
+    lootXp: 250,
+    spawns: [
+      { map: "stella-montis", sites: 20 },
+      { map: "buried-city", sites: 12 },
+      { map: "the-spaceport", sites: 12 },
+      { map: "dam-battleground", sites: 9 },
+      { map: "blue-gate", sites: 8 },
+      { map: "pendola-pass", sites: 7 },
+      { map: "riven-tides", sites: 7 }
+    ],
+    codes: [],
+    drops: ["arc_synthetic_resin", "arc_thermo_lining", "shredder_gyro", "arc_alloy", "mechanical_components", "simple_gun_parts", "arc_powercell", "shotgun_ammo"]
+  },
+  {
+    id: "arc-surveyor",
+    name: { en: "ARC Surveyor", fr: "Guetteur ARC" },
+    move: "ground",
+    tough: "sturdy",
+    rank: 13,
+    spot: 45,
+    weakness: { en: "Its energy core shows while it beams blue into the sky.", fr: "Son noyau d'\xE9nergie est expos\xE9 quand il projette son rayon bleu dans le ciel." },
+    destroyXp: 200,
+    lootXp: 300,
+    spawns: [
+      { map: "blue-gate", sites: 24, more: ["Close Scrutiny"] },
+      { map: "dam-battleground", sites: 24, more: ["Close Scrutiny"] },
+      { map: "buried-city", sites: 18, more: ["Close Scrutiny"] },
+      { map: "the-spaceport", sites: 17, more: ["Close Scrutiny"] },
+      { map: "riven-tides", sites: 10 }
+    ],
+    codes: ["Rollbot"],
+    drops: ["advanced_arc_powercell", "arc_circuitry", "arc_coolant", "arc_motion_core", "arc_performance_steel", "sensors", "surveyor_vault", "arc_alloy", "mechanical_components", "arc_powercell", "tactical_mk3_defensive_blueprint", "vita_shot_blueprint", "vita_spray_blueprint"]
+  },
+  {
+    id: "skulker",
+    name: { en: "Skulker", fr: "R\xF4deur" },
+    move: "ground",
+    tough: "light",
+    rank: 14,
+    spot: 45,
+    weakness: { en: "It waits in ambush, strikes with its tail and glides away: keep it in sight.", fr: "Il attend en embuscade, frappe avec sa queue puis s'\xE9loigne : garde-le en vue." },
+    spawns: [{ map: "pendola-pass", sites: 14 }],
+    codes: ["Meerkat"],
+    drops: ["skulker_driver", "skulker_targeter", "arc_alloy", "arc_powercell"]
+  },
+  {
+    id: "comet",
+    name: { en: "Comet", fr: "Com\xE8te" },
+    move: "ground",
+    tough: "light",
+    rank: 18,
+    spot: 40,
+    weakness: { en: "Its core opens while it charges: drop it before it reaches you, and spread out.", fr: "Son noyau s'ouvre quand elle charge : abats-la avant qu'elle t'atteigne, et ne restez pas group\xE9s." },
+    spawns: [
+      { map: "the-spaceport", sites: 40, escort: 15, more: ["Hurricane"] },
+      { map: "blue-gate", sites: 30, escort: 18 },
+      { map: "buried-city", sites: 25, escort: 12, more: ["Hurricane"] },
+      { map: "dam-battleground", sites: 23, escort: 21 },
+      { map: "riven-tides", sites: 7, escort: 9 },
+      { map: "pendola-pass", sites: 6, escort: 1 },
+      { map: "stella-montis", escort: 1 }
+    ],
+    codes: [],
+    drops: ["advanced_arc_powercell", "arc_coolant", "arc_thermo_lining", "comet_igniter", "explosive_compound", "arc_alloy", "crude_explosives", "arc_powercell"]
+  },
+  {
+    id: "fireball",
+    name: { en: "Fireball", fr: "Bolide" },
+    move: "ground",
+    tough: "fragile",
+    rank: 22,
+    spot: 40,
+    weakness: { en: "Its core shows while it uses the flamethrower.", fr: "Son noyau est expos\xE9 quand il utilise le lance-flammes." },
+    destroyXp: 100,
+    lootXp: 100,
+    spawns: [
+      { map: "the-spaceport", sites: 33, escort: 19, more: ["Night Raid"] },
+      { map: "buried-city", sites: 23, escort: 22 },
+      { map: "dam-battleground", sites: 23, escort: 12, more: ["Night Raid"] },
+      { map: "pendola-pass", sites: 18, escort: 10 },
+      { map: "stella-montis", sites: 17, escort: 14, more: ["Night Raid"] },
+      { map: "blue-gate", sites: 16, escort: 11, more: ["Night Raid"] },
+      { map: "riven-tides", sites: 12, escort: 2 }
+    ],
+    codes: ["Fireball"],
+    drops: ["arc_coolant", "arc_thermo_lining", "arc_alloy", "crude_explosives", "fireball_burner", "arc_powercell", "damaged_fireball_burner"]
+  },
+  {
+    id: "pop",
+    name: { en: "Pop", fr: "Pop" },
+    move: "ground",
+    tough: "fragile",
+    rank: 22,
+    weakness: { en: "Just shoot it.", fr: "Il suffit de tirer dessus." },
+    destroyXp: 50,
+    lootXp: 100,
+    spawns: [
+      { map: "the-spaceport", sites: 34, escort: 11 },
+      { map: "buried-city", sites: 32, escort: 13 },
+      { map: "dam-battleground", sites: 22, escort: 8, more: ["Night Raid"] },
+      { map: "pendola-pass", sites: 20, escort: 8 },
+      { map: "blue-gate", sites: 17, escort: 7 },
+      { map: "stella-montis", sites: 14, escort: 17, more: ["Night Raid"] },
+      { map: "riven-tides", sites: 2, escort: 12 }
+    ],
+    codes: ["Pop"],
+    drops: ["arc_coolant", "arc_thermo_lining", "arc_alloy", "crude_explosives", "pop_trigger", "arc_powercell"]
+  },
+  {
+    id: "tick",
+    name: { en: "Tick", fr: "Tique" },
+    move: "ground",
+    tough: "fragile",
+    rank: 24,
+    spot: 45,
+    weakness: { en: "Just shoot it; one melee hit kills it too.", fr: "Il suffit de tirer dessus ; un coup de m\xEAl\xE9e l'ach\xE8ve aussi." },
+    destroyXp: 50,
+    lootXp: 100,
+    spawns: [
+      { map: "pendola-pass", sites: 62 },
+      { map: "the-spaceport", sites: 42 },
+      { map: "buried-city", sites: 36, more: ["Night Raid"] },
+      { map: "dam-battleground", sites: 32, more: ["Night Raid"] },
+      { map: "blue-gate", sites: 28, more: ["Night Raid"] },
+      { map: "stella-montis", sites: 17, more: ["Night Raid"] },
+      { map: "riven-tides", sites: 15 }
+    ],
+    codes: ["Tick"],
+    drops: ["arc_flex_rubber", "arc_thermo_lining", "arc_alloy", "tick_pod", "arc_powercell", "damaged_tick_pod"]
+  },
+  // ---- stationary ----
+  {
+    id: "hydra",
+    name: { en: "Hydra", fr: "Hydre" },
+    move: "stationary",
+    tough: "heavy",
+    rank: 10,
+    spot: 65,
+    weakness: { en: "Thinner plating on its back; it can aim at several Raiders at once.", fr: "Blindage plus mince dans le dos ; elle peut viser plusieurs Raiders \xE0 la fois." },
+    spawns: [
+      { map: "pendola-pass", sites: 8 },
+      { map: "blue-gate", sites: 1, only: ["ARC Frigate"] },
+      { map: "buried-city", sites: 1, only: ["ARC Frigate"] },
+      { map: "dam-battleground", sites: 1, only: ["ARC Frigate"] },
+      { map: "the-spaceport", sites: 1, only: ["ARC Frigate"] }
+    ],
+    codes: [],
+    drops: ["arc_alloy", "arc_powercell"]
+  },
+  {
+    id: "sentinel",
+    name: { en: "Sentinel", fr: "Sentinelle" },
+    move: "stationary",
+    tough: "sturdy",
+    rank: 12,
+    spot: 150,
+    weakness: { en: "Its yellow unarmored canister is the target.", fr: "Sa cartouche jaune sans blindage est la cible." },
+    destroyXp: 200,
+    lootXp: 300,
+    spawns: [
+      { map: "the-spaceport", sites: 14, more: ["ARC Frigate"] },
+      { map: "blue-gate", sites: 13, more: ["ARC Frigate", "Night Raid"] },
+      { map: "buried-city", sites: 12, more: ["ARC Frigate"] },
+      { map: "dam-battleground", sites: 12, more: ["ARC Frigate"] },
+      { map: "riven-tides", sites: 5 },
+      { map: "pendola-pass", sites: 3 },
+      { map: "stella-montis", sites: 1 }
+    ],
+    codes: ["Sniper"],
+    drops: ["advanced_arc_powercell", "arc_coolant", "arc_flex_rubber", "arc_motion_core", "arc_synthetic_resin", "arc_thermo_lining", "medium_gun_parts", "sentinel_firing_core", "arc_alloy", "simple_gun_parts", "arc_powercell", "heavy_ammo"]
+  },
+  {
+    id: "turret",
+    name: { en: "Turret", fr: "Tourelle" },
+    move: "stationary",
+    tough: "light",
+    rank: 20,
+    spot: 45,
+    weakness: { en: "Unarmored: shooting it is enough.", fr: "Sans blindage : il suffit de tirer dessus." },
+    destroyXp: 100,
+    lootXp: 200,
+    spawns: [
+      { map: "stella-montis", sites: 23 },
+      { map: "the-spaceport", sites: 23, more: ["ARC Frigate"] },
+      { map: "buried-city", sites: 21, more: ["ARC Frigate", "Night Raid"] },
+      { map: "dam-battleground", sites: 19, more: ["Night Raid", "ARC Frigate"] },
+      { map: "pendola-pass", sites: 16 },
+      { map: "blue-gate", sites: 15, more: ["ARC Frigate", "Night Raid"] },
+      { map: "riven-tides", sites: 8 }
+    ],
+    codes: [],
+    drops: ["arc_synthetic_resin", "arc_thermo_lining", "arc_alloy", "simple_gun_parts", "arc_powercell", "light_ammo"]
+  },
+  // ---- bosses: only while their map condition is on ----
+  {
+    id: "matriarch",
     name: { en: "Matriarch", fr: "Matriarche" },
-    kind: { en: "Boss", fr: "Boss" },
-    threat: "extreme",
+    move: "boss",
+    tough: "boss",
+    rank: 1,
+    spot: 60,
     weakness: {
       en: "Its glowing core, open while it attacks; the leg joints and the red areas on its crown too.",
       fr: "Son noyau lumineux, expos\xE9 quand elle attaque ; les articulations des pattes et les zones rouges de sa couronne aussi."
     },
     destroyXp: 1e3,
     lootXp: 500,
-    maps: [],
-    boss: true,
-    condition: "Matriarch",
+    spawns: [
+      { map: "the-spaceport", sites: 5, only: ["Matriarch", "Harvester"] },
+      { map: "riven-tides", sites: 4, only: ["The Queens"] },
+      { map: "pendola-pass", sites: 3, only: ["Harvester", "Matriarch"] },
+      { map: "blue-gate", sites: 2, only: ["Harvester", "Matriarch"] },
+      { map: "dam-battleground", sites: 1, only: ["Matriarch"] }
+    ],
     codes: ["Spearmint"],
-    drops: ["arc_alloy", "arc_circuitry", "arc_performance_steel", "advanced_arc_powercell", "arc_flex_rubber", "arc_synthetic_resin", "magnetic_accelerator", "matriarch_reactor"]
+    drops: ["matriarch_reactor", "complex_gun_parts", "magnetic_accelerator", "advanced_arc_powercell", "advanced_electrical_components", "advanced_mechanical_components", "arc_circuitry", "arc_coolant", "arc_flex_rubber", "arc_motion_core", "arc_performance_steel", "arc_synthetic_resin", "arc_thermo_lining", "arc_alloy", "arc_powercell"]
   },
   {
-    id: "arc_pop",
-    name: { en: "Pop", fr: "Pop" },
-    kind: { en: "Explosive", fr: "Explosif" },
-    threat: "moderate",
-    weakness: { en: "Just shoot it.", fr: "Il suffit de tirer dessus." },
-    destroyXp: 50,
-    lootXp: 100,
-    maps: ALL,
-    codes: ["Pop"],
-    drops: ["arc_alloy", "arc_powercell", "arc_thermo_lining", "crude_explosives", "pop_trigger"]
-  },
-  {
-    id: "arc_rocketeer",
-    name: { en: "Rocketeer", fr: "Artificier" },
-    kind: { en: "Flying artillery", fr: "Artillerie volante" },
-    threat: "critical",
-    weakness: { en: "Destroy two thrusters, or shoot its core underneath.", fr: "D\xE9truis deux propulseurs, ou vise son noyau, en dessous." },
-    destroyXp: 500,
-    lootXp: 500,
-    maps: SURFACE,
-    codes: ["Rocketeer"],
-    drops: ["arc_alloy", "arc_powercell", "arc_motion_core", "arc_circuitry", "advanced_arc_powercell", "heavy_gun_parts", "rocketeer_driver", "heavy_ammo"]
-  },
-  {
-    id: "arc_sentinel",
-    name: { en: "Sentinel", fr: "Sentinelle" },
-    kind: { en: "Sniper turret", fr: "Tourelle de pr\xE9cision" },
-    threat: "high",
-    weakness: { en: "Its yellow unarmored canister is the target.", fr: "Sa cartouche jaune sans blindage est la cible." },
-    destroyXp: 200,
-    lootXp: 300,
-    maps: SURFACE,
-    codes: ["Sniper"],
-    drops: ["arc_alloy", "arc_powercell", "arc_coolant", "arc_synthetic_resin", "arc_thermo_lining", "arc_motion_core", "sentinel_firing_core", "heavy_ammo"]
-  },
-  {
-    id: "arc_shredder",
-    name: { en: "Shredder", fr: "D\xE9chiqueteuse" },
-    kind: { en: "Area denial", fr: "Interdiction de zone" },
-    threat: "high",
-    weakness: { en: "The bar of eyes on its head; the orange core between its plates too.", fr: "La barre d'yeux sur sa t\xEAte ; le noyau orange entre ses plaques aussi." },
-    destroyXp: 200,
-    lootXp: 250,
-    maps: ["stella-montis"],
-    codes: [],
-    drops: ["arc_alloy", "arc_powercell", "shredder_gyro", "shotgun_ammo"]
-  },
-  {
-    id: "arc_snitch",
-    name: { en: "Snitch", fr: "Mouchard" },
-    kind: { en: "Scout drone", fr: "Drone \xE9claireur" },
-    threat: "moderate",
-    weakness: { en: "Thrusters, or the plating underneath.", fr: "Les propulseurs, ou le blindage du dessous." },
-    destroyXp: 100,
-    lootXp: 200,
-    maps: SURFACE,
-    codes: [],
-    drops: ["arc_alloy", "arc_powercell", "arc_synthetic_resin", "sensors", "snitch_scanner"]
-  },
-  {
-    id: "arc_spotter",
-    name: { en: "Spotter", fr: "Observateur" },
-    kind: { en: "Scout drone", fr: "Drone \xE9claireur" },
-    threat: "high",
-    weakness: { en: "Unarmored thrusters.", fr: "Propulseurs sans blindage." },
-    destroyXp: 100,
-    lootXp: 200,
-    maps: SURFACE,
-    codes: ["Pinger"],
-    drops: ["spotter_relay", "arc_alloy", "arc_powercell", "sensors"]
-  },
-  {
-    id: "arc_surveyor",
-    name: { en: "Surveyor", fr: "Guetteur" },
-    kind: { en: "Reconnaissance", fr: "Reconnaissance" },
-    threat: "low",
-    weakness: { en: "Its energy core shows while it beams blue into the sky.", fr: "Son noyau d'\xE9nergie est expos\xE9 quand il projette son rayon bleu dans le ciel." },
-    destroyXp: 200,
-    lootXp: 300,
-    maps: SURFACE,
-    codes: ["Rollbot"],
-    drops: ["arc_alloy", "arc_powercell", "arc_motion_core", "arc_circuitry", "surveyor_vault"]
-  },
-  {
-    id: "arc_the_queen",
+    id: "queen",
     name: { en: "Queen", fr: "Reine" },
-    kind: { en: "Boss", fr: "Boss" },
-    threat: "extreme",
+    move: "boss",
+    tough: "boss",
+    rank: 1,
+    spot: 60,
     weakness: { en: "The yellow joints of her legs; her core opens while she fires the laser.", fr: "Les articulations jaunes de ses pattes ; son noyau s'ouvre quand elle tire au laser." },
     destroyXp: 1e3,
     lootXp: 1e3,
-    maps: [],
-    boss: true,
-    condition: "Harvester",
+    spawns: [
+      { map: "blue-gate", sites: 4, only: ["Harvester", "Matriarch"] },
+      { map: "riven-tides", sites: 4, only: ["The Queens"] },
+      { map: "the-spaceport", sites: 4, only: ["Harvester", "Matriarch"] },
+      { map: "pendola-pass", sites: 3, only: ["Harvester", "Matriarch"] },
+      { map: "dam-battleground", sites: 1, only: ["Harvester"] }
+    ],
     codes: ["Peppermint"],
-    drops: [
-      "arc_alloy",
-      "advanced_arc_powercell",
-      "arc_motion_core",
-      "arc_circuitry",
-      "arc_coolant",
-      "arc_flex_rubber",
-      "arc_thermo_lining",
-      "arc_synthetic_resin",
-      "arc_performance_steel",
-      "advanced_mechanical_components",
-      "advanced_electrical_components",
-      "complex_gun_parts",
-      "magnetic_accelerator",
-      "queen_reactor"
-    ]
-  },
-  {
-    id: "arc_tick",
-    name: { en: "Tick", fr: "Tique" },
-    kind: { en: "Ambush predator", fr: "Pr\xE9dateur embusqu\xE9" },
-    threat: "moderate",
-    weakness: { en: "Just shoot it; one melee hit kills it too.", fr: "Il suffit de tirer dessus ; un coup de m\xEAl\xE9e l'ach\xE8ve aussi." },
-    destroyXp: 50,
-    lootXp: 100,
-    maps: ALL,
-    codes: ["Tick"],
-    drops: ["arc_alloy", "tick_pod"]
-  },
-  {
-    id: "arc_turret",
-    name: { en: "Turret", fr: "Tourelle" },
-    kind: { en: "Defense system", fr: "Syst\xE8me de d\xE9fense" },
-    threat: "moderate",
-    weakness: { en: "Unarmored: shooting it is enough.", fr: "Sans blindage : il suffit de tirer dessus." },
-    destroyXp: 100,
-    lootXp: 200,
-    maps: ALL,
-    codes: [],
-    drops: ["arc_alloy", "light_ammo", "simple_gun_parts"]
-  },
-  {
-    id: "arc_wasp",
-    name: { en: "Wasp", fr: "Gu\xEApe" },
-    kind: { en: "Flying drone", fr: "Drone volant" },
-    threat: "moderate",
-    weakness: { en: "Unarmored thrusters.", fr: "Propulseurs sans blindage." },
-    destroyXp: 100,
-    lootXp: 200,
-    maps: SURFACE,
-    codes: ["Wasp"],
-    drops: ["arc_alloy", "arc_powercell", "wasp_driver", "light_ammo"]
+    drops: ["queen_reactor", "complex_gun_parts", "magnetic_accelerator", "advanced_arc_powercell", "advanced_electrical_components", "advanced_mechanical_components", "arc_circuitry", "arc_coolant", "arc_flex_rubber", "arc_motion_core", "arc_performance_steel", "arc_synthetic_resin", "arc_thermo_lining", "arc_alloy", "arc_powercell"]
   }
 ];
 var arcByCode = (code) => ARCS.find((a) => a.codes.includes(code));
-var arcsDropping = (itemId) => ARCS.filter((a) => a.drops.includes(itemId)).sort((a, b) => THREAT_RANK[a.threat] - THREAT_RANK[b.threat] || a.destroyXp - b.destroyXp);
+var arcsDropping = (itemId) => {
+  const sites = (a) => a.spawns.reduce((n, s) => n + (s.only ? 0 : (s.sites ?? 0) + (s.escort ?? 0)), 0);
+  return ARCS.filter((a) => a.drops.includes(itemId)).sort((a, b) => b.rank - a.rank || sites(b) - sites(a));
+};
 
 // modules/flaresync/types.ts
 var FLARE_ID = "flaresync";
@@ -594,7 +844,7 @@ function whereOf(pub, id, enemies = enemyNames(pub), user, have = user ? haveMap
     const e = enemies.get(it.dropEnemy);
     if (e) w.enemy = e;
     const a = arcByCode(it.dropEnemy);
-    if (a) w.arc = { threat: a.threat, weakness: a.weakness, maps: a.maps };
+    if (a) w.arc = { tough: a.tough, ...a.weakness ? { weakness: a.weakness } : {}, maps: a.spawns.map((s) => s.map) };
   }
   if (!w.enemy) {
     const by = arcsDropping(id);
@@ -1964,7 +2214,7 @@ function createFlareSyncModule(opts = {}) {
     return true;
   }
   return {
-    info: { id: FLARE_ID, name: "FlareSync", version: "1.4.0" },
+    info: { id: FLARE_ID, name: "FlareSync", version: "1.5.0" },
     start(context) {
       ctx = context;
       stopped = false;
