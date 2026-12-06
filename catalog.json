@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "repo": "raidoudou/raidtech-edge-modules",
-  "generated": "2026-12-06T03:29:14.887Z",
+  "generated": "2026-12-06T03:33:19.262Z",
   "modules": [
     {
       "id": "arc-raiders",
@@ -46,7 +46,7 @@
         "style": "view.css",
         "icon": "icon.svg"
       },
-      "commit": "fa9c4c32df8f7597697836a9e34ce0a2c39e7f68"
+      "commit": "bd89fe5d92549821f37623e837c557deda369035"
     },
     {
       "id": "discord",
@@ -95,11 +95,11 @@
         "style": "view.css",
         "icon": "icon.svg"
       },
-      "commit": "fa9c4c32df8f7597697836a9e34ce0a2c39e7f68"
+      "commit": "bd89fe5d92549821f37623e837c557deda369035"
     },
     {
       "id": "edgeplay",
-      "version": "1.0.4",
+      "version": "1.0.5",
       "verified": true,
       "path": "modules/edgeplay",
       "files": {
@@ -116,7 +116,7 @@
           "size": 748
         },
         "manifest.json": {
-          "sha256": "333125bfc5842e6dcfb434fcacb0b29cd6aec4fdffe281b1b2c3a736c9b5254f",
+          "sha256": "f4f6e75fee660082cd6066374915b7091029c4d0ea9e0b128314b8f16da07b49",
           "size": 580
         },
         "view.css": {
@@ -124,14 +124,14 @@
           "size": 36513
         },
         "view.js": {
-          "sha256": "29c9d611f7910a1b86a91f884374db6fcd66372d3a80019cbc73ec47e8cedb19",
-          "size": 60603
+          "sha256": "a8c5e4af68d4ff3dc03d3a9504c6964a2e74743901a1821b93f5cd6b2f72b33d",
+          "size": 61645
         }
       },
       "manifest": {
         "id": "edgeplay",
         "name": "EdgePlay",
-        "version": "1.0.4",
+        "version": "1.0.5",
         "description": {
           "en": "Your installed games on your Xeneon: covers, a sheet with your playtime and last session, a Play button, and a timer while you play. Steam and Epic.",
           "fr": "Tes jeux installés sur ton Xeneon : jaquettes, une fiche avec ton temps de jeu et ta dernière partie, un bouton Jouer, et un chrono pendant que tu joues. Steam et Epic."
@@ -144,7 +144,7 @@
         "style": "view.css",
         "icon": "icon.svg"
       },
-      "commit": "fa9c4c32df8f7597697836a9e34ce0a2c39e7f68"
+      "commit": "bd89fe5d92549821f37623e837c557deda369035"
     },
     {
       "id": "flaresync",
@@ -191,7 +191,7 @@
         "style": "view.css",
         "icon": "icon.svg"
       },
-      "commit": "fa9c4c32df8f7597697836a9e34ce0a2c39e7f68"
+      "commit": "bd89fe5d92549821f37623e837c557deda369035"
     }
   ],
   "revoked": []
