@@ -1,16 +1,16 @@
 {
   "schema": 1,
   "repo": "raidoudou/raidtech-edge-modules",
-  "generated": "2026-12-06T03:28:35.239Z",
+  "generated": "2026-12-06T03:29:14.887Z",
   "modules": [
     {
       "id": "arc-raiders",
-      "version": "1.9.0",
+      "version": "1.9.1",
       "verified": true,
       "path": "modules/arc-raiders",
       "files": {
         "hub.js": {
-          "sha256": "0ed29167e44733cb3231a4b42fec83225780df5270d6b25714608c68c61b6baf",
+          "sha256": "f8a6c7f0bda54f2e655ab73b4f388a141f480a91b70ab5963ca87e049d06bff7",
           "size": 25232
         },
         "icon.svg": {
@@ -18,22 +18,22 @@
           "size": 970
         },
         "manifest.json": {
-          "sha256": "a0349c74db5a5ddbe32a09e49e5e3531a7a5c887c07529df0d557841f86e7f22",
+          "sha256": "9cbb1344a9eaa229405945c1508b4c309ddcafad3d625253b1b6537fa434e1fe",
           "size": 1280
         },
         "view.css": {
-          "sha256": "14edf372779bbfa60586c7840f34fe77d396669817c2d98f7dd6a3cfcd05b110",
-          "size": 47609
+          "sha256": "d8b84fd0b6b805e52e04d31de1b8b49f11972671ab00e85a3c28ea65f4b96edb",
+          "size": 47618
         },
         "view.js": {
-          "sha256": "72b5edcb03a3dd14468aa36be2e502331b51e9ef74c69911b0724ea0f3e9fc88",
-          "size": 63838
+          "sha256": "b828a33d5a31709cc9182d42d97fa7be7de0ea58e6730d123f781d3b48622a0c",
+          "size": 63840
         }
       },
       "manifest": {
         "id": "arc-raiders",
         "name": "RaiderFlare",
-        "version": "1.9.0",
+        "version": "1.9.1",
         "description": {
           "en": "An unofficial Edge for ARC Raiders on your Xeneon: in a raid, your health, shield, stamina, ammo and carry load, with the flashlight, map, inventory, push-to-talk and emote keys; between raids, the map conditions of your region with a reminder before your favorites, and the 24 ARC met on each map (how tough, how many, weak point, XP). Map conditions from Embark (MetaForge as a backup), ARC data from arctracker.io and RaidTheory's arcraiders-data. Not affiliated with Embark Studios.",
           "fr": "Un Edge non officiel pour ARC Raiders sur ton Xeneon : en raid, ta santé, ton bouclier, ton endurance, tes munitions et ton poids porté, avec les touches lampe, carte, inventaire, push-to-talk et emotes ; entre deux raids, les conditions des cartes de ta région avec un rappel avant tes favoris, et les 24 ARC de chaque carte (résistance, nombre, point faible, XP). Conditions des cartes par Embark (MetaForge en secours), données des ARC par arctracker.io et arcraiders-data de RaidTheory. Sans lien avec Embark Studios."
@@ -46,7 +46,7 @@
         "style": "view.css",
         "icon": "icon.svg"
       },
-      "commit": "2ce60ccc09b612a64f705f61e856bc3f2b50393c"
+      "commit": "fa9c4c32df8f7597697836a9e34ce0a2c39e7f68"
     },
     {
       "id": "discord",
@@ -95,7 +95,7 @@
         "style": "view.css",
         "icon": "icon.svg"
       },
-      "commit": "2ce60ccc09b612a64f705f61e856bc3f2b50393c"
+      "commit": "fa9c4c32df8f7597697836a9e34ce0a2c39e7f68"
     },
     {
       "id": "edgeplay",
@@ -144,7 +144,7 @@
         "style": "view.css",
         "icon": "icon.svg"
       },
-      "commit": "2ce60ccc09b612a64f705f61e856bc3f2b50393c"
+      "commit": "fa9c4c32df8f7597697836a9e34ce0a2c39e7f68"
     },
     {
       "id": "flaresync",
@@ -191,7 +191,7 @@
         "style": "view.css",
         "icon": "icon.svg"
       },
-      "commit": "2ce60ccc09b612a64f705f61e856bc3f2b50393c"
+      "commit": "fa9c4c32df8f7597697836a9e34ce0a2c39e7f68"
     }
   ],
   "revoked": []
