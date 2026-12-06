@@ -57,7 +57,7 @@ __export(hub_exports, {
   default: () => createEdgePlayModule
 });
 module.exports = __toCommonJS(hub_exports);
-var import_node_child_process4 = require("node:child_process");
+var import_node_child_process5 = require("node:child_process");
 var import_node_crypto2 = require("node:crypto");
 var import_node_fs5 = __toESM(require("node:fs"), 1);
 var import_node_path5 = __toESM(require("node:path"), 1);
@@ -541,7 +541,56 @@ function readRockstar(reg) {
   }
   return out;
 }
-function readLaunchers(reg, known = []) {
+var unxml = (s) => s.replace(/&quot;/g, '"').replace(/&apos;/g, "'").replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&amp;/g, "&");
+function parseInstallerData(xml) {
+  const contentIds = [...xml.matchAll(/<contentID>\s*([^<\s]+)\s*<\/contentID>/gi)].map((m) => unxml(m[1]));
+  const exes = [];
+  for (const m of xml.matchAll(/<launcher\b[^>]*>([\s\S]*?)<\/launcher>/gi)) {
+    const block = m[1];
+    if (/<trial>\s*(1|true)\s*<\/trial>/i.test(block)) continue;
+    const file = /<filePath>\s*([^<]+?)\s*<\/filePath>/i.exec(block)?.[1];
+    if (!file) continue;
+    const rel = unxml(file).replace(/^\[[^\]]*\]/, "").replace(/^[\\/]+/, "");
+    if (/\.exe$/i.test(rel) && !import_node_path2.default.win32.isAbsolute(rel) && !rel.split(/[\\/]/).includes("..")) exes.push(rel);
+  }
+  return { contentIds, exes };
+}
+function readEa(reg) {
+  const out = [];
+  for (const k of uninstall(reg)) {
+    if (!/EAInstaller\\.*Cleanup\.exe/i.test(k.values.UninstallString ?? "")) continue;
+    const dir = k.values.InstallLocation ? winPath(k.values.InstallLocation) : "";
+    if (!dir || !isDir(dir)) continue;
+    let data = { contentIds: [], exes: [] };
+    try {
+      data = parseInstallerData(import_node_fs2.default.readFileSync(import_node_path2.default.join(dir, "__Installer", "installerdata.xml"), "utf8"));
+    } catch {
+    }
+    const exe = data.exes.map((e) => import_node_path2.default.win32.join(dir, e)).find(isFile2);
+    let how;
+    if (exe) how = { exec: { file: exe, args: [], cwd: import_node_path2.default.win32.dirname(exe) } };
+    else if (data.contentIds.length) how = { launch: `origin2://game/launch?offerIds=${data.contentIds.map(encodeURIComponent).join(",")}&autoDownload=1` };
+    else continue;
+    const id = data.contentIds[0] ?? k.key.toLowerCase().replace(/[^a-z0-9]+/g, "-");
+    out.push(game("ea", id, k.values.DisplayName || import_node_path2.default.win32.basename(dir), dir, how, sizeOf(k.values)));
+  }
+  return out;
+}
+function readXbox(list, windir = process.env.SystemRoot || "C:\\Windows") {
+  const out = [];
+  const explorer = import_node_path2.default.win32.join(windir, "explorer.exe");
+  for (const a of list) {
+    if (!a.pfn || !/^[\w.-]+_[a-z0-9]+$/i.test(a.pfn) || !a.dir) continue;
+    const dir = winPath(a.dir);
+    if (!isDir(dir)) continue;
+    const app = a.app && /^[\w.-]+$/.test(a.app) ? a.app : "Game";
+    const folder = /\\content$/i.test(dir) ? import_node_path2.default.win32.basename(import_node_path2.default.win32.dirname(dir)) : "";
+    const name = a.name && !/^ms-resource:/i.test(a.name) ? a.name : folder || a.pkg || a.pfn;
+    out.push(game("xbox", a.pfn, name, dir, { exec: { file: explorer, args: [`shell:AppsFolder\\${a.pfn}!${app}`] } }));
+  }
+  return out;
+}
+function readLaunchers(reg, known = [], appx = []) {
   const taken = known.map((g) => winPath(g.installDir).toLowerCase() + "\\");
   const inKnown = (dir) => {
     const d = dir.toLowerCase() + "\\";
@@ -549,10 +598,12 @@ function readLaunchers(reg, known = []) {
   };
   const seen = /* @__PURE__ */ new Set();
   const out = [];
-  for (const read of [readBattleNet, readRiot, readUbisoft, readGog, readRockstar]) {
+  const readers = [readBattleNet, readRiot, readUbisoft, readGog, readRockstar, readEa].map((r) => () => r(reg));
+  readers.push(() => readXbox(appx));
+  for (const read of readers) {
     let found;
     try {
-      found = read(reg);
+      found = read();
     } catch {
       continue;
     }
@@ -641,6 +692,51 @@ async function addStoreArt(games, artDir, now = Date.now()) {
     } catch {
     }
   }
+}
+
+// modules/edgeplay/xbox.ts
+var import_node_child_process3 = require("node:child_process");
+var SCRIPT2 = `
+[Console]::OutputEncoding = [System.Text.Encoding]::UTF8
+$out = foreach ($p in Get-AppxPackage -ErrorAction SilentlyContinue) {
+  if ($p.IsFramework -or $p.IsResourcePackage -or $p.SignatureKind -ne 'Store' -or -not $p.InstallLocation) { continue }
+  $cfg = Join-Path $p.InstallLocation 'MicrosoftGame.config'
+  if (-not (Test-Path -LiteralPath $cfg)) { continue }
+  $app = $null; $name = $null
+  try { $m = [xml](Get-Content -LiteralPath (Join-Path $p.InstallLocation 'AppxManifest.xml') -Raw); $app = @($m.Package.Applications.Application)[0].Id } catch {}
+  try { $g = [xml](Get-Content -LiteralPath $cfg -Raw); $name = $g.Game.ShellVisuals.DefaultDisplayName } catch {}
+  [pscustomobject]@{ pfn = $p.PackageFamilyName; dir = $p.InstallLocation; app = [string]$app; name = [string]$name; pkg = $p.Name }
+}
+ConvertTo-Json -InputObject @($out) -Compress
+`;
+function parseAppxJson(text) {
+  let raw;
+  try {
+    raw = JSON.parse(text.replace(/^﻿/, "").trim() || "[]");
+  } catch {
+    return [];
+  }
+  const list = Array.isArray(raw) ? raw : [raw];
+  const out = [];
+  for (const item of list) {
+    if (!item || typeof item !== "object") continue;
+    const o = item;
+    if (typeof o.pfn !== "string" || typeof o.dir !== "string") continue;
+    const s = (v) => typeof v === "string" && v ? v : null;
+    out.push({ pfn: o.pfn, dir: o.dir, app: s(o.app), name: s(o.name), pkg: s(o.pkg) });
+  }
+  return out;
+}
+function readAppx() {
+  if (process.platform !== "win32") return Promise.resolve([]);
+  return new Promise((resolve, reject) => {
+    (0, import_node_child_process3.execFile)(
+      "powershell.exe",
+      ["-NoProfile", "-NonInteractive", "-ExecutionPolicy", "Bypass", "-Command", SCRIPT2],
+      { windowsHide: true, timeout: 3e4, maxBuffer: 8 * 1024 * 1024, encoding: "utf8" },
+      (err, stdout) => err ? reject(err) : resolve(parseAppxJson(stdout))
+    );
+  });
 }
 
 // modules/edgeplay/types.ts
@@ -749,7 +845,7 @@ function trackRunning(saved, runningId, now) {
 }
 
 // modules/edgeplay/steam.ts
-var import_node_child_process3 = require("node:child_process");
+var import_node_child_process4 = require("node:child_process");
 var import_node_fs4 = __toESM(require("node:fs"), 1);
 var import_node_path4 = __toESM(require("node:path"), 1);
 
@@ -1073,7 +1169,7 @@ async function readSteam(paths) {
 }
 function regQuery(key, name, strict = false) {
   return new Promise((resolve, reject) => {
-    (0, import_node_child_process3.execFile)("reg.exe", ["query", key, "/v", name], { windowsHide: true, timeout: 5e3 }, (err, stdout) => {
+    (0, import_node_child_process4.execFile)("reg.exe", ["query", key, "/v", name], { windowsHide: true, timeout: 5e3 }, (err, stdout) => {
       if (err) return strict && err.code !== 1 ? reject(err) : resolve(null);
       resolve(parseRegValue(String(stdout), name) ?? null);
     });
@@ -1139,7 +1235,7 @@ function isDir2(p) {
   }
 }
 function defaultOpen(uri) {
-  const child = (0, import_node_child_process4.spawn)("rundll32.exe", ["url.dll,FileProtocolHandler", uri], {
+  const child = (0, import_node_child_process5.spawn)("rundll32.exe", ["url.dll,FileProtocolHandler", uri], {
     detached: true,
     stdio: "ignore",
     windowsHide: true
@@ -1149,7 +1245,7 @@ function defaultOpen(uri) {
   child.unref();
 }
 function defaultRun(exec) {
-  const child = (0, import_node_child_process4.spawn)(exec.file, exec.args, { cwd: exec.cwd, detached: true, stdio: "ignore" });
+  const child = (0, import_node_child_process5.spawn)(exec.file, exec.args, { cwd: exec.cwd, detached: true, stdio: "ignore" });
   child.on("error", () => {
   });
   child.unref();
@@ -1163,12 +1259,13 @@ function createEdgePlay(overrides = {}) {
     async scan(artDir2) {
       const paths = await steamPaths().catch(() => null);
       steamRoot = paths?.steamPath;
-      const [steam, epic, reg] = await Promise.all([
+      const [steam, epic, reg, appx] = await Promise.all([
         readSteam(paths).catch((err) => (ctx.log.warn("Steam scan failed:", String(err)), [])),
         readEpic(artDir2).catch((err) => (ctx.log.warn("Epic scan failed:", String(err)), [])),
-        readRegistry().catch((err) => (ctx.log.warn("launchers scan failed:", String(err)), []))
+        readRegistry().catch((err) => (ctx.log.warn("launchers scan failed:", String(err)), [])),
+        readAppx().catch((err) => (ctx.log.warn("Xbox scan failed:", String(err)), []))
       ]);
-      const others = readLaunchers(reg, [...steam, ...epic]);
+      const others = readLaunchers(reg, [...steam, ...epic], appx);
       await addStoreArt(others, artDir2).catch((err) => ctx.log.warn("store art failed:", String(err)));
       return [...steam, ...epic, ...others];
     },
@@ -1186,7 +1283,11 @@ function createEdgePlay(overrides = {}) {
         out.add(import_node_path5.default.join(programData, "Riot Games", "Metadata"));
         out.add(import_node_path5.default.join(programData, "Battle.net", "Agent"));
       }
-      for (const g of games2) if (g.source !== "steam" && g.source !== "epic") out.add(import_node_path5.default.dirname(g.installDir));
+      for (const g of games2) {
+        if (g.source === "steam" || g.source === "epic") continue;
+        out.add(import_node_path5.default.dirname(g.installDir));
+        if (g.source === "xbox" && /\\content$/i.test(g.installDir)) out.add(import_node_path5.default.dirname(import_node_path5.default.dirname(g.installDir)));
+      }
       return [...out];
     }
   };
