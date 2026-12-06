@@ -278,22 +278,34 @@ var BASE_LABELS = {
   },
   events: {
     "Night Raid": { fr: "Raid nocturne", category: "major" },
-    "Close Scrutiny": { fr: "Examen minutieux", category: "major" },
+    "Close Scrutiny": { fr: "Observation accrue", category: "major" },
+    "ARC Operation: Close Scrutiny": { fr: "Op\xE9ration de l'ARC : Observation accrue", category: "major" },
     Hurricane: { fr: "Ouragan", category: "major" },
     "ARC Frigate": { fr: "Fr\xE9gate ARC", category: "major" },
+    Frigate: { fr: "Fr\xE9gate", category: "major" },
     "Electromagnetic Storm": { fr: "Temp\xEAte \xE9lectromagn\xE9tique", category: "major" },
     "Cold Snap": { fr: "Vague de froid", category: "major" },
     "Locked Gate": { fr: "Portail verrouill\xE9", category: "major" },
-    "Hidden Bunker": { fr: "Bunker cach\xE9", category: "major" },
+    "Hidden Bunker": { fr: "Bunker secret", category: "major" },
     Matriarch: { fr: "Matriarche", category: "minor" },
+    "The Queens": { fr: "Les Reines" },
+    "Show of Force": { fr: "D\xE9monstration de force" },
     Harvester: { fr: "R\xE9colteur", category: "minor" },
     "Husk Graveyard": { fr: "Cimeti\xE8re d'\xE9paves", category: "minor" },
-    "Uncovered Caches": { fr: "Caches de raider", category: "minor" },
+    "Uncovered Caches": { fr: "Caches d\xE9couvertes", category: "minor" },
     "Launch Tower Loot": { fr: "Butin de la tour de lancement", category: "minor" },
-    "Bird City": { fr: "Cit\xE9 des Oiseaux", category: "minor" },
+    "Bird City": { fr: "Ville des oiseaux", category: "minor" },
     Redirection: { fr: "Redirection", category: "minor" },
-    Beachcombing: { fr: "Fouille de plage", category: "minor" },
-    "Lush Blooms": { fr: "Floraisons luxuriantes", category: "minor" },
+    Beachcombing: { fr: "Chasse aux tr\xE9sors de plage", category: "minor" },
+    "Lush Blooms": { fr: "Saison des r\xE9coltes", category: "minor" },
+    "Acid Rain": { fr: "Pluie acide" },
+    "Heat Wave": { fr: "Vague de chaleur" },
+    "Toxic Swamp": { fr: "Mar\xE9cage toxique" },
+    "Toxic Swamp - Clean Air": { fr: "Mar\xE9cage toxique - Purification d'air" },
+    "Toxic Swamp - Rock Collector": { fr: "Mar\xE9cage toxique - Collection de pierres" },
+    "Some Assembly Required": { fr: "R\xE9parations requises" },
+    "Delayed Departure": { fr: "D\xE9part retard\xE9" },
+    "Tube Disruptions": { fr: "Perturbations des tubes" },
     "Prospecting Probes": { fr: "Sondes de prospection", category: "minor" },
     Sandcombing: { fr: "Chasse aux tr\xE9sors dans le sable", category: "minor" },
     "Sifting for Trinkets": { fr: "\xC0 la recherche de petits tr\xE9sors", category: "minor" },
@@ -523,7 +535,7 @@ function createArcRaidersModule() {
     return true;
   }
   return {
-    info: { id: ARC_ID, name: "RaiderFlare", version: "1.10.0" },
+    info: { id: ARC_ID, name: "RaiderFlare", version: "1.11.0" },
     start(context) {
       ctx = context;
       const saved = readJson(file("settings.json"));
@@ -624,14 +636,15 @@ function createArcRaidersModule() {
     },
     async http(subPath, req, res) {
       if (req.method !== "GET") return false;
-      if (subPath === "/emotes.png") {
+      const shipped = /^\/(emotes\.png|art\/(?:arc|ping|map|cond|full)\/[a-z0-9-]{1,40}\.(?:jpg|png))$/.exec(subPath);
+      if (shipped) {
         let body;
         try {
-          body = import_node_fs.default.readFileSync((0, import_runtime.resourcePath)("emotes.png"));
+          body = import_node_fs.default.readFileSync((0, import_runtime.resourcePath)(shipped[1]));
         } catch {
           return false;
         }
-        res.writeHead(200, { "Content-Type": "image/png", "Cache-Control": "max-age=86400", "X-Content-Type-Options": "nosniff" });
+        res.writeHead(200, { "Content-Type": shipped[1].endsWith(".png") ? "image/png" : "image/jpeg", "Cache-Control": "max-age=86400", "X-Content-Type-Options": "nosniff" });
         res.end(body);
         return true;
       }

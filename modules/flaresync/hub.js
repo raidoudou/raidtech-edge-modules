@@ -43,6 +43,13 @@ var require_module = __commonJS({
   }
 });
 
+// hub-lib:x:\dev\raidtech edge\apps\hub\src\runtime.ts
+var require_runtime = __commonJS({
+  "hub-lib:x:\\dev\\raidtech edge\\apps\\hub\\src\\runtime.ts"(exports2, module2) {
+    module2.exports = { ...globalThis.RaidtechEdgeHub.runtime, resourcePath: (name) => require("node:path").join(__dirname, name) };
+  }
+});
+
 // modules/flaresync/hub.ts
 var hub_exports = {};
 __export(hub_exports, {
@@ -56,6 +63,7 @@ var import_node_fs2 = __toESM(require("node:fs"), 1);
 var import_node_path2 = __toESM(require("node:path"), 1);
 var import_i18n2 = __toESM(require_i18n(), 1);
 var import_module = __toESM(require_module(), 1);
+var import_runtime = __toESM(require_runtime(), 1);
 
 // modules/flaresync/api.ts
 var import_i18n = __toESM(require_i18n(), 1);
@@ -220,6 +228,32 @@ function createApi(opts) {
 
 // modules/arc-raiders/arcs.ts
 var MARKED = { en: "The game marks a weak point on it.", fr: "Le jeu indique un point faible sur elle." };
+var FRAME_HP = {
+  "arc-turbine": 4e3,
+  vaporizer: 1500,
+  rocketeer: 1100,
+  firefly: 200,
+  hornet: 200,
+  snitch: 158,
+  wasp: 110,
+  spotter: 80,
+  bully: 3e3,
+  bombardier: 2670,
+  bastion: 2050,
+  leaper: 1100,
+  shredder: 385,
+  "arc-surveyor": 257,
+  skulker: 230,
+  comet: 150,
+  fireball: 20,
+  pop: 20,
+  tick: 10,
+  hydra: 1050,
+  sentinel: 300,
+  turret: 80,
+  matriarch: 23100,
+  queen: 23100
+};
 var ARCS = [
   // ---- flying ----
   {
@@ -696,7 +730,7 @@ var ARCS = [
     codes: ["Peppermint"],
     drops: ["queen_reactor", "complex_gun_parts", "magnetic_accelerator", "advanced_arc_powercell", "advanced_electrical_components", "advanced_mechanical_components", "arc_circuitry", "arc_coolant", "arc_flex_rubber", "arc_motion_core", "arc_performance_steel", "arc_synthetic_resin", "arc_thermo_lining", "arc_alloy", "arc_powercell"]
   }
-];
+].map((a) => ({ ...a, hp: FRAME_HP[a.id] }));
 var arcByCode = (code) => ARCS.find((a) => a.codes.includes(code));
 var arcsDropping = (itemId) => {
   const sites = (a) => a.spawns.reduce((n, s) => n + (s.only ? 0 : (s.sites ?? 0) + (s.escort ?? 0)), 0);
@@ -2220,7 +2254,7 @@ function createFlareSyncModule(opts = {}) {
     return true;
   }
   return {
-    info: { id: FLARE_ID, name: "FlareSync", version: "1.5.3" },
+    info: { id: FLARE_ID, name: "FlareSync", version: "1.6.0" },
     start(context) {
       ctx = context;
       stopped = false;
@@ -2320,8 +2354,21 @@ function createFlareSyncModule(opts = {}) {
       }
     },
     async http(subPath, req, res) {
+      if (req.method !== "GET") return false;
+      const art = /^\/(art\/trader\/[a-z]{1,30}\.png)$/.exec(subPath);
+      if (art) {
+        let body;
+        try {
+          body = import_node_fs2.default.readFileSync((0, import_runtime.resourcePath)(art[1]));
+        } catch {
+          return false;
+        }
+        res.writeHead(200, { "Content-Type": "image/png", "Cache-Control": "max-age=86400", "X-Content-Type-Options": "nosniff" });
+        res.end(body);
+        return true;
+      }
       const m = /^\/img\/([A-Za-z0-9_-]{1,100})$/.exec(subPath);
-      if (!m || req.method !== "GET") return false;
+      if (!m) return false;
       return serveImage(m[1], res);
     }
   };
