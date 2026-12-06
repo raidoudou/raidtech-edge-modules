@@ -1,11 +1,11 @@
 {
   "schema": 1,
   "repo": "raidoudou/raidtech-edge-modules",
-  "generated": "2026-12-06T21:31:59.426Z",
+  "generated": "2026-12-06T22:06:20.802Z",
   "modules": [
     {
       "id": "arc-raiders",
-      "version": "1.13.0",
+      "version": "1.13.1",
       "verified": true,
       "path": "modules/arc-raiders",
       "files": {
@@ -342,22 +342,22 @@
           "size": 970
         },
         "manifest.json": {
-          "sha256": "931c3b9f9ff672839faedc55f3b10d90a2be354e9811fd6df1acb7d7bc67fd78",
-          "size": 5524
+          "sha256": "7328b9827cdfc7122ec7ac424c24abadb8f4f3ebe004c6a9777dfaf548a686be",
+          "size": 6064
         },
         "view.css": {
           "sha256": "df134b9b3fc1e41c87181923f44f9fd664f92e08f6b592c0c54c7ee9dda66f98",
           "size": 51691
         },
         "view.js": {
-          "sha256": "96117a969f9d1506877501c0e057f9b32bfd54e74d960beae7c84cd394c3675d",
-          "size": 78702
+          "sha256": "4271f764f26c8756ee8ce4510ba4ce3f66079f26065bb2b77d8e8b637719d269",
+          "size": 78781
         }
       },
       "manifest": {
         "id": "arc-raiders",
         "name": "RaiderFlare",
-        "version": "1.13.0",
+        "version": "1.13.1",
         "description": {
           "en": "An unofficial Edge for ARC Raiders on your Xeneon: in a raid, your health, shield, stamina, ammo and carry load, with the flashlight, map, inventory, push-to-talk and emote keys; between raids, the map conditions of your region with a reminder before your favorites, and the 24 ARC met on each map (how tough, how many, weak point, XP). Map conditions from Embark (MetaForge as a backup), ARC data from arctracker.io and RaidTheory's arcraiders-data. Not affiliated with Embark Studios.",
           "fr": "Un Edge non officiel pour ARC Raiders sur ton Xeneon : en raid, ta santé, ton bouclier, ton endurance, tes munitions et ton poids porté, avec les touches lampe, carte, inventaire, push-to-talk et emotes ; entre deux raids, les conditions des cartes de ta région avec un rappel avant tes favoris, et les 24 ARC de chaque carte (résistance, nombre, point faible, XP). Conditions des cartes par Embark (MetaForge en secours), données des ARC par arctracker.io et arcraiders-data de RaidTheory. Sans lien avec Embark Studios."
@@ -366,6 +366,15 @@
         "sdk": 1,
         "minHub": "0.14.0",
         "changelog": [
+          {
+            "version": "1.13.1",
+            "notes": [
+              {
+                "en": "With Raidtech Edge Hub 0.16.14 or later, FlareSync's sync pop-ups show in the hub's Edge Island while RaiderFlare is open too (on every tab), instead of the small pill in the top bar.",
+                "fr": "Avec Raidtech Edge Hub 0.16.14 ou plus récent, les pop-ups de synchro de FlareSync s'affichent aussi dans l'Edge Island du hub quand RaiderFlare est ouvert (sur tous les onglets), au lieu de la petite pastille dans la barre du haut."
+              }
+            ]
+          },
           {
             "version": "1.13.0",
             "notes": [
@@ -460,7 +469,7 @@
         "style": "view.css",
         "icon": "icon.svg"
       },
-      "commit": "d4c78657e46bc7d1f56b491daf4c335c30a96e69"
+      "commit": "f2aba4083c07443bb0fa00b2cd3a21884a56e7e7"
     },
     {
       "id": "discord",
@@ -565,7 +574,7 @@
           }
         ]
       },
-      "commit": "d4c78657e46bc7d1f56b491daf4c335c30a96e69"
+      "commit": "f2aba4083c07443bb0fa00b2cd3a21884a56e7e7"
     },
     {
       "id": "edgeplay",
@@ -719,7 +728,7 @@
         "style": "view.css",
         "icon": "icon.svg"
       },
-      "commit": "d4c78657e46bc7d1f56b491daf4c335c30a96e69"
+      "commit": "f2aba4083c07443bb0fa00b2cd3a21884a56e7e7"
     },
     {
       "id": "flaresync",
@@ -893,7 +902,7 @@
         "style": "view.css",
         "icon": "icon.svg"
       },
-      "commit": "d4c78657e46bc7d1f56b491daf4c335c30a96e69"
+      "commit": "f2aba4083c07443bb0fa00b2cd3a21884a56e7e7"
     }
   ],
   "revoked": []
