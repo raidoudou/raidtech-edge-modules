@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "repo": "raidoudou/raidtech-edge-modules",
-  "generated": "2026-12-06T05:07:29.250Z",
+  "generated": "2026-12-06T05:08:48.368Z",
   "modules": [
     {
       "id": "arc-raiders",
@@ -438,11 +438,11 @@
         "style": "view.css",
         "icon": "icon.svg"
       },
-      "commit": "c93286dee7597ee00bebe3e83ffcb940a7d4c4b6"
+      "commit": "1bcb8575f06af227b4e07616ee7e04664e034def"
     },
     {
       "id": "discord",
-      "version": "1.2.3",
+      "version": "1.2.4",
       "verified": true,
       "path": "modules/discord",
       "files": {
@@ -459,22 +459,22 @@
           "size": 8983
         },
         "manifest.json": {
-          "sha256": "b0838fd97d85c39d358ded79cffa12d6698980b7591b819d38f87c4265be0604",
-          "size": 1097
+          "sha256": "6e654ed85bbbeedfb896fdc3cb490a9f88ba240a3b074acc50195976540cbe84",
+          "size": 1505
         },
         "view.css": {
-          "sha256": "ad395ee873bb3e3e040a446ad004e88688f5be9a1c02a71df7df0e83f1d99168",
-          "size": 53857
+          "sha256": "51ce665d58b34981e48a393769cdd2d6b50a77416f19254f6bd4ff0cc170e53f",
+          "size": 54250
         },
         "view.js": {
-          "sha256": "4fdd0d7c74ec70d2ba12fbab4f8a19e8404f5bb3a1086e766a1c6ac27abbd7ce",
-          "size": 66625
+          "sha256": "7f1b49b2f89257fd72c010b6ecb84c6509e73d70cfd3d3d3acb076642928edc0",
+          "size": 66753
         }
       },
       "manifest": {
         "id": "discord",
         "name": "EdgeCord",
-        "version": "1.2.3",
+        "version": "1.2.4",
         "description": {
           "en": "An unofficial companion for Discord on your Xeneon: your voice channel, chat, DMs, soundboard and notifications by touch, with the Edge Island. Not affiliated with Discord.",
           "fr": "Un compagnon non officiel pour Discord sur ton Xeneon : ton salon vocal, le chat, les MP, la soundboard et les notifications au doigt, avec l'Edge Island. Sans lien avec Discord."
@@ -488,6 +488,15 @@
         "icon": "icon.svg",
         "changelog": [
           {
+            "version": "1.2.4",
+            "notes": [
+              {
+                "en": "The island moves with a little spring when it dodges EdgeCord's buttons, shrinks away when there is no room and comes back when there is.",
+                "fr": "L'Island glisse avec un petit rebond quand elle évite les boutons d'EdgeCord, se rétracte quand il n'y a plus de place et revient quand il y en a."
+              }
+            ]
+          },
+          {
             "version": "1.2.3",
             "notes": [
               {
@@ -498,7 +507,7 @@
           }
         ]
       },
-      "commit": "c93286dee7597ee00bebe3e83ffcb940a7d4c4b6"
+      "commit": "1bcb8575f06af227b4e07616ee7e04664e034def"
     },
     {
       "id": "edgeplay",
@@ -547,7 +556,7 @@
         "style": "view.css",
         "icon": "icon.svg"
       },
-      "commit": "c93286dee7597ee00bebe3e83ffcb940a7d4c4b6"
+      "commit": "1bcb8575f06af227b4e07616ee7e04664e034def"
     },
     {
       "id": "flaresync",
@@ -694,7 +703,7 @@
         "style": "view.css",
         "icon": "icon.svg"
       },
-      "commit": "c93286dee7597ee00bebe3e83ffcb940a7d4c4b6"
+      "commit": "1bcb8575f06af227b4e07616ee7e04664e034def"
     }
   ],
   "revoked": []
