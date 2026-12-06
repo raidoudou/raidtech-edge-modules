@@ -29,23 +29,23 @@ var __toESM = (mod, isNodeMode, target) => (target = mod != null ? __create(__ge
 ));
 var __toCommonJS = (mod) => __copyProps(__defProp({}, "__esModule", { value: true }), mod);
 
-// hub-lib:x:\dev\raidtech edge\.claude\worktrees\edgeplay\apps\hub\src\i18n.ts
+// hub-lib:x:\dev\raidtech edge\apps\hub\src\i18n.ts
 var require_i18n = __commonJS({
-  "hub-lib:x:\\dev\\raidtech edge\\.claude\\worktrees\\edgeplay\\apps\\hub\\src\\i18n.ts"(exports2, module2) {
+  "hub-lib:x:\\dev\\raidtech edge\\apps\\hub\\src\\i18n.ts"(exports2, module2) {
     module2.exports = globalThis.RaidtechEdgeHub.i18n;
   }
 });
 
-// hub-lib:x:\dev\raidtech edge\.claude\worktrees\edgeplay\apps\hub\src\module.ts
+// hub-lib:x:\dev\raidtech edge\apps\hub\src\module.ts
 var require_module = __commonJS({
-  "hub-lib:x:\\dev\\raidtech edge\\.claude\\worktrees\\edgeplay\\apps\\hub\\src\\module.ts"(exports2, module2) {
+  "hub-lib:x:\\dev\\raidtech edge\\apps\\hub\\src\\module.ts"(exports2, module2) {
     module2.exports = globalThis.RaidtechEdgeHub.module;
   }
 });
 
-// hub-lib:x:\dev\raidtech edge\.claude\worktrees\edgeplay\apps\hub\src\runtime.ts
+// hub-lib:x:\dev\raidtech edge\apps\hub\src\runtime.ts
 var require_runtime = __commonJS({
-  "hub-lib:x:\\dev\\raidtech edge\\.claude\\worktrees\\edgeplay\\apps\\hub\\src\\runtime.ts"(exports2, module2) {
+  "hub-lib:x:\\dev\\raidtech edge\\apps\\hub\\src\\runtime.ts"(exports2, module2) {
     module2.exports = { ...globalThis.RaidtechEdgeHub.runtime, resourcePath: (name) => require("node:path").join(__dirname, name) };
   }
 });
@@ -999,7 +999,7 @@ function createEdgePlay(overrides = {}) {
     }
     const steamGame = appid ? games.find((g) => g.id === `steam:${appid}`) : void 0;
     if (appid && !(steamGame && ignored(steamGame))) return `steam:${appid}`;
-    const candidates = games.filter((g) => g.installDir && !ignored(g) && (appid !== null || g.source === "epic"));
+    const candidates = games.filter((g) => g.installDir && !ignored(g));
     if (candidates.length === 0) return null;
     let i;
     try {
@@ -1051,7 +1051,10 @@ function createEdgePlay(overrides = {}) {
     }
     const match = { dirs: [game.installDir] };
     const found = await deps.front.focus(match);
-    if (found !== "closed") return;
+    if (found !== "closed") {
+      if (saved.current?.id !== game.id) void poll();
+      return;
+    }
     await deps.raiser.snap().catch((err) => ctx.log.warn("window snapshot failed:", String(err)));
     try {
       deps.open(game.launch);
@@ -1088,6 +1091,7 @@ function createEdgePlay(overrides = {}) {
       deps.front.warm();
       deps.raiser.warm();
       ready = rescan();
+      void ready.then(() => poll());
       pollTimer = setInterval(() => void poll(), POLL_MS);
       pollTimer.unref?.();
     },
