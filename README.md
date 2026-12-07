@@ -24,6 +24,21 @@ They are unofficial, not affiliated with Discord Inc., Embark Studios, ArcTracke
 
 EdgeCord, RaiderFlare and EdgeStart kept the ids of their first names, so updates reach every install.
 
+## Island skins
+
+Skins for the Edge Islands, in the Store's **Cosmetics** tab (Raidtech Edge Hub 0.16.22+): install one, then tap
+**Wear**. A skin is only a stylesheet: nothing in it runs on your PC.
+
+| | Skin | What it does | Folder |
+|---|---|---|---|
+| <img src="modules/edge-tint/icon.svg" width="48" alt=""> | **Edge tint** | Each island takes its Edge's color: a halo behind its picture, a thin ring, its time bar | [`modules/edge-tint`](modules/edge-tint) |
+| <img src="modules/liquid-glass/icon.svg" width="48" alt=""> | **Liquid glass** | Frosted glass laid on the view, a light on its top edge (smoked glass in Lite mode) | [`modules/liquid-glass`](modules/liquid-glass) |
+| <img src="modules/notch/icon.svg" width="48" alt=""> | **Notch** | The islands come out of the top edge like a notch, as if part of the screen | [`modules/notch`](modules/notch) |
+| <img src="modules/sound-aura/icon.svg" width="48" alt=""> | **Sound aura** | An equalizer while someone speaks, a breathing glow in the Edge's color | [`modules/sound-aura`](modules/sound-aura) |
+
+A skin's manifest says `"kind": "cosmetic"` and `"target": "island"`. The check refuses anything that runs, `@import`,
+a `url()` outside its folder and any rule not under `[data-skin="<id>"]`.
+
 ## How it works
 
 - Each module is a folder in [`modules/`](modules): a `manifest.json` and the files it names (`hub.js` runs in
