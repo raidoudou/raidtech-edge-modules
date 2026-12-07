@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "repo": "raidoudou/raidtech-edge-modules",
-  "generated": "2026-12-07T01:19:06.432Z",
+  "generated": "2026-12-07T01:48:44.421Z",
   "modules": [
     {
       "id": "arc-raiders",
@@ -469,7 +469,7 @@
         "style": "view.css",
         "icon": "icon.svg"
       },
-      "commit": "e7de78b84d9285b002a504f7654b05e0cc969fed"
+      "commit": "2e3cef508deb814f53325f5eeb63d67997af7fac"
     },
     {
       "id": "discord",
@@ -574,37 +574,25 @@
           }
         ]
       },
-      "commit": "e7de78b84d9285b002a504f7654b05e0cc969fed"
+      "commit": "2e3cef508deb814f53325f5eeb63d67997af7fac"
     },
     {
       "id": "edge-tint",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "verified": true,
       "path": "modules/edge-tint",
       "files": {
-        "edge-tint/icon.svg": {
-          "sha256": "0b99186d4a7e4c6087432c0d6b8c021d6e2520e47f5ecaa82a842e6b01d35abe",
-          "size": 437
-        },
-        "edge-tint/manifest.json": {
-          "sha256": "d4e651c864943655dde3b6babbd271570eaadba27462180d3125250f9318ac94",
-          "size": 838
-        },
-        "edge-tint/skin.css": {
-          "sha256": "3b59ebc95b55d0837ce6a6c1b67701b10612db8239bd19634d7d81971d6b7f9c",
-          "size": 1808
-        },
         "icon.svg": {
           "sha256": "0b99186d4a7e4c6087432c0d6b8c021d6e2520e47f5ecaa82a842e6b01d35abe",
           "size": 437
         },
         "manifest.json": {
-          "sha256": "d4e651c864943655dde3b6babbd271570eaadba27462180d3125250f9318ac94",
-          "size": 838
+          "sha256": "465757091618140bc6b4596d4eb6dac20d73d9cecbfadbb9f794de280e6d320e",
+          "size": 1148
         },
         "skin.css": {
-          "sha256": "3b59ebc95b55d0837ce6a6c1b67701b10612db8239bd19634d7d81971d6b7f9c",
-          "size": 1808
+          "sha256": "21f8873d8ba774804d6ea793f055c0700f6a65d17a2f3cfabc7c22fe02064509",
+          "size": 1924
         }
       },
       "manifest": {
@@ -613,7 +601,7 @@
           "en": "Edge tint",
           "fr": "Teinte de l'Edge"
         },
-        "version": "1.0.0",
+        "version": "1.1.0",
         "description": {
           "en": "Each island takes its Edge's color: a halo behind its picture, a thin ring, its time bar in that color. You know where it comes from before reading it",
           "fr": "Chaque Island prend la couleur de son Edge : un halo derrière son image, un fin liseré, sa barre de temps de cette couleur. On sait d'où vient l'info avant de la lire"
@@ -623,9 +611,19 @@
         "minHub": "0.16.22",
         "kind": "cosmetic",
         "target": "island",
+        "slot": "material",
         "style": "skin.css",
         "icon": "icon.svg",
         "changelog": [
+          {
+            "version": "1.1.0",
+            "notes": [
+              {
+                "en": "A material: worn with a shape (Notch) and an effect (Sound aura); the Notch takes its colour",
+                "fr": "Une matière : se porte avec une forme (Encoche) et un effet (Aura sonore) ; l'Encoche prend sa couleur"
+              }
+            ]
+          },
           {
             "version": "1.0.0",
             "notes": [
@@ -637,7 +635,7 @@
           }
         ]
       },
-      "commit": "e7de78b84d9285b002a504f7654b05e0cc969fed"
+      "commit": "2e3cef508deb814f53325f5eeb63d67997af7fac"
     },
     {
       "id": "edgeplay",
@@ -800,7 +798,7 @@
         "style": "view.css",
         "icon": "icon.svg"
       },
-      "commit": "e7de78b84d9285b002a504f7654b05e0cc969fed"
+      "commit": "2e3cef508deb814f53325f5eeb63d67997af7fac"
     },
     {
       "id": "flaresync",
@@ -974,11 +972,11 @@
         "style": "view.css",
         "icon": "icon.svg"
       },
-      "commit": "e7de78b84d9285b002a504f7654b05e0cc969fed"
+      "commit": "2e3cef508deb814f53325f5eeb63d67997af7fac"
     },
     {
       "id": "liquid-glass",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "verified": true,
       "path": "modules/liquid-glass",
       "files": {
@@ -986,25 +984,13 @@
           "sha256": "b0e885d9690b1c6cbc6f6d83e659504048e5672da283029f84a6a49f41a732f0",
           "size": 533
         },
-        "liquid-glass/icon.svg": {
-          "sha256": "b0e885d9690b1c6cbc6f6d83e659504048e5672da283029f84a6a49f41a732f0",
-          "size": 533
-        },
-        "liquid-glass/manifest.json": {
-          "sha256": "814aa8f7416e121961893045ed977bf6d8a0f93b83147aab8042d27c747dc095",
-          "size": 844
-        },
-        "liquid-glass/skin.css": {
-          "sha256": "15eb22a11fad7cfa58aab75d921d378fa5fb80283b2db40c71f70ce290939087",
-          "size": 2666
-        },
         "manifest.json": {
-          "sha256": "814aa8f7416e121961893045ed977bf6d8a0f93b83147aab8042d27c747dc095",
-          "size": 844
+          "sha256": "7a6ed41aa2fac47df1a11664133d0f253af77021151189a9c22bf815cec72161",
+          "size": 1152
         },
         "skin.css": {
-          "sha256": "15eb22a11fad7cfa58aab75d921d378fa5fb80283b2db40c71f70ce290939087",
-          "size": 2666
+          "sha256": "8cb891db04f03f26ff722c30c6eb4ab531f3faab568d83ceb855a3229afcf1ab",
+          "size": 2778
         }
       },
       "manifest": {
@@ -1013,7 +999,7 @@
           "en": "Liquid glass",
           "fr": "Verre liquide"
         },
-        "version": "1.0.0",
+        "version": "1.1.0",
         "description": {
           "en": "The bar becomes frosted glass laid on the view, with a light on its top edge; the speaker's ring shines through. Smoked glass without blur in Lite mode",
           "fr": "La barre devient une lame de verre dépoli posée sur la vue, avec un reflet sur le bord haut ; l'anneau de qui parle brille à travers. Verre fumé sans flou en mode Lite"
@@ -1023,9 +1009,19 @@
         "minHub": "0.16.22",
         "kind": "cosmetic",
         "target": "island",
+        "slot": "material",
         "style": "skin.css",
         "icon": "icon.svg",
         "changelog": [
+          {
+            "version": "1.1.0",
+            "notes": [
+              {
+                "en": "A material: worn with a shape (Notch) and an effect (Sound aura); the Notch turns to glass",
+                "fr": "Une matière : se porte avec une forme (Encoche) et un effet (Aura sonore) ; l'Encoche devient en verre"
+              }
+            ]
+          },
           {
             "version": "1.0.0",
             "notes": [
@@ -1037,11 +1033,11 @@
           }
         ]
       },
-      "commit": "e7de78b84d9285b002a504f7654b05e0cc969fed"
+      "commit": "2e3cef508deb814f53325f5eeb63d67997af7fac"
     },
     {
       "id": "notch",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "verified": true,
       "path": "modules/notch",
       "files": {
@@ -1050,24 +1046,12 @@
           "size": 514
         },
         "manifest.json": {
-          "sha256": "de62195d0eb1372a32a50f5c6e91449cae195167c8519d5250a81782996b8573",
-          "size": 791
-        },
-        "notch/icon.svg": {
-          "sha256": "99b1754c455d473b28b520cdaf2824fcf7e824a288dbfca8b1a70f9659236ad0",
-          "size": 514
-        },
-        "notch/manifest.json": {
-          "sha256": "de62195d0eb1372a32a50f5c6e91449cae195167c8519d5250a81782996b8573",
-          "size": 791
-        },
-        "notch/skin.css": {
-          "sha256": "3094536ff468c31d5bedc3144aa4413de1a8e0c2d5c1d82e40202cbb53290549",
-          "size": 1244
+          "sha256": "2b1525ed1b6ed491b5f44a78bec0e52fa40673457a69b7cd4ad3e8d64d088da5",
+          "size": 1155
         },
         "skin.css": {
-          "sha256": "3094536ff468c31d5bedc3144aa4413de1a8e0c2d5c1d82e40202cbb53290549",
-          "size": 1244
+          "sha256": "f1510f2df076ab6a902f2285819f45f78a48e08f2d2c5619c1ac7cd09081eb67",
+          "size": 1611
         }
       },
       "manifest": {
@@ -1076,7 +1060,7 @@
           "en": "Notch",
           "fr": "Encoche"
         },
-        "version": "1.0.0",
+        "version": "1.1.0",
         "description": {
           "en": "The islands come out of the Xeneon's top edge like a notch, with rounded fillets that melt into the frame, as if part of the screen",
           "fr": "Les Islands sortent du bord haut du Xeneon comme une encoche, avec des congés arrondis qui la fondent dans le cadre, comme si elle faisait partie de l'écran"
@@ -1086,9 +1070,19 @@
         "minHub": "0.16.22",
         "kind": "cosmetic",
         "target": "island",
+        "slot": "shape",
         "style": "skin.css",
         "icon": "icon.svg",
         "changelog": [
+          {
+            "version": "1.1.0",
+            "notes": [
+              {
+                "en": "A shape: worn with a material (Liquid glass, Edge tint) and an effect (Sound aura), it takes the material's fill",
+                "fr": "Une forme : se porte avec une matière (Verre liquide, Teinte de l'Edge) et un effet (Aura sonore), elle prend le remplissage de la matière"
+              }
+            ]
+          },
           {
             "version": "1.0.0",
             "notes": [
@@ -1100,11 +1094,11 @@
           }
         ]
       },
-      "commit": "e7de78b84d9285b002a504f7654b05e0cc969fed"
+      "commit": "2e3cef508deb814f53325f5eeb63d67997af7fac"
     },
     {
       "id": "sound-aura",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "verified": true,
       "path": "modules/sound-aura",
       "files": {
@@ -1113,24 +1107,12 @@
           "size": 653
         },
         "manifest.json": {
-          "sha256": "bd46d31f22402617c12847580a3300fb7ea10ef9dd656ab4b82883c78a379b5c",
-          "size": 853
+          "sha256": "4ed469850f6ef9c7ad62a91fdbf3aea57bac33ad434cecf41e9d3591c56589a7",
+          "size": 1079
         },
         "skin.css": {
-          "sha256": "dedea5484b94d1f706526a70d86551b0b083291e73d39ff5e0c8c85958d97b07",
-          "size": 2485
-        },
-        "sound-aura/icon.svg": {
-          "sha256": "c5ea48ad0a307150c90ea7d00baa39efe19027fdbb5d206ac1507ba78c694c6b",
-          "size": 653
-        },
-        "sound-aura/manifest.json": {
-          "sha256": "bd46d31f22402617c12847580a3300fb7ea10ef9dd656ab4b82883c78a379b5c",
-          "size": 853
-        },
-        "sound-aura/skin.css": {
-          "sha256": "dedea5484b94d1f706526a70d86551b0b083291e73d39ff5e0c8c85958d97b07",
-          "size": 2485
+          "sha256": "7daabcada45376a2f66bec0fc2ed6b0c5c0772930f075333fb0f033b76fea1a3",
+          "size": 2525
         }
       },
       "manifest": {
@@ -1139,7 +1121,7 @@
           "en": "Sound aura",
           "fr": "Aura sonore"
         },
-        "version": "1.0.0",
+        "version": "1.1.0",
         "description": {
           "en": "An equalizer dances next to the faces while someone speaks, and the island glows in its Edge's color, breathing. Time left fills like a glowing gauge",
           "fr": "Un égaliseur danse à côté des visages quand quelqu'un parle, et l'Island s'entoure d'une aura à la couleur de son Edge, qui respire. Le temps restant se vide comme une jauge lumineuse"
@@ -1149,9 +1131,19 @@
         "minHub": "0.16.22",
         "kind": "cosmetic",
         "target": "island",
+        "slot": "effect",
         "style": "skin.css",
         "icon": "icon.svg",
         "changelog": [
+          {
+            "version": "1.1.0",
+            "notes": [
+              {
+                "en": "An effect: worn on top of any shape and material",
+                "fr": "Un effet : se porte par-dessus n'importe quelle forme et matière"
+              }
+            ]
+          },
           {
             "version": "1.0.0",
             "notes": [
@@ -1163,7 +1155,7 @@
           }
         ]
       },
-      "commit": "e7de78b84d9285b002a504f7654b05e0cc969fed"
+      "commit": "2e3cef508deb814f53325f5eeb63d67997af7fac"
     }
   ],
   "revoked": []
