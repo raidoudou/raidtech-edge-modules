@@ -64,8 +64,26 @@ function checkSkinCss(id, css) {
   // Selectors of plain rules (at-rules such as @media, @keyframes, @property, @supports wrap or hold none of them).
   const stripped = code.replace(/@(keyframes|-webkit-keyframes|property|font-face)\b[^{]*\{(?:[^{}]*\{[^{}]*\})*[^{}]*\}/gi, "");
   for (const [, sel] of stripped.matchAll(/(?:^|[{};])\s*([^\s{};@][^{};]*?)\s*\{/g))
-    for (const part of sel.split(","))
+    for (const part of topLevel(sel))
       if (!part.includes(scope)) fail(id, `every rule of a skin is under ${scope} (found "${part.trim()}")`);
+}
+
+/** A selector list split on its own commas, not those inside :is(), :not(), :where()… */
+function topLevel(sel) {
+  const out = [];
+  let depth = 0;
+  let start = 0;
+  for (let i = 0; i < sel.length; i++) {
+    const c = sel[i];
+    if (c === "(" || c === "[") depth++;
+    else if (c === ")" || c === "]") depth--;
+    else if (c === "," && depth === 0) {
+      out.push(sel.slice(start, i));
+      start = i + 1;
+    }
+  }
+  out.push(sel.slice(start));
+  return out;
 }
 
 function checkManifest(id, m) {
