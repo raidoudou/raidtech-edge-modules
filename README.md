@@ -24,20 +24,22 @@ They are unofficial, not affiliated with Discord Inc., Embark Studios, ArcTracke
 
 EdgeCord, RaiderFlare and EdgeStart kept the ids of their first names, so updates reach every install.
 
-## Island skins
+## Styles
 
-Skins for the Edge Islands, in the Store's **Cosmetics** tab (Raidtech Edge Hub 0.16.22+): install one, then tap
-**Wear**. A skin is only a stylesheet: nothing in it runs on your PC.
+Styles for the Edge Islands, in the Store's **Styles** tab under the **Edge Island** filter (Raidtech Edge Hub
+0.16.22+; worn together from 0.16.23): install one, then tap **Wear**. A style is only a stylesheet: nothing in it
+runs on your PC. One **shape**, one **material** and one **effect** can be worn at once.
 
-| | Skin | What it does | Folder |
-|---|---|---|---|
-| <img src="modules/edge-tint/icon.svg" width="48" alt=""> | **Edge tint** | Each island takes its Edge's color: a halo behind its picture, a thin ring, its time bar | [`modules/edge-tint`](modules/edge-tint) |
-| <img src="modules/liquid-glass/icon.svg" width="48" alt=""> | **Liquid glass** | Frosted glass laid on the view, a light on its top edge (smoked glass in Lite mode) | [`modules/liquid-glass`](modules/liquid-glass) |
-| <img src="modules/notch/icon.svg" width="48" alt=""> | **Notch** | The islands come out of the top edge like a notch, as if part of the screen | [`modules/notch`](modules/notch) |
-| <img src="modules/sound-aura/icon.svg" width="48" alt=""> | **Sound aura** | An equalizer while someone speaks, a breathing glow in the Edge's color | [`modules/sound-aura`](modules/sound-aura) |
+| | Style | Kind | What it does | Folder |
+|---|---|---|---|---|
+| <img src="modules/notch/icon.svg" width="48" alt=""> | **Notch** | Shape | The islands come out of the top edge like a notch, in the material worn | [`modules/notch`](modules/notch) |
+| <img src="modules/edge-tint/icon.svg" width="48" alt=""> | **Edge tint** | Material | Each island takes its Edge's color: a halo behind its picture, a thin ring, its time bar | [`modules/edge-tint`](modules/edge-tint) |
+| <img src="modules/liquid-glass/icon.svg" width="48" alt=""> | **Liquid glass** | Material | Frosted glass laid on the view, a light on its top edge (smoked glass in Lite mode) | [`modules/liquid-glass`](modules/liquid-glass) |
+| <img src="modules/sound-aura/icon.svg" width="48" alt=""> | **Sound aura** | Effect | An equalizer while someone speaks, a breathing glow in the Edge's color | [`modules/sound-aura`](modules/sound-aura) |
 
-A skin's manifest says `"kind": "cosmetic"` and `"target": "island"`. The check refuses anything that runs, `@import`,
-a `url()` outside its folder and any rule not under `[data-skin="<id>"]`.
+A style's manifest says `"kind": "cosmetic"`, `"target": "island"` and its `"slot"` (`shape`, `material` or
+`effect`), plus `"conflicts"` for styles it cannot be worn with. The check refuses anything that runs, `@import`, a
+`url()` outside its folder and any rule not under `[data-skin~="<id>"]`.
 
 ## How it works
 

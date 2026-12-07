@@ -50,7 +50,8 @@ function newer(a, b) {
 
 /**
  * A skin's stylesheet stays on the PC: no @import, no url() outside its own folder (nothing fetched from the web),
- * and every rule under its own [data-skin="<id>"] so it never dresses the default look or another skin.
+ * and every rule under its own [data-skin~="<id>"] so it never dresses the default look or another style. Several
+ * styles are worn at once (hub 0.16.23+: data-skin lists them, space-separated), hence ~= rather than =.
  */
 function checkSkinCss(id, css) {
   const code = css.replace(/\/\*[\s\S]*?\*\//g, "");
@@ -60,7 +61,8 @@ function checkSkinCss(id, css) {
     if (/^[a-z][a-z0-9+.-]*:/i.test(u) && !/^data:image\//i.test(u)) fail(id, `a skin's CSS may not load ${u}`);
     if (u.startsWith("/") || u.split("/").includes("..")) fail(id, `a skin's CSS may only use its own files (${u})`);
   }
-  const scope = `[data-skin="${id}"]`;
+  const scope = `[data-skin~="${id}"]`;
+  if (code.includes(`[data-skin="${id}"]`)) fail(id, `use ${scope}: [data-skin="${id}"] stops matching once another style is worn with it`);
   // Selectors of plain rules (at-rules such as @media, @keyframes, @property, @supports wrap or hold none of them).
   const stripped = code.replace(/@(keyframes|-webkit-keyframes|property|font-face)\b[^{]*\{(?:[^{}]*\{[^{}]*\})*[^{}]*\}/gi, "");
   for (const [, sel] of stripped.matchAll(/(?:^|[{};])\s*([^\s{};@][^{};]*?)\s*\{/g))
@@ -104,8 +106,13 @@ function checkManifest(id, m) {
     if (!m.style) fail(id, "a cosmetic needs a style");
     if (m.hub !== undefined || m.view !== undefined || m.addonOf !== undefined) fail(id, "a cosmetic has only a style (no hub, view or addonOf)");
     if (typeof m.minHub === "string" && newer("0.16.21", m.minHub)) fail(id, "a cosmetic needs minHub 0.16.21 or newer");
+    // Styles worn together (hub 0.16.23+): one per slot, never with those they conflict with.
+    if (m.slot !== undefined && !["shape", "material", "effect"].includes(m.slot)) fail(id, 'slot is "shape", "material" or "effect"');
+    if (m.conflicts !== undefined && (!Array.isArray(m.conflicts) || m.conflicts.some((c) => typeof c !== "string" || !ID_RE.test(c) || c === id)))
+      fail(id, "conflicts is a list of other style ids");
   } else {
     if (m.target !== undefined) fail(id, "target is only for cosmetics");
+    if (m.slot !== undefined || m.conflicts !== undefined) fail(id, "slot and conflicts are only for cosmetics");
     if (!m.hub && !m.view) fail(id, "needs hub or view");
   }
   if (!m.icon) fail(id, "an icon is required for the store");
