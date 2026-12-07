@@ -27,8 +27,8 @@ EdgeCord, RaiderFlare and EdgeStart kept the ids of their first names, so update
 ## Styles
 
 Styles for the Edge Islands, in the Store's **Styles** tab under the **Edge Island** filter (Raidtech Edge Hub
-0.16.22+; worn together from 0.16.23): install one, then tap **Wear**. A style is only a stylesheet: nothing in it
-runs on your PC. One **shape**, one **material** and one **effect** can be worn at once.
+0.16.24+ for the versions below): install one, then tap **Wear**. A style is only a stylesheet: nothing in it runs on
+your PC. One **shape**, one **material** and one **effect** can be worn at once, and any three go together.
 
 | | Style | Kind | What it does | Folder |
 |---|---|---|---|---|
@@ -38,8 +38,10 @@ runs on your PC. One **shape**, one **material** and one **effect** can be worn 
 | <img src="modules/sound-aura/icon.svg" width="48" alt=""> | **Sound aura** | Effect | An equalizer while someone speaks, a breathing glow in the Edge's color | [`modules/sound-aura`](modules/sound-aura) |
 
 A style's manifest says `"kind": "cosmetic"`, `"target": "island"` and its `"slot"` (`shape`, `material` or
-`effect`), plus `"conflicts"` for styles it cannot be worn with. The check refuses anything that runs, `@import`, a
-`url()` outside its folder and any rule not under `[data-skin~="<id>"]`.
+`effect`), plus `"conflicts"` for styles it cannot be worn with (an id, or `"slot:<slot>"` for a whole slot). The
+check refuses anything that runs, `@import`, a `url()` outside its folder, any rule not under `[data-skin~="<id>"]`,
+and a rule that steps on another slot (the contract is in Raidtech Edge's `docs/DESIGN.md`, "Wearing several") unless
+the manifest declares that slot in `"conflicts"`.
 
 ## How it works
 

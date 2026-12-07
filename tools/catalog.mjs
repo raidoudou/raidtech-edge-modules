@@ -68,6 +68,81 @@ function checkSkinCss(id, css) {
   for (const [, sel] of stripped.matchAll(/(?:^|[{};])\s*([^\s{};@][^{};]*?)\s*\{/g))
     for (const part of topLevel(sel))
       if (!part.includes(scope)) fail(id, `every rule of a skin is under ${scope} (found "${part.trim()}")`);
+  return stripped;
+}
+
+// Styles worn together (hub 0.16.23+) each keep to their slot, so any shape, material and effect combine
+// (the contract: Raidtech Edge's docs/DESIGN.md, "Wearing several").
+/** The material's variables: the surface and how a picture shows through it. */
+const SURFACE_VARS = ["--isl-black", "--isl-surface", "--isl-lift", "--isl-drop", "--isl-edge", "--isl-art-filter"];
+/** The shape's variables: the outlines every layer follows. */
+const OUTLINE_VARS = ["--isl-bar-radius", "--isl-part-radius"];
+/** What draws or places a box: owned by one slot per element. */
+const BOX_PROPS = ["background", "background-color", "background-image", "box-shadow", "border", "border-radius", "outline", "filter", "backdrop-filter", "-webkit-backdrop-filter", "padding", "margin", "position", "top", "bottom", "left", "right", "inset", "width", "height"];
+/** What places the bar: the shape's. */
+const PLACE_PROPS = ["box-shadow", "filter", "border-radius", "padding", "margin", "position", "top", "bottom", "left", "right", "inset", "width", "height"];
+
+/** The element a selector styles, by its last compound: host, bar, bar-ornament, island, rim, fx, backdrop, other. */
+function targets(sel) {
+  const parts = [];
+  let depth = 0;
+  let cur = "";
+  for (const c of sel.trim()) {
+    if (c === "(" || c === "[") depth++;
+    if (c === ")" || c === "]") depth--;
+    if (depth === 0 && /[\s>+~]/.test(c)) {
+      if (cur) parts.push(cur);
+      cur = "";
+    } else cur += c;
+  }
+  if (cur) parts.push(cur);
+  const last = parts.at(-1) ?? "";
+  const is = /^:(?:is|where)\((.*)\)([^()]*)$/.exec(last);
+  if (is) return topLevel(is[1]).flatMap((p) => targets(p.trim() + is[2]));
+  const bare = last.replace(/\[[^\]]*\]/g, "").replace(/\((?:[^()]|\([^()]*\))*\)/g, "()");
+  if (/^\.hisl-host(?![\w-])/.test(bare) || (!bare && parts.length === 1)) return ["host"];
+  if (/^\.hisl-bar(?![\w-])/.test(bare)) return [bare.includes("::") ? "bar-ornament" : "bar"];
+  if (/^\.hisl-fx(?![\w-])/.test(bare)) return ["fx"];
+  if (/^\.hisl-backdrop(?![\w-])/.test(bare)) return ["backdrop"];
+  if (/^\.hisl(?![\w-])/.test(bare)) return [/::after$/.test(bare) ? "rim" : bare.includes("::") ? "other" : "island"];
+  return ["other"];
+}
+
+/** Each rule of a style of `slot` keeps to what its slot owns. */
+function checkSlot(id, slot, stripped, conflicts = []) {
+  // A style that has to break into another slot says so: "conflicts": ["slot:<that slot>"] (worn, it takes that
+  // slot's style off), and the rules protecting that slot no longer apply to it.
+  const bad = (victim, what) => {
+    if (!conflicts.includes(`slot:${victim}`))
+      fail(id, `${slot === "effect" ? "an" : "a"} ${slot} style ${what} (DESIGN.md "Wearing several"; or declare "conflicts": ["slot:${victim}"])`);
+  };
+  for (const [, sel, body] of stripped.matchAll(/([^{}]+)\{([^{}]*)\}/g)) {
+    const decls = body
+      .split(";")
+      .map((d) => d.split(":"))
+      .filter(([p, ...v]) => p.trim() && v.length)
+      .map(([p, ...v]) => [p.trim().toLowerCase(), v.join(":").trim()]);
+    for (const t of topLevel(sel).flatMap((p) => targets(p))) {
+      for (const [p, v] of decls) {
+        if (slot !== "material" && SURFACE_VARS.includes(p)) bad("material", `may not set ${p}: the surface is the material's`);
+        if (slot !== "shape" && OUTLINE_VARS.includes(p)) bad("shape", `may not set ${p}: outlines are the shape's`);
+        if (slot === "shape") {
+          if (["fx", "rim", "island", "backdrop"].includes(t) && BOX_PROPS.includes(p)) bad("material", `may not set ${p} on an island or its layers (only the bar's outline)`);
+          if (t === "bar" && p.startsWith("background") && !/^var\(--isl-(black|surface)\b/.test(v)) bad("material", `fills the bar with var(--isl-black) or var(--isl-surface), not ${v}`);
+        }
+        if (slot === "material") {
+          if (t === "bar" && PLACE_PROPS.includes(p)) bad("shape", `may not set ${p} on the bar: give --isl-lift, --isl-drop, --isl-edge instead`);
+          if (t === "host" && !p.startsWith("--")) bad("shape", `may not set ${p} on the host: placing is the shape's`);
+          if (t === "bar-ornament" || t === "fx") bad(t === "fx" ? "effect" : "shape", `may not style ${t === "fx" ? ".hisl-fx (the effect's layer)" : "the bar's ::before / ::after (the shape's)"}`);
+        }
+        if (slot === "effect") {
+          if (["bar", "island", "rim", "backdrop", "bar-ornament"].includes(t) && BOX_PROPS.includes(p))
+            bad(t === "bar" || t === "bar-ornament" ? "shape" : "material", `may not set ${p} on the bar, an island or its rim: draw on .hisl-fx`);
+          if (t === "host" && !p.startsWith("--")) bad("shape", `may not set ${p} on the host`);
+        }
+      }
+    }
+  }
 }
 
 /** A selector list split on its own commas, not those inside :is(), :not(), :where()… */
@@ -108,8 +183,8 @@ function checkManifest(id, m) {
     if (typeof m.minHub === "string" && newer("0.16.21", m.minHub)) fail(id, "a cosmetic needs minHub 0.16.21 or newer");
     // Styles worn together (hub 0.16.23+): one per slot, never with those they conflict with.
     if (m.slot !== undefined && !["shape", "material", "effect"].includes(m.slot)) fail(id, 'slot is "shape", "material" or "effect"');
-    if (m.conflicts !== undefined && (!Array.isArray(m.conflicts) || m.conflicts.some((c) => typeof c !== "string" || !ID_RE.test(c) || c === id)))
-      fail(id, "conflicts is a list of other style ids");
+    if (m.conflicts !== undefined && (!Array.isArray(m.conflicts) || m.conflicts.some((c) => typeof c !== "string" || !(ID_RE.test(c) || /^slot:(shape|material|effect)$/.test(c)) || c === id || c === `slot:${m.slot ?? "material"}`)))
+      fail(id, 'conflicts lists other style ids, or "slot:<shape|material|effect>" for every style of another slot');
   } else {
     if (m.target !== undefined) fail(id, "target is only for cosmetics");
     if (m.slot !== undefined || m.conflicts !== undefined) fail(id, "slot and conflicts are only for cosmetics");
@@ -140,7 +215,8 @@ for (const id of ids) {
   for (const f of [manifest.hub, manifest.view, manifest.style, manifest.icon])
     if (f && !names.includes(f)) fail(id, `missing file ${f}`);
   if (manifest.kind === "cosmetic") {
-    if (manifest.style && names.includes(manifest.style)) checkSkinCss(id, fs.readFileSync(path.join(dir, manifest.style), "utf8"));
+    if (manifest.style && names.includes(manifest.style))
+      checkSlot(id, manifest.slot ?? "material", checkSkinCss(id, fs.readFileSync(path.join(dir, manifest.style), "utf8")), manifest.conflicts);
     // A skin ships its stylesheet, its icon, pictures and fonts: nothing that runs.
     for (const f of names) if (!/\.(css|svg|png|webp|jpe?g|gif|woff2?|json)$/i.test(f)) fail(id, `a cosmetic may not ship ${f}`);
   }
