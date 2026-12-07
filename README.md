@@ -10,9 +10,19 @@ Store reads: the files it installs, pinned and checked.
 |---|---|---|---|
 | <img src="modules/discord/icon.svg" width="48" alt=""> | **[EdgeCord](https://github.com/raidoudou/edgecord)** | Discord | Voice channel, who is speaking, chat, DMs, soundboard and notifications by touch, with the Edge Island |
 | <img src="modules/arc-raiders/icon.svg" width="48" alt=""> | **[RaiderFlare](https://github.com/raidoudou/raiderflare)** | ARC Raiders | In a raid: health, shield, stamina, ammo, quick use keys, emote wheel, photo camera. Between raids: map conditions for your region by map or by hour, with a reminder before your favorites |
+| <img src="modules/flaresync/icon.svg" width="48" alt=""> | **[FlareSync](https://github.com/raidoudou/raiderflare#add-on-flaresync)** (add-on of RaiderFlare) | ArcTracker | Your ArcTracker account in a RaiderFlare tab: items still needed and where to find them, quests, projects, research, stash, recent raids |
+| <img src="modules/edgeplay/icon.svg" width="48" alt=""> | **[EdgeStart](https://github.com/raidoudou/edgestart)** | PC games | Your installed games from Steam, Epic, Battle.net, Riot, Ubisoft Connect, GOG, Rockstar, the EA app, Xbox and more, with their covers and playtime, Play in one tap and a timer while you play |
 
-Both are unofficial companions, not affiliated with Discord Inc. or Embark Studios. Their files here:
-[`modules/discord`](modules/discord) and [`modules/arc-raiders`](modules/arc-raiders) (the Store ids stay the same).
+They are unofficial, not affiliated with Discord Inc., Embark Studios, ArcTracker or the game stores. Their files here:
+
+| Edge | Folder (Store id) |
+|---|---|
+| EdgeCord | [`modules/discord`](modules/discord) |
+| RaiderFlare | [`modules/arc-raiders`](modules/arc-raiders) |
+| FlareSync | [`modules/flaresync`](modules/flaresync) |
+| EdgeStart | [`modules/edgeplay`](modules/edgeplay) |
+
+EdgeCord, RaiderFlare and EdgeStart kept the ids of their first names, so updates reach every install.
 
 ## How it works
 
