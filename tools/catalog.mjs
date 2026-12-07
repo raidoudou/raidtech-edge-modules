@@ -37,6 +37,37 @@ function listFiles(dir, base = dir) {
   return out.sort();
 }
 
+/** a > b, by numbers ("0.16.21" > "0.16.9"). */
+function newer(a, b) {
+  const x = a.split(".").map(Number);
+  const y = b.split(".").map(Number);
+  for (let i = 0; i < Math.max(x.length, y.length); i++) {
+    const d = (x[i] || 0) - (y[i] || 0);
+    if (d) return d > 0;
+  }
+  return false;
+}
+
+/**
+ * A skin's stylesheet stays on the PC: no @import, no url() outside its own folder (nothing fetched from the web),
+ * and every rule under its own [data-skin="<id>"] so it never dresses the default look or another skin.
+ */
+function checkSkinCss(id, css) {
+  const code = css.replace(/\/\*[\s\S]*?\*\//g, "");
+  if (/@import\b/i.test(code)) fail(id, "a skin's CSS may not @import");
+  for (const [, raw] of code.matchAll(/url\(\s*([^)]*?)\s*\)/gi)) {
+    const u = raw.replace(/^["']|["']$/g, "");
+    if (/^[a-z][a-z0-9+.-]*:/i.test(u) && !/^data:image\//i.test(u)) fail(id, `a skin's CSS may not load ${u}`);
+    if (u.startsWith("/") || u.split("/").includes("..")) fail(id, `a skin's CSS may only use its own files (${u})`);
+  }
+  const scope = `[data-skin="${id}"]`;
+  // Selectors of plain rules (at-rules such as @media, @keyframes, @property, @supports wrap or hold none of them).
+  const stripped = code.replace(/@(keyframes|-webkit-keyframes|property|font-face)\b[^{]*\{(?:[^{}]*\{[^{}]*\})*[^{}]*\}/gi, "");
+  for (const [, sel] of stripped.matchAll(/(?:^|[{};])\s*([^\s{};@][^{};]*?)\s*\{/g))
+    for (const part of sel.split(","))
+      if (!part.includes(scope)) fail(id, `every rule of a skin is under ${scope} (found "${part.trim()}")`);
+}
+
 function checkManifest(id, m) {
   if (m.id !== id) fail(id, `manifest id is "${m.id}", the folder is "${id}"`);
   if (!ID_RE.test(id) || RESERVED.has(id)) fail(id, "invalid or reserved id");
@@ -48,7 +79,17 @@ function checkManifest(id, m) {
   if (typeof m.minHub !== "string" || !/^\d+\.\d+\.\d+/.test(m.minHub)) fail(id, "minHub is required (e.g. 0.10.0)");
   for (const f of ["hub", "view", "style", "icon"])
     if (m[f] !== undefined && (typeof m[f] !== "string" || !FILE_RE.test(m[f]))) fail(id, `invalid ${f}`);
-  if (!m.hub && !m.view) fail(id, "needs hub or view");
+  if (m.kind !== undefined && m.kind !== "cosmetic") fail(id, `unknown kind "${m.kind}"`);
+  if (m.kind === "cosmetic") {
+    // Cosmetics (hub 0.16.21+): a skin, a stylesheet and nothing that runs.
+    if (m.target !== "island") fail(id, 'a cosmetic needs "target": "island"');
+    if (!m.style) fail(id, "a cosmetic needs a style");
+    if (m.hub !== undefined || m.view !== undefined || m.addonOf !== undefined) fail(id, "a cosmetic has only a style (no hub, view or addonOf)");
+    if (typeof m.minHub === "string" && newer("0.16.21", m.minHub)) fail(id, "a cosmetic needs minHub 0.16.21 or newer");
+  } else {
+    if (m.target !== undefined) fail(id, "target is only for cosmetics");
+    if (!m.hub && !m.view) fail(id, "needs hub or view");
+  }
   if (!m.icon) fail(id, "an icon is required for the store");
   // Add-on modules (hub 0.14.0+): addonOf names the parent module, addonOfMin its lowest version.
   if (m.addonOf !== undefined && (typeof m.addonOf !== "string" || !ID_RE.test(m.addonOf) || m.addonOf === id)) fail(id, "invalid addonOf");
@@ -73,6 +114,11 @@ for (const id of ids) {
   if (names.length > MAX_FILES) fail(id, `more than ${MAX_FILES} files`);
   for (const f of [manifest.hub, manifest.view, manifest.style, manifest.icon])
     if (f && !names.includes(f)) fail(id, `missing file ${f}`);
+  if (manifest.kind === "cosmetic") {
+    if (manifest.style && names.includes(manifest.style)) checkSkinCss(id, fs.readFileSync(path.join(dir, manifest.style), "utf8"));
+    // A skin ships its stylesheet, its icon, pictures and fonts: nothing that runs.
+    for (const f of names) if (!/\.(css|svg|png|webp|jpe?g|gif|woff2?|json)$/i.test(f)) fail(id, `a cosmetic may not ship ${f}`);
+  }
   const files = {};
   let total = 0;
   for (const f of names) {
