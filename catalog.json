@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "repo": "raidoudou/raidtech-edge-modules",
-  "generated": "2026-12-07T00:39:15.111Z",
+  "generated": "2026-12-07T00:55:23.565Z",
   "modules": [
     {
       "id": "arc-raiders",
@@ -469,7 +469,7 @@
         "style": "view.css",
         "icon": "icon.svg"
       },
-      "commit": "52bb8875d9f24922265d3d43ad2112940c579150"
+      "commit": "755ff22b2e405dcfef1eec53af00d6757a004dad"
     },
     {
       "id": "discord",
@@ -574,7 +574,70 @@
           }
         ]
       },
-      "commit": "52bb8875d9f24922265d3d43ad2112940c579150"
+      "commit": "755ff22b2e405dcfef1eec53af00d6757a004dad"
+    },
+    {
+      "id": "edge-tint",
+      "version": "1.0.0",
+      "verified": true,
+      "path": "modules/edge-tint",
+      "files": {
+        "edge-tint/icon.svg": {
+          "sha256": "0b99186d4a7e4c6087432c0d6b8c021d6e2520e47f5ecaa82a842e6b01d35abe",
+          "size": 437
+        },
+        "edge-tint/manifest.json": {
+          "sha256": "d4e651c864943655dde3b6babbd271570eaadba27462180d3125250f9318ac94",
+          "size": 838
+        },
+        "edge-tint/skin.css": {
+          "sha256": "3b59ebc95b55d0837ce6a6c1b67701b10612db8239bd19634d7d81971d6b7f9c",
+          "size": 1808
+        },
+        "icon.svg": {
+          "sha256": "0b99186d4a7e4c6087432c0d6b8c021d6e2520e47f5ecaa82a842e6b01d35abe",
+          "size": 437
+        },
+        "manifest.json": {
+          "sha256": "d4e651c864943655dde3b6babbd271570eaadba27462180d3125250f9318ac94",
+          "size": 838
+        },
+        "skin.css": {
+          "sha256": "3b59ebc95b55d0837ce6a6c1b67701b10612db8239bd19634d7d81971d6b7f9c",
+          "size": 1808
+        }
+      },
+      "manifest": {
+        "id": "edge-tint",
+        "name": {
+          "en": "Edge tint",
+          "fr": "Teinte de l'Edge"
+        },
+        "version": "1.0.0",
+        "description": {
+          "en": "Each island takes its Edge's color: a halo behind its picture, a thin ring, its time bar in that color. You know where it comes from before reading it",
+          "fr": "Chaque Island prend la couleur de son Edge : un halo derrière son image, un fin liseré, sa barre de temps de cette couleur. On sait d'où vient l'info avant de la lire"
+        },
+        "author": "raidoudou",
+        "sdk": 1,
+        "minHub": "0.16.22",
+        "kind": "cosmetic",
+        "target": "island",
+        "style": "skin.css",
+        "icon": "icon.svg",
+        "changelog": [
+          {
+            "version": "1.0.0",
+            "notes": [
+              {
+                "en": "First version",
+                "fr": "Première version"
+              }
+            ]
+          }
+        ]
+      },
+      "commit": "755ff22b2e405dcfef1eec53af00d6757a004dad"
     },
     {
       "id": "edgeplay",
@@ -728,7 +791,7 @@
         "style": "view.css",
         "icon": "icon.svg"
       },
-      "commit": "52bb8875d9f24922265d3d43ad2112940c579150"
+      "commit": "755ff22b2e405dcfef1eec53af00d6757a004dad"
     },
     {
       "id": "flaresync",
@@ -902,7 +965,196 @@
         "style": "view.css",
         "icon": "icon.svg"
       },
-      "commit": "52bb8875d9f24922265d3d43ad2112940c579150"
+      "commit": "755ff22b2e405dcfef1eec53af00d6757a004dad"
+    },
+    {
+      "id": "liquid-glass",
+      "version": "1.0.0",
+      "verified": true,
+      "path": "modules/liquid-glass",
+      "files": {
+        "icon.svg": {
+          "sha256": "b0e885d9690b1c6cbc6f6d83e659504048e5672da283029f84a6a49f41a732f0",
+          "size": 533
+        },
+        "liquid-glass/icon.svg": {
+          "sha256": "b0e885d9690b1c6cbc6f6d83e659504048e5672da283029f84a6a49f41a732f0",
+          "size": 533
+        },
+        "liquid-glass/manifest.json": {
+          "sha256": "814aa8f7416e121961893045ed977bf6d8a0f93b83147aab8042d27c747dc095",
+          "size": 844
+        },
+        "liquid-glass/skin.css": {
+          "sha256": "15eb22a11fad7cfa58aab75d921d378fa5fb80283b2db40c71f70ce290939087",
+          "size": 2666
+        },
+        "manifest.json": {
+          "sha256": "814aa8f7416e121961893045ed977bf6d8a0f93b83147aab8042d27c747dc095",
+          "size": 844
+        },
+        "skin.css": {
+          "sha256": "15eb22a11fad7cfa58aab75d921d378fa5fb80283b2db40c71f70ce290939087",
+          "size": 2666
+        }
+      },
+      "manifest": {
+        "id": "liquid-glass",
+        "name": {
+          "en": "Liquid glass",
+          "fr": "Verre liquide"
+        },
+        "version": "1.0.0",
+        "description": {
+          "en": "The bar becomes frosted glass laid on the view, with a light on its top edge; the speaker's ring shines through. Smoked glass without blur in Lite mode",
+          "fr": "La barre devient une lame de verre dépoli posée sur la vue, avec un reflet sur le bord haut ; l'anneau de qui parle brille à travers. Verre fumé sans flou en mode Lite"
+        },
+        "author": "raidoudou",
+        "sdk": 1,
+        "minHub": "0.16.22",
+        "kind": "cosmetic",
+        "target": "island",
+        "style": "skin.css",
+        "icon": "icon.svg",
+        "changelog": [
+          {
+            "version": "1.0.0",
+            "notes": [
+              {
+                "en": "First version",
+                "fr": "Première version"
+              }
+            ]
+          }
+        ]
+      },
+      "commit": "755ff22b2e405dcfef1eec53af00d6757a004dad"
+    },
+    {
+      "id": "notch",
+      "version": "1.0.0",
+      "verified": true,
+      "path": "modules/notch",
+      "files": {
+        "icon.svg": {
+          "sha256": "99b1754c455d473b28b520cdaf2824fcf7e824a288dbfca8b1a70f9659236ad0",
+          "size": 514
+        },
+        "manifest.json": {
+          "sha256": "de62195d0eb1372a32a50f5c6e91449cae195167c8519d5250a81782996b8573",
+          "size": 791
+        },
+        "notch/icon.svg": {
+          "sha256": "99b1754c455d473b28b520cdaf2824fcf7e824a288dbfca8b1a70f9659236ad0",
+          "size": 514
+        },
+        "notch/manifest.json": {
+          "sha256": "de62195d0eb1372a32a50f5c6e91449cae195167c8519d5250a81782996b8573",
+          "size": 791
+        },
+        "notch/skin.css": {
+          "sha256": "3094536ff468c31d5bedc3144aa4413de1a8e0c2d5c1d82e40202cbb53290549",
+          "size": 1244
+        },
+        "skin.css": {
+          "sha256": "3094536ff468c31d5bedc3144aa4413de1a8e0c2d5c1d82e40202cbb53290549",
+          "size": 1244
+        }
+      },
+      "manifest": {
+        "id": "notch",
+        "name": {
+          "en": "Notch",
+          "fr": "Encoche"
+        },
+        "version": "1.0.0",
+        "description": {
+          "en": "The islands come out of the Xeneon's top edge like a notch, with rounded fillets that melt into the frame, as if part of the screen",
+          "fr": "Les Islands sortent du bord haut du Xeneon comme une encoche, avec des congés arrondis qui la fondent dans le cadre, comme si elle faisait partie de l'écran"
+        },
+        "author": "raidoudou",
+        "sdk": 1,
+        "minHub": "0.16.22",
+        "kind": "cosmetic",
+        "target": "island",
+        "style": "skin.css",
+        "icon": "icon.svg",
+        "changelog": [
+          {
+            "version": "1.0.0",
+            "notes": [
+              {
+                "en": "First version",
+                "fr": "Première version"
+              }
+            ]
+          }
+        ]
+      },
+      "commit": "755ff22b2e405dcfef1eec53af00d6757a004dad"
+    },
+    {
+      "id": "sound-aura",
+      "version": "1.0.0",
+      "verified": true,
+      "path": "modules/sound-aura",
+      "files": {
+        "icon.svg": {
+          "sha256": "c5ea48ad0a307150c90ea7d00baa39efe19027fdbb5d206ac1507ba78c694c6b",
+          "size": 653
+        },
+        "manifest.json": {
+          "sha256": "bd46d31f22402617c12847580a3300fb7ea10ef9dd656ab4b82883c78a379b5c",
+          "size": 853
+        },
+        "skin.css": {
+          "sha256": "dedea5484b94d1f706526a70d86551b0b083291e73d39ff5e0c8c85958d97b07",
+          "size": 2485
+        },
+        "sound-aura/icon.svg": {
+          "sha256": "c5ea48ad0a307150c90ea7d00baa39efe19027fdbb5d206ac1507ba78c694c6b",
+          "size": 653
+        },
+        "sound-aura/manifest.json": {
+          "sha256": "bd46d31f22402617c12847580a3300fb7ea10ef9dd656ab4b82883c78a379b5c",
+          "size": 853
+        },
+        "sound-aura/skin.css": {
+          "sha256": "dedea5484b94d1f706526a70d86551b0b083291e73d39ff5e0c8c85958d97b07",
+          "size": 2485
+        }
+      },
+      "manifest": {
+        "id": "sound-aura",
+        "name": {
+          "en": "Sound aura",
+          "fr": "Aura sonore"
+        },
+        "version": "1.0.0",
+        "description": {
+          "en": "An equalizer dances next to the faces while someone speaks, and the island glows in its Edge's color, breathing. Time left fills like a glowing gauge",
+          "fr": "Un égaliseur danse à côté des visages quand quelqu'un parle, et l'Island s'entoure d'une aura à la couleur de son Edge, qui respire. Le temps restant se vide comme une jauge lumineuse"
+        },
+        "author": "raidoudou",
+        "sdk": 1,
+        "minHub": "0.16.22",
+        "kind": "cosmetic",
+        "target": "island",
+        "style": "skin.css",
+        "icon": "icon.svg",
+        "changelog": [
+          {
+            "version": "1.0.0",
+            "notes": [
+              {
+                "en": "First version",
+                "fr": "Première version"
+              }
+            ]
+          }
+        ]
+      },
+      "commit": "755ff22b2e405dcfef1eec53af00d6757a004dad"
     }
   ],
   "revoked": []
