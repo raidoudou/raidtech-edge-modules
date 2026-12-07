@@ -835,6 +835,26 @@ var SEARCH = "https://store.steampowered.com/api/storesearch/";
 var CDN = "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps";
 var RETRY_MS = 7 * 24 * 36e5;
 var TIMEOUT_MS = 1e4;
+var SGDB = "https://cdn2.steamgriddb.com";
+var KNOWN_ART = {
+  rsi: {
+    cover: `${SGDB}/grid/16170aed36104ea489ad3ab4683a8557.png`,
+    hero: `${SGDB}/hero/92a795b46873063e419773b4f310fc29.jpg`,
+    logo: `${SGDB}/logo/0b8becede7a3559aa2deeff99c51d9c6.png`
+  },
+  roblox: {
+    cover: `${SGDB}/grid/15c08959e5e7b1930cb81c503058b4c4.png`,
+    hero: `${SGDB}/hero/1e3b2280c3c02e5e9a89259bdf6e887c.png`,
+    logo: `${SGDB}/logo/05959582fd11fd858d3280739df2b715.png`
+  }
+};
+async function addKnownArt(g, urls, artDir) {
+  const kinds = Object.keys(urls);
+  const files = await Promise.all(kinds.map((k) => cacheArt(urls[k], artDir)));
+  kinds.forEach((k, i) => {
+    if (files[i]) g.art[k] = files[i];
+  });
+}
 function normalizeName(name) {
   return name.normalize("NFKD").replace(/[̀-ͯ]/g, "").toLowerCase().replace(/[®™©]/g, "").replace(/[’']/g, "").replace(/^tom clancys\s+/, "").replace(/[^a-z0-9]+/g, " ").trim();
 }
@@ -874,6 +894,11 @@ async function addStoreArt(games, artDir, now = Date.now()) {
   const lookup = readLookup(file);
   let dirty = false;
   for (const g of games) {
+    const known = KNOWN_ART[g.source];
+    if (known) {
+      await addKnownArt(g, known, artDir);
+      continue;
+    }
     const key = normalizeName(g.name);
     if (!key) continue;
     let entry = lookup[key];
