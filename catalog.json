@@ -1,11 +1,11 @@
 {
   "schema": 1,
   "repo": "raidoudou/raidtech-edge-modules",
-  "generated": "2026-12-07T15:34:39.630Z",
+  "generated": "2026-12-08T22:20:28.389Z",
   "modules": [
     {
       "id": "arc-raiders",
-      "version": "1.13.1",
+      "version": "1.13.2",
       "verified": true,
       "path": "modules/arc-raiders",
       "files": {
@@ -334,30 +334,30 @@
           "size": 251979
         },
         "hub.js": {
-          "sha256": "de96b1db42d4e1613cc382b5145e98104dc8fb788bca4fff2520f24fe75582bb",
-          "size": 26946
+          "sha256": "4eb3d34ce97fc269762adf1187ca2e608d61cf3289db050d12b30f3c17450dd9",
+          "size": 27852
         },
         "icon.svg": {
           "sha256": "bdb53496a3b007245ddca34d0353d4db41762f4e204befff55b30aaa8b71dc88",
           "size": 970
         },
         "manifest.json": {
-          "sha256": "7328b9827cdfc7122ec7ac424c24abadb8f4f3ebe004c6a9777dfaf548a686be",
-          "size": 6064
+          "sha256": "5793a0763d984c64a464b2ba03c9941ef281c4fb57d4e839c804e06e6d1222e2",
+          "size": 6638
         },
         "view.css": {
           "sha256": "df134b9b3fc1e41c87181923f44f9fd664f92e08f6b592c0c54c7ee9dda66f98",
           "size": 51691
         },
         "view.js": {
-          "sha256": "4271f764f26c8756ee8ce4510ba4ce3f66079f26065bb2b77d8e8b637719d269",
-          "size": 78781
+          "sha256": "70d67ca070ced4ed7f798fa3e9debdafbf1a6d0d284d46b12f2fb6d93a217972",
+          "size": 78811
         }
       },
       "manifest": {
         "id": "arc-raiders",
         "name": "RaiderFlare",
-        "version": "1.13.1",
+        "version": "1.13.2",
         "description": {
           "en": "An unofficial Edge for ARC Raiders on your Xeneon: in a raid, your health, shield, stamina, ammo and carry load, with the flashlight, map, inventory, push-to-talk and emote keys; between raids, the map conditions of your region with a reminder before your favorites, and the 24 ARC met on each map (how tough, how many, weak point, XP). Map conditions from Embark (MetaForge as a backup), ARC data from arctracker.io and RaidTheory's arcraiders-data. Not affiliated with Embark Studios.",
           "fr": "Un Edge non officiel pour ARC Raiders sur ton Xeneon : en raid, ta santé, ton bouclier, ton endurance, tes munitions et ton poids porté, avec les touches lampe, carte, inventaire, push-to-talk et emotes ; entre deux raids, les conditions des cartes de ta région avec un rappel avant tes favoris, et les 24 ARC de chaque carte (résistance, nombre, point faible, XP). Conditions des cartes par Embark (MetaForge en secours), données des ARC par arctracker.io et arcraiders-data de RaidTheory. Sans lien avec Embark Studios."
@@ -366,6 +366,15 @@
         "sdk": 1,
         "minHub": "0.14.0",
         "changelog": [
+          {
+            "version": "1.13.2",
+            "notes": [
+              {
+                "en": "In the Edge Island's dots and recent pop-ups, a reminder's condition icon is no longer cut: the new Ceasefire icon, wider than the others, lost both its sides, and the others touched the edge of the circle.",
+                "fr": "Dans les pastilles de l'Edge Island et les pop-ups récentes, l'icône de la condition d'un rappel n'est plus coupée : la nouvelle icône Ceasefire, plus large que les autres, perdait ses deux côtés, et les autres touchaient le bord du rond."
+              }
+            ]
+          },
           {
             "version": "1.13.1",
             "notes": [
@@ -469,7 +478,7 @@
         "style": "view.css",
         "icon": "icon.svg"
       },
-      "commit": "bbfbb243860b47d957f6557c32613ff716a9610d"
+      "commit": "ad918811528a5a3b7e1bc7db80158746637255cd"
     },
     {
       "id": "discord",
@@ -574,7 +583,7 @@
           }
         ]
       },
-      "commit": "bbfbb243860b47d957f6557c32613ff716a9610d"
+      "commit": "ad918811528a5a3b7e1bc7db80158746637255cd"
     },
     {
       "id": "edge-tint",
@@ -644,7 +653,7 @@
           }
         ]
       },
-      "commit": "bbfbb243860b47d957f6557c32613ff716a9610d"
+      "commit": "ad918811528a5a3b7e1bc7db80158746637255cd"
     },
     {
       "id": "edgeplay",
@@ -816,7 +825,7 @@
         "style": "view.css",
         "icon": "icon.svg"
       },
-      "commit": "bbfbb243860b47d957f6557c32613ff716a9610d"
+      "commit": "ad918811528a5a3b7e1bc7db80158746637255cd"
     },
     {
       "id": "flaresync",
@@ -990,7 +999,7 @@
         "style": "view.css",
         "icon": "icon.svg"
       },
-      "commit": "bbfbb243860b47d957f6557c32613ff716a9610d"
+      "commit": "ad918811528a5a3b7e1bc7db80158746637255cd"
     },
     {
       "id": "liquid-glass",
@@ -1060,7 +1069,7 @@
           }
         ]
       },
-      "commit": "bbfbb243860b47d957f6557c32613ff716a9610d"
+      "commit": "ad918811528a5a3b7e1bc7db80158746637255cd"
     },
     {
       "id": "notch",
@@ -1130,7 +1139,7 @@
           }
         ]
       },
-      "commit": "bbfbb243860b47d957f6557c32613ff716a9610d"
+      "commit": "ad918811528a5a3b7e1bc7db80158746637255cd"
     },
     {
       "id": "sound-aura",
@@ -1200,7 +1209,7 @@
           }
         ]
       },
-      "commit": "bbfbb243860b47d957f6557c32613ff716a9610d"
+      "commit": "ad918811528a5a3b7e1bc7db80158746637255cd"
     }
   ],
   "revoked": []
