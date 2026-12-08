@@ -53,7 +53,8 @@ var require_runtime = __commonJS({
 // modules/arc-raiders/hub.ts
 var hub_exports = {};
 __export(hub_exports, {
-  default: () => createArcRaidersModule
+  default: () => createArcRaidersModule,
+  squareSvg: () => squareSvg
 });
 module.exports = __toCommonJS(hub_exports);
 var import_node_fs = __toESM(require("node:fs"), 1);
@@ -339,6 +340,17 @@ function writeJson(file, value) {
   import_node_fs.default.writeFileSync(tmp, JSON.stringify(value));
   import_node_fs.default.renameSync(tmp, file);
 }
+function squareSvg(svg) {
+  const root = /<svg\b[^>]*>/i.exec(svg);
+  const vb = root && /\sviewBox\s*=\s*["']([^"']+)["']/i.exec(root[0]);
+  const n = vb?.[1].trim().split(/[\s,]+/).map(Number);
+  if (!root || !vb || n?.length !== 4 || !n.every(Number.isFinite) || n[2] <= 0 || n[3] <= 0) return svg;
+  const [x, y, w, h] = n;
+  const side = Math.max(w, h) / 0.72;
+  const box = [x - (side - w) / 2, y - (side - h) / 2, side, side].map((v) => +v.toFixed(3)).join(" ");
+  const tag = root[0].replace(vb[0], ` viewBox="${box}"`).replace(/\s(?:width|height)\s*=\s*["'][^"']*["']/gi, "");
+  return svg.slice(0, root.index) + tag + svg.slice(root.index + root[0].length);
+}
 function iconFile(url) {
   if (!url) return null;
   try {
@@ -514,7 +526,7 @@ function createArcRaidersModule() {
   function saveSettings() {
     writeJson(file("settings.json"), settings);
   }
-  async function serveIcon(name, res) {
+  async function serveIcon(name, res, square = false) {
     const url = icons.get(name);
     if (!url) return false;
     const type = name.endsWith(".svg") ? "image/svg+xml" : name.endsWith(".png") ? "image/png" : name.endsWith(".webp") ? "image/webp" : "image/jpeg";
@@ -531,7 +543,7 @@ function createArcRaidersModule() {
       import_node_fs.default.writeFileSync(local, body);
     }
     res.writeHead(200, { "Content-Type": type, "Cache-Control": "max-age=604800", "Content-Security-Policy": "default-src 'none'; style-src 'unsafe-inline'", "X-Content-Type-Options": "nosniff" });
-    res.end(body);
+    res.end(square && type === "image/svg+xml" ? squareSvg(body.toString("utf8")) : body);
     return true;
   }
   return {
@@ -648,9 +660,13 @@ function createArcRaidersModule() {
         res.end(body);
         return true;
       }
-      const m = /^\/icon\/([^/]+)$/.exec(subPath);
+      const m = /^\/icon\/(sq\/)?([^/]+)$/.exec(subPath);
       if (!m) return false;
-      return serveIcon(decodeURIComponent(m[1]), res);
+      return serveIcon(decodeURIComponent(m[2]), res, !!m[1]);
     }
   };
 }
+// Annotate the CommonJS export names for ESM import in node:
+0 && (module.exports = {
+  squareSvg
+});
