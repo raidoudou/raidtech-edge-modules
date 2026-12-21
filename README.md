@@ -12,8 +12,9 @@ Store reads: the files it installs, pinned and checked.
 | <img src="modules/arc-raiders/icon.svg" width="48" alt=""> | **[RaiderFlare](https://github.com/raidoudou/raiderflare)** | ARC Raiders | In a raid: health, shield, stamina, ammo, quick use keys, emote wheel, photo camera. Between raids: map conditions for your region by map or by hour, with a reminder before your favorites |
 | <img src="modules/flaresync/icon.svg" width="48" alt=""> | **[FlareSync](https://github.com/raidoudou/raiderflare#add-on-flaresync)** (add-on of RaiderFlare) | ArcTracker | Your ArcTracker account in a RaiderFlare tab: items still needed and where to find them, quests, projects, research, stash, recent raids |
 | <img src="modules/edgeplay/icon.svg" width="48" alt=""> | **[EdgeStart](https://github.com/raidoudou/edgestart)** | PC games | Your installed games from Steam, Epic, Battle.net, Riot, Ubisoft Connect, GOG, Rockstar, the EA app, Xbox and more, with their covers and playtime, Play in one tap and a timer while you play |
+| <img src="modules/cockpitswap/icon.svg" width="48" alt=""> | **[CockpitSwap](https://github.com/raidoudou/cockpitswap)** | Star Citizen | Hands the Xeneon over to Spooner Systems (the free Star Citizen dashboard you install yourself) and back: one tap starts it, a swipe from the dock's edge brings Raidtech Edge back |
 
-They are unofficial, not affiliated with Discord Inc., Embark Studios, ArcTracker or the game stores. Their files here:
+They are unofficial, not affiliated with Discord Inc., Embark Studios, ArcTracker, CitizenSpooner, Cloud Imperium Games or the game stores. Their files here:
 
 | Edge | Folder (Store id) |
 |---|---|
@@ -21,6 +22,7 @@ They are unofficial, not affiliated with Discord Inc., Embark Studios, ArcTracke
 | RaiderFlare | [`modules/arc-raiders`](modules/arc-raiders) |
 | FlareSync | [`modules/flaresync`](modules/flaresync) |
 | EdgeStart | [`modules/edgeplay`](modules/edgeplay) |
+| CockpitSwap | [`modules/cockpitswap`](modules/cockpitswap) |
 
 EdgeCord, RaiderFlare and EdgeStart kept the ids of their first names, so updates reach every install.
 
