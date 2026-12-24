@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "repo": "raidoudou/raidtech-edge-modules",
-  "generated": "2026-12-24T01:34:50.095Z",
+  "generated": "2026-12-24T01:48:43.591Z",
   "modules": [
     {
       "id": "arc-raiders",
@@ -478,39 +478,39 @@
         "style": "view.css",
         "icon": "icon.svg"
       },
-      "commit": "7582918e96641e4834e6219c7f6b5e5a4900c4cc"
+      "commit": "334fbebeeeb3e9422cbc9ef315ce8375f506d182"
     },
     {
       "id": "cockpitswap",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "verified": true,
       "path": "modules/cockpitswap",
       "files": {
         "hub.js": {
-          "sha256": "af06bc484cdac6c3eaedbd362c7c0cdb076c12d59f51fb59e164591c2ff2a648",
-          "size": 12862
+          "sha256": "c630f43922e4667cafabc2e788ee242d624ef5202c3ad09b9f9012ae3a9193e7",
+          "size": 12882
         },
         "icon.svg": {
-          "sha256": "262503541f4275e7ba7e2a33abf94bf13a6b063f6184e8e555e9ac0d1e69fbec",
-          "size": 478
+          "sha256": "c019853fc480bd7685e7c9bf444b0c3b36ceb36fc8d90af78b39793f39022d0a",
+          "size": 1846
         },
         "manifest.json": {
-          "sha256": "054a614b9c870eca1a83dded7811c0df349a1c378d6846f16b7fce1866d834b7",
-          "size": 1445
+          "sha256": "1d38b0cddb40c9c5b043d321f8d1bf35d68a1d2acddbc3e444fee4ef32591a0b",
+          "size": 1837
         },
         "view.css": {
-          "sha256": "fadd2244ac858926e3fd9a17d3f6d1722a71d65177061107f1d14b80ec836011",
-          "size": 1976
+          "sha256": "6550b00d1e59751bc37573648122f64912d4ee2978c56a2c54817fb01e767c1d",
+          "size": 1832
         },
         "view.js": {
-          "sha256": "5dadfa362afb0f5e872daab14ad26867a56e4721ee6e53f6e55bf41eedeaa97f",
-          "size": 6065
+          "sha256": "f4346646887a37d990e46fec70ff76ccbc43e3e8c41c1a0b8f20d59cfaeb49be",
+          "size": 9129
         }
       },
       "manifest": {
         "id": "cockpitswap",
         "name": "CockpitSwap",
-        "version": "1.0.0",
+        "version": "1.0.1",
         "description": {
           "en": "Hands your Xeneon over to Spooner Systems, the free Star Citizen cockpit dashboard, and back: one tap starts it and makes room for its window, a swipe from the dock's edge brings Raidtech Edge back. Works with the copy of Spooner Systems you installed (not included, not affiliated).",
           "fr": "Passe ton Xeneon à Spooner Systems, le tableau de bord de cockpit gratuit pour Star Citizen, et revient : un tap le lance et fait de la place à sa fenêtre, un glissé depuis le bord du dock ramène Raidtech Edge. Marche avec la copie de Spooner Systems que tu as installée (non incluse, sans lien avec ses auteurs)."
@@ -519,6 +519,15 @@
         "sdk": 1,
         "minHub": "0.16.31",
         "changelog": [
+          {
+            "version": "1.0.1",
+            "notes": [
+              {
+                "en": "A new logo, in the same style as the other Edges: a cockpit's MFD showing a ship, with the two arrows that swap its pages.",
+                "fr": "Un nouveau logo, dans le même style que les autres Edges : un MFD de cockpit qui affiche un vaisseau, avec les deux flèches qui changent de page."
+              }
+            ]
+          },
           {
             "version": "1.0.0",
             "notes": [
@@ -534,7 +543,7 @@
         "style": "view.css",
         "icon": "icon.svg"
       },
-      "commit": "7582918e96641e4834e6219c7f6b5e5a4900c4cc"
+      "commit": "334fbebeeeb3e9422cbc9ef315ce8375f506d182"
     },
     {
       "id": "discord",
@@ -752,7 +761,7 @@
           }
         ]
       },
-      "commit": "7582918e96641e4834e6219c7f6b5e5a4900c4cc"
+      "commit": "334fbebeeeb3e9422cbc9ef315ce8375f506d182"
     },
     {
       "id": "edge-tint",
@@ -822,7 +831,7 @@
           }
         ]
       },
-      "commit": "7582918e96641e4834e6219c7f6b5e5a4900c4cc"
+      "commit": "334fbebeeeb3e9422cbc9ef315ce8375f506d182"
     },
     {
       "id": "edgeplay",
@@ -994,7 +1003,7 @@
         "style": "view.css",
         "icon": "icon.svg"
       },
-      "commit": "7582918e96641e4834e6219c7f6b5e5a4900c4cc"
+      "commit": "334fbebeeeb3e9422cbc9ef315ce8375f506d182"
     },
     {
       "id": "flaresync",
@@ -1168,7 +1177,7 @@
         "style": "view.css",
         "icon": "icon.svg"
       },
-      "commit": "7582918e96641e4834e6219c7f6b5e5a4900c4cc"
+      "commit": "334fbebeeeb3e9422cbc9ef315ce8375f506d182"
     },
     {
       "id": "liquid-glass",
@@ -1238,7 +1247,7 @@
           }
         ]
       },
-      "commit": "7582918e96641e4834e6219c7f6b5e5a4900c4cc"
+      "commit": "334fbebeeeb3e9422cbc9ef315ce8375f506d182"
     },
     {
       "id": "notch",
@@ -1308,7 +1317,7 @@
           }
         ]
       },
-      "commit": "7582918e96641e4834e6219c7f6b5e5a4900c4cc"
+      "commit": "334fbebeeeb3e9422cbc9ef315ce8375f506d182"
     },
     {
       "id": "sound-aura",
@@ -1378,7 +1387,7 @@
           }
         ]
       },
-      "commit": "7582918e96641e4834e6219c7f6b5e5a4900c4cc"
+      "commit": "334fbebeeeb3e9422cbc9ef315ce8375f506d182"
     }
   ],
   "revoked": []
