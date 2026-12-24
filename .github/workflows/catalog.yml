@@ -1,6 +1,7 @@
 name: Catalog
 
-# Pull requests: every module is checked. main: catalog.json is rebuilt with the files pinned to the pushed commit.
+# Pull requests: every module is checked, with a token that can only read.
+# main: catalog.json is rebuilt with the files pinned to the pushed commit; only this job can write.
 on:
   pull_request:
   push:
@@ -9,10 +10,11 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: write
+  contents: read
 
 jobs:
-  catalog:
+  check:
+    if: github.event_name == 'pull_request'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v5
@@ -20,10 +22,19 @@ jobs:
         with:
           node-version: 24
       - name: Check the modules
-        if: github.event_name == 'pull_request'
         run: node tools/catalog.mjs --check
+
+  catalog:
+    if: github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
       - name: Write catalog.json
-        if: github.event_name != 'pull_request'
         run: |
           node tools/catalog.mjs
           if [ -z "$(git status --porcelain -- catalog.json)" ]; then exit 0; fi

@@ -30,7 +30,8 @@ They are unofficial, not affiliated with Discord Inc., Embark Studios, ArcTracke
 | EdgeFin | [`modules/jellyfin`](modules/jellyfin) |
 | MPV Shim | [`modules/jellyfin-mpv`](modules/jellyfin-mpv) |
 
-EdgeCord, RaiderFlare and EdgeStart kept the ids of their first names, so updates reach every install.
+EdgeCord, RaiderFlare and EdgeStart kept the ids of their first names, so updates reach every install. DiverLink,
+EdgeFin and MPV Shim have the id of what they work with: Helldivers 2, Jellyfin and Jellyfin MPV Shim.
 
 ## Styles
 
