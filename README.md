@@ -29,7 +29,7 @@ EdgeCord, RaiderFlare and EdgeStart kept the ids of their first names, so update
 ## Styles
 
 Styles for the Edge Islands, in the Store's **Styles** tab under the **Edge Island** filter (Raidtech Edge Hub
-0.16.24+ for the versions below): install one, then tap **Wear**. A style is only a stylesheet: nothing in it runs on
+0.16.24+ for the versions below): install one, then tap **Activate**. A style is only a stylesheet: nothing in it runs on
 your PC. One **shape**, one **material** and one **effect** can be worn at once, and any three go together.
 
 | | Style | Kind | What it does | Folder |
