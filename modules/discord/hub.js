@@ -128,21 +128,26 @@ var DiscordIpc = class _DiscordIpc extends import_node_events.EventEmitter {
   pending = /* @__PURE__ */ new Map();
   closed = false;
   socket;
-  constructor(socket) {
+  /** Number of the pipe we are on: tells which Discord (stable, PTB, Canary) answered. */
+  pipe;
+  constructor(socket, pipe) {
     super();
     this.socket = socket;
+    this.pipe = pipe;
   }
   /** Finds a running Discord client (pipes 0..9), performs the handshake and waits for READY. */
   static async connect(clientId, timeoutMs = 5e3) {
     let socket;
+    let pipe = 0;
     for (let i = 0; i < 10 && !socket; i++) {
       try {
         socket = await openSocket(pipePath(i));
+        pipe = i;
       } catch {
       }
     }
     if (!socket) throw new RpcError(-1, "Discord is not running");
-    const ipc = new _DiscordIpc(socket);
+    const ipc = new _DiscordIpc(socket, pipe);
     return ipc.handshake(clientId, timeoutMs);
   }
   handshake(clientId, timeoutMs) {
@@ -260,6 +265,8 @@ var DiscordKeyboard = class {
   child;
   seq = 0;
   pending = /* @__PURE__ */ new Map();
+  /** Pipe EdgeCord is connected to: its owner is the Discord to act on, when several are installed or running. */
+  pipe = 0;
   /** Pastes `text` + Enter into Discord, then gives the focus back to the app the user was in. */
   send(text, timeoutMs = 1e4) {
     return this.run({ text }, timeoutMs);
@@ -271,6 +278,10 @@ var DiscordKeyboard = class {
   /** Brings the Discord window to the front. */
   focus(timeoutMs = 5e3) {
     return this.run({ focus: true }, timeoutMs);
+  }
+  /** Opens a discord:// link in the Discord we are connected to (Windows may give those links to another one). */
+  open(url, timeoutMs = 5e3) {
+    return this.run({ open: url }, timeoutMs);
   }
   /** Declines Discord's incoming call (Esc in its window), then gives the focus back. */
   decline(timeoutMs = 6e3) {
@@ -286,7 +297,7 @@ var DiscordKeyboard = class {
         reject(new Error((0, import_i18n.tr)("Discord did not answer in time", "Discord n'a pas r\xE9pondu \xE0 temps")));
       }, timeoutMs);
       this.pending.set(id, { resolve, reject, timer });
-      child.stdin.write(JSON.stringify({ id, ...cmd }) + "\n");
+      child.stdin.write(JSON.stringify({ id, pipe: this.pipe, ...cmd }) + "\n");
     });
   }
   close() {
@@ -1173,6 +1184,7 @@ function createDiscordModule() {
     connecting = true;
     try {
       const conn = await DiscordIpc.connect(cfg.clientId);
+      keyboard.pipe = conn.pipe;
       if (stopped || config !== cfg) {
         conn.close();
         return;
@@ -1937,8 +1949,13 @@ function createDiscordModule() {
     if (starting) keyboard.focus().catch((err) => ctx.log.warn(`cannot show Discord: ${err.message}`));
     return null;
   }
-  function openDiscordLink(url) {
+  async function openDiscordLink(url) {
     if (!/^discord:\/\/-\/channels\/\d{15,25}\/\d{15,25}$/.test(url)) throw new import_module.ModuleError((0, import_i18n3.tr)("invalid link", "lien invalide"));
+    try {
+      return await keyboard.open(url);
+    } catch (err) {
+      ctx.log.warn(`cannot open the link in the connected Discord, left to Windows: ${err.message}`);
+    }
     (0, import_node_child_process2.spawn)("rundll32.exe", ["url.dll,FileProtocolHandler", url], { detached: true, stdio: "ignore" }).unref();
   }
   async function listSounds() {
@@ -1981,7 +1998,7 @@ function createDiscordModule() {
       if (!/text channel/i.test(err.message)) throw err;
       const ch = await conn.request("GET_CHANNEL", { channel_id: id }, { timeoutMs: 1e4 });
       if (!isSnowflake(ch?.guild_id)) throw err;
-      openDiscordLink(`discord://-/channels/${ch.guild_id}/${id}`);
+      await openDiscordLink(`discord://-/channels/${ch.guild_id}/${id}`);
       await new Promise((r) => setTimeout(r, 900));
     }
   }
