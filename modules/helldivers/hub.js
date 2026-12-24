@@ -528,6 +528,7 @@ function createDiverLinkModule() {
   let timer;
   let busy;
   let offLang;
+  let stopped = true;
   const file = (name) => import_node_path.default.join(ctx.dir, name);
   const readJson = (f) => {
     try {
@@ -636,11 +637,13 @@ function createDiverLinkModule() {
   function tick(full = false) {
     if (busy) return busy;
     clearTimeout(timer);
+    if (stopped) return Promise.resolve();
     busy = fetchWar(full).catch((e) => {
       error = e.message;
-      ctx.log.warn(e.message);
+      if (!stopped) ctx.log.warn(e.message);
     }).finally(() => {
       busy = void 0;
+      if (stopped) return;
       push();
       schedule(error ? RETRY_MS : STATUS_MS);
     });
@@ -648,12 +651,13 @@ function createDiverLinkModule() {
   }
   function schedule(ms) {
     clearTimeout(timer);
-    if (ctx.clientCount() > 0) timer = setTimeout(() => void tick(), ms);
+    if (!stopped && ctx.clientCount() > 0) timer = setTimeout(() => void tick(), ms);
   }
   return {
-    info: { id: HD_ID, name: "DiverLink", version: "1.0.0" },
+    info: { id: HD_ID, name: "DiverLink", version: "1.0.1" },
     start(context) {
       ctx = context;
+      stopped = false;
       const saved = readJson(file("settings.json"));
       if (saved) {
         for (const k of Object.keys(DEFAULTS)) if (typeof saved[k] === "boolean") settings[k] = saved[k];
@@ -676,10 +680,12 @@ function createDiverLinkModule() {
       if (ctx.clientCount() > 0) void tick();
     },
     stop() {
+      stopped = true;
       clearTimeout(timer);
       offLang?.();
     },
     onClientsChanged(count) {
+      if (stopped) return;
       if (count <= 0) clearTimeout(timer);
       else if (!busy && (!cache || Date.now() - cache.fetchedAt > STATUS_MS)) void tick();
       else if (!busy) schedule(Math.max(1e3, STATUS_MS - (Date.now() - (cache?.fetchedAt ?? 0))));
