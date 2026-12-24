@@ -14,8 +14,10 @@ Store reads: the files it installs, pinned and checked.
 | <img src="modules/edgeplay/icon.svg" width="48" alt=""> | **[EdgeStart](https://github.com/raidoudou/edgestart)** | PC games | Your installed games from Steam, Epic, Battle.net, Riot, Ubisoft Connect, GOG, Rockstar, the EA app, Xbox and more, with their covers and playtime, Play in one tap and a timer while you play |
 | <img src="modules/cockpitswap/icon.svg" width="48" alt=""> | **[CockpitSwap](https://github.com/raidoudou/cockpitswap)** | Star Citizen | Hands the Xeneon over to Spooner Systems (the free Star Citizen dashboard you install yourself) and back: one tap starts it, a swipe from the dock's edge brings Raidtech Edge back |
 | <img src="modules/helldivers/icon.svg" width="48" alt=""> | **[DiverLink](https://github.com/raidoudou/diverlink)** | Helldivers 2 | The Galactic War at a glance: the Major Order and its objectives, the planets fought over with their progress, the dispatches from Super Earth |
+| <img src="modules/jellyfin/icon.svg" width="48" alt=""> | **[EdgeFin](https://github.com/raidoudou/edgefin)** | Jellyfin | Your Jellyfin library on the Xeneon: play a film or an episode there or on another screen, with the remote, tracks and skip buttons |
+| <img src="modules/jellyfin-mpv/icon.svg" width="48" alt=""> | **[MPV Shim](https://github.com/raidoudou/edgefin#add-on-mpv-shim)** (add-on of EdgeFin) | Jellyfin MPV Shim | Starts and drives Jellyfin MPV Shim on the PC: a remote pad, and speed, delays and chapters with a direct link to mpv |
 
-They are unofficial, not affiliated with Discord Inc., Embark Studios, ArcTracker, CitizenSpooner, Cloud Imperium Games, Arrowhead Game Studios, Sony Interactive Entertainment or the game stores. Their files here:
+They are unofficial, not affiliated with Discord Inc., Embark Studios, ArcTracker, CitizenSpooner, Cloud Imperium Games, Arrowhead Game Studios, Sony Interactive Entertainment, the Jellyfin project, mpv or the game stores. Their files here:
 
 | Edge | Folder (Store id) |
 |---|---|
@@ -25,6 +27,8 @@ They are unofficial, not affiliated with Discord Inc., Embark Studios, ArcTracke
 | EdgeStart | [`modules/edgeplay`](modules/edgeplay) |
 | CockpitSwap | [`modules/cockpitswap`](modules/cockpitswap) |
 | DiverLink | [`modules/helldivers`](modules/helldivers) |
+| EdgeFin | [`modules/jellyfin`](modules/jellyfin) |
+| MPV Shim | [`modules/jellyfin-mpv`](modules/jellyfin-mpv) |
 
 EdgeCord, RaiderFlare and EdgeStart kept the ids of their first names, so updates reach every install.
 
