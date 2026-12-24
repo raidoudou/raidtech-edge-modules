@@ -1,7 +1,7 @@
 # AppSwap
 
 Any window of the PC, full screen on the XENEON EDGE, and back exactly where it was: tap it in the list, or drag it
-there with the mouse; a swipe from the dock's edge brings Raidtech Edge back. Needs Raidtech Edge Hub 0.16.33 or newer,
+there with the mouse; a swipe from the dock's edge brings Raidtech Edge back. Needs Raidtech Edge Hub 0.16.34 or newer,
 with the hub's own window on the Xeneon (not inside iCUE).
 
 Its page, with screenshots, the demo and the changelog: **[raidoudou/appswap](https://github.com/raidoudou/appswap)**.
