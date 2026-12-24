@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "repo": "raidoudou/raidtech-edge-modules",
-  "generated": "2026-12-24T01:01:11.176Z",
+  "generated": "2026-12-24T01:08:18.899Z",
   "modules": [
     {
       "id": "arc-raiders",
@@ -478,7 +478,7 @@
         "style": "view.css",
         "icon": "icon.svg"
       },
-      "commit": "31c57a60a565508a78aa8a8428ff9efc14e0d9de"
+      "commit": "31bd89dffa97d19d82b1c8c9ac9f92a996e6a3ce"
     },
     {
       "id": "cockpitswap",
@@ -534,43 +534,43 @@
         "style": "view.css",
         "icon": "icon.svg"
       },
-      "commit": "31c57a60a565508a78aa8a8428ff9efc14e0d9de"
+      "commit": "31bd89dffa97d19d82b1c8c9ac9f92a996e6a3ce"
     },
     {
       "id": "discord",
-      "version": "1.5.1",
+      "version": "1.6.0",
       "verified": true,
       "path": "modules/discord",
       "files": {
         "hub.js": {
-          "sha256": "815acc9753b78753733b9682c7447b423fb7f72f84841408c2968d1591dc7eab",
-          "size": 95131
+          "sha256": "6600a426ff5c167d8c13f190b1fde89f12b3ff62c7ddef4c0e29a5cd3a5f534c",
+          "size": 95863
         },
         "icon.svg": {
           "sha256": "dcc359bb85ef97efda433eecdd1845f61fef82668cdd4b677256733a11e0faf1",
           "size": 1268
         },
         "keys.ps1": {
-          "sha256": "fddc11a94bb77fd42517c42b2b8ff571880821d4e49e92116c556cb6d2506507",
-          "size": 10383
+          "sha256": "fd12eb07a6ae2a5d0fb6d279e55a5fb0be50c8324372b1e066b7cf37f5e88de8",
+          "size": 12469
         },
         "manifest.json": {
-          "sha256": "277da78673d531e847af0ebc6fe651360bc65aedcf599fa6f47568db69d72d84",
-          "size": 9116
+          "sha256": "aa3eea323baf6248396b3ebd774fccab2d7b46190c6ae8cb56ae18b88e665c07",
+          "size": 10224
         },
         "view.css": {
-          "sha256": "0c0acca6b4842cb94d90d9408acbce7084f2f1f4bdc301cd4ab7da126a7b7d37",
-          "size": 60563
+          "sha256": "a9422b3ecd74bb7a8bfafa2ac8a9d0624ce32c7ade24df576fd92ff9cecca9e7",
+          "size": 60738
         },
         "view.js": {
-          "sha256": "74868ff43ceb5a335ef0b4f92cec6dd0679ad655e5a1181a1843aaf3ab922b7a",
-          "size": 82873
+          "sha256": "dbc6d53fb0ab555b4b11f43a55bedf9d711858a807eb8df6262b7be9de4b15fd",
+          "size": 83409
         }
       },
       "manifest": {
         "id": "discord",
         "name": "EdgeCord",
-        "version": "1.5.1",
+        "version": "1.6.0",
         "description": {
           "en": "An unofficial companion for Discord on your Xeneon: your voice channel, chat, DMs, soundboard and notifications by touch, with the Edge Island. Not affiliated with Discord.",
           "fr": "Un compagnon non officiel pour Discord sur ton Xeneon : ton salon vocal, le chat, les MP, la soundboard et les notifications au doigt, avec l'Edge Island. Sans lien avec Discord."
@@ -583,6 +583,23 @@
         "style": "view.css",
         "icon": "icon.svg",
         "changelog": [
+          {
+            "version": "1.6.0",
+            "notes": [
+              {
+                "en": "Hide the chat with the key in its corner: the call takes the whole width, and the chat stays one tap away in its tab. The key comes back at the end of the header.",
+                "fr": "Cache le chat avec la touche dans son coin : l'appel prend toute la largeur, et le chat reste à un toucher dans son onglet. La touche pour le remettre est au bout de l'en-tête."
+              },
+              {
+                "en": "The streams key opens the Discord EdgeCord is connected to, no longer Discord Canary or PTB when Windows gives them Discord's links.",
+                "fr": "La touche des streams ouvre le Discord auquel EdgeCord est connecté, et plus Discord Canary ou PTB quand Windows leur confie les liens de Discord."
+              },
+              {
+                "en": "With several Discord apps open, messages, camera and declined calls also go to the one EdgeCord is connected to.",
+                "fr": "Avec plusieurs Discord ouverts, les messages, la caméra et les appels refusés passent aussi par celui auquel EdgeCord est connecté."
+              }
+            ]
+          },
           {
             "version": "1.5.1",
             "notes": [
@@ -726,7 +743,7 @@
           }
         ]
       },
-      "commit": "31c57a60a565508a78aa8a8428ff9efc14e0d9de"
+      "commit": "31bd89dffa97d19d82b1c8c9ac9f92a996e6a3ce"
     },
     {
       "id": "edge-tint",
@@ -796,7 +813,7 @@
           }
         ]
       },
-      "commit": "31c57a60a565508a78aa8a8428ff9efc14e0d9de"
+      "commit": "31bd89dffa97d19d82b1c8c9ac9f92a996e6a3ce"
     },
     {
       "id": "edgeplay",
@@ -968,7 +985,7 @@
         "style": "view.css",
         "icon": "icon.svg"
       },
-      "commit": "31c57a60a565508a78aa8a8428ff9efc14e0d9de"
+      "commit": "31bd89dffa97d19d82b1c8c9ac9f92a996e6a3ce"
     },
     {
       "id": "flaresync",
@@ -1142,7 +1159,7 @@
         "style": "view.css",
         "icon": "icon.svg"
       },
-      "commit": "31c57a60a565508a78aa8a8428ff9efc14e0d9de"
+      "commit": "31bd89dffa97d19d82b1c8c9ac9f92a996e6a3ce"
     },
     {
       "id": "liquid-glass",
@@ -1212,7 +1229,7 @@
           }
         ]
       },
-      "commit": "31c57a60a565508a78aa8a8428ff9efc14e0d9de"
+      "commit": "31bd89dffa97d19d82b1c8c9ac9f92a996e6a3ce"
     },
     {
       "id": "notch",
@@ -1282,7 +1299,7 @@
           }
         ]
       },
-      "commit": "31c57a60a565508a78aa8a8428ff9efc14e0d9de"
+      "commit": "31bd89dffa97d19d82b1c8c9ac9f92a996e6a3ce"
     },
     {
       "id": "sound-aura",
@@ -1352,7 +1369,7 @@
           }
         ]
       },
-      "commit": "31c57a60a565508a78aa8a8428ff9efc14e0d9de"
+      "commit": "31bd89dffa97d19d82b1c8c9ac9f92a996e6a3ce"
     }
   ],
   "revoked": []
