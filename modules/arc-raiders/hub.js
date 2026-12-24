@@ -409,6 +409,7 @@ function createArcRaidersModule() {
   let error = null;
   let timer;
   let inflight;
+  let stopped = true;
   let offLang;
   let game;
   const untranslated = /* @__PURE__ */ new Set();
@@ -487,6 +488,7 @@ function createArcRaidersModule() {
   }
   function fetchSchedule() {
     if (inflight) return inflight;
+    if (stopped) return Promise.resolve();
     const region = settings.region;
     inflight = (async () => {
       try {
@@ -506,9 +508,11 @@ function createArcRaidersModule() {
         ctx.log.warn("schedule download failed:", error);
       } finally {
         inflight = void 0;
-        if (region !== settings.region) void fetchSchedule();
-        else schedule();
-        push();
+        if (!stopped) {
+          if (region !== settings.region) void fetchSchedule();
+          else schedule();
+          push();
+        }
       }
     })();
     return inflight;
@@ -547,9 +551,10 @@ function createArcRaidersModule() {
     return true;
   }
   return {
-    info: { id: ARC_ID, name: "RaiderFlare", version: "1.11.0" },
+    info: { id: ARC_ID, name: "RaiderFlare", version: "1.13.4" },
     start(context) {
       ctx = context;
+      stopped = false;
       const saved = readJson(file("settings.json"));
       if (saved) {
         if (isRegion(saved.region)) settings.region = saved.region;
@@ -579,6 +584,7 @@ function createArcRaidersModule() {
       game.start();
     },
     stop() {
+      stopped = true;
       clearTimeout(timer);
       offLang?.();
       game?.stop();
