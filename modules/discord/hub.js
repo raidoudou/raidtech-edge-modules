@@ -29,23 +29,23 @@ var __toESM = (mod, isNodeMode, target) => (target = mod != null ? __create(__ge
 ));
 var __toCommonJS = (mod) => __copyProps(__defProp({}, "__esModule", { value: true }), mod);
 
-// hub-lib:c:\users\raid\appdata\local\temp\claude\s\620520963941\scratchpad\rel-0.16.10\apps\hub\src\module.ts
+// hub-lib:x:\dev\raidtech edge\.claude\worktrees\edgecord\apps\hub\src\module.ts
 var require_module = __commonJS({
-  "hub-lib:c:\\users\\raid\\appdata\\local\\temp\\claude\\s\\620520963941\\scratchpad\\rel-0.16.10\\apps\\hub\\src\\module.ts"(exports2, module2) {
+  "hub-lib:x:\\dev\\raidtech edge\\.claude\\worktrees\\edgecord\\apps\\hub\\src\\module.ts"(exports2, module2) {
     module2.exports = globalThis.RaidtechEdgeHub.module;
   }
 });
 
-// hub-lib:c:\users\raid\appdata\local\temp\claude\s\620520963941\scratchpad\rel-0.16.10\apps\hub\src\i18n.ts
+// hub-lib:x:\dev\raidtech edge\.claude\worktrees\edgecord\apps\hub\src\i18n.ts
 var require_i18n = __commonJS({
-  "hub-lib:c:\\users\\raid\\appdata\\local\\temp\\claude\\s\\620520963941\\scratchpad\\rel-0.16.10\\apps\\hub\\src\\i18n.ts"(exports2, module2) {
+  "hub-lib:x:\\dev\\raidtech edge\\.claude\\worktrees\\edgecord\\apps\\hub\\src\\i18n.ts"(exports2, module2) {
     module2.exports = globalThis.RaidtechEdgeHub.i18n;
   }
 });
 
-// hub-lib:c:\users\raid\appdata\local\temp\claude\s\620520963941\scratchpad\rel-0.16.10\apps\hub\src\runtime.ts
+// hub-lib:x:\dev\raidtech edge\.claude\worktrees\edgecord\apps\hub\src\runtime.ts
 var require_runtime = __commonJS({
-  "hub-lib:c:\\users\\raid\\appdata\\local\\temp\\claude\\s\\620520963941\\scratchpad\\rel-0.16.10\\apps\\hub\\src\\runtime.ts"(exports2, module2) {
+  "hub-lib:x:\\dev\\raidtech edge\\.claude\\worktrees\\edgecord\\apps\\hub\\src\\runtime.ts"(exports2, module2) {
     module2.exports = { ...globalThis.RaidtechEdgeHub.runtime, resourcePath: (name) => require("node:path").join(__dirname, name) };
   }
 });
@@ -60,7 +60,7 @@ module.exports = __toCommonJS(hub_exports);
 // apps/hub/src/modules/discord/index.ts
 var import_node_child_process2 = require("node:child_process");
 var import_node_fs = __toESM(require("node:fs"), 1);
-var import_promises = __toESM(require("node:fs/promises"), 1);
+var import_promises2 = __toESM(require("node:fs/promises"), 1);
 var import_node_path2 = __toESM(require("node:path"), 1);
 
 // packages/protocol/src/index.ts
@@ -310,7 +310,12 @@ var DiscordKeyboard = class {
       }
       this.pending.clear();
     };
-    child.on("error", (err) => failAll(err));
+    child.on("error", (err) => {
+      if (this.child === child) this.child = void 0;
+      failAll(err);
+    });
+    child.stdin.on("error", () => {
+    });
     child.on("exit", () => {
       if (this.child === child) this.child = void 0;
       failAll(new Error((0, import_i18n.tr)("keyboard helper stopped", "assistant clavier arr\xEAt\xE9")));
@@ -333,13 +338,46 @@ var DiscordKeyboard = class {
   }
 };
 function friendly(error = "") {
+  if (/draft/i.test(error)) return (0, import_i18n.tr)("Your unfinished message in Discord could not be put back: it is in the clipboard, paste it (Ctrl+V)", "Ton message en cours dans Discord n'a pas pu \xEAtre remis : il est dans le presse-papiers, colle-le (Ctrl+V)");
   if (/not found/i.test(error)) return (0, import_i18n.tr)("Discord window not found: open Discord on the PC", "Fen\xEAtre Discord introuvable : ouvre Discord sur le PC");
   if (/front|focus/i.test(error)) return (0, import_i18n.tr)("Cannot bring Discord to the front (game running as administrator?)", "Impossible de passer Discord au premier plan (jeu en administrateur ?)");
   return error || (0, import_i18n.tr)("cannot send", "envoi impossible");
 }
 
-// apps/hub/src/modules/discord/state.ts
+// apps/hub/src/modules/discord/files.ts
 var import_node_crypto2 = require("node:crypto");
+var import_promises = __toESM(require("node:fs/promises"), 1);
+async function writeWhole(file, text) {
+  const tmp = `${file}.${(0, import_node_crypto2.randomUUID)().slice(0, 8)}.tmp`;
+  try {
+    await import_promises.default.writeFile(tmp, text, "utf8");
+    await import_promises.default.rename(tmp, file);
+  } catch (err) {
+    await import_promises.default.rm(tmp, { force: true }).catch(() => {
+    });
+    throw err;
+  }
+}
+function createSaver(file, text, onError) {
+  let last = Promise.resolve();
+  let waiting = false;
+  return () => {
+    if (waiting) return last;
+    waiting = true;
+    last = last.then(async () => {
+      waiting = false;
+      try {
+        await writeWhole(file, text());
+      } catch (err) {
+        onError(err);
+      }
+    });
+    return last;
+  };
+}
+
+// apps/hub/src/modules/discord/state.ts
+var import_node_crypto3 = require("node:crypto");
 var import_i18n2 = __toESM(require_i18n(), 1);
 var CORE_SCOPES = ["rpc", "rpc.voice.read", "rpc.voice.write", "messages.read"];
 var SCOPES = [
@@ -504,7 +542,7 @@ var MediaRegistry = class {
       return void 0;
     }
     if (parsed.protocol !== "https:" || !MEDIA_HOST_RE.test(parsed.hostname)) return void 0;
-    const key = (0, import_node_crypto2.createHash)("sha1").update(url).digest("hex").slice(0, 24);
+    const key = (0, import_node_crypto3.createHash)("sha1").update(url).digest("hex").slice(0, 24);
     if (!this.urls.has(key)) {
       if (this.urls.size >= this.max) this.urls.delete(this.urls.keys().next().value);
       this.urls.set(key, url);
@@ -518,7 +556,7 @@ var MediaRegistry = class {
 function emojiPath(id) {
   return isSnowflake(id) ? `/m/${DISCORD_ID}/emojis/${id}.png` : void 0;
 }
-var TOKEN_RE = /<@!?(\d+)>|<@&\d+>|<#\d+>|<(a?):(\w+):(\d+)>|<t:(\d+)(?::\w)?>|<?(https?:\/\/[^\s<>]*[^\s<>.,;:!?)\]'"])>?/g;
+var TOKEN_RE = /<@!?(\d+)>|<@&\d+>|<#\d+>|<(a?):(\w+):(\d+)>|<t:(\d+)(?::\w)?>|<?(https?:\/\/(?:(?!\|\|)[^\s<>])*[^\s<>.,;:!?)\]'"|*~])>?/g;
 function parseParts(content, mentions = []) {
   const names = new Map(mentions.map((u) => [u.id, displayName(u)]));
   const parts = [];
@@ -538,12 +576,15 @@ function parseParts(content, mentions = []) {
     else if (whole.startsWith("<#")) parts.push({ t: "mention", v: (0, import_i18n2.tr)("#channel", "#salon") });
     else if (emojiId && emojiName) parts.push({ t: "emoji", name: emojiName, src: emojiPath(emojiId) });
     else if (unix)
-      text(new Date(Number(unix) * 1e3).toLocaleString("fr-FR", { day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit" }));
+      text(new Date(Number(unix) * 1e3).toLocaleString((0, import_i18n2.getLang)() === "fr" ? "fr-FR" : "en-GB", { day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit" }));
     else if (url) parts.push({ t: "link", v: url });
     else text(whole);
   }
   text(content.slice(at));
   return parts;
+}
+function maskSpoilers(text) {
+  return text.replace(/\|\|([\s\S]+?)\|\|/g, "\u2592\u2592\u2592\u2592");
 }
 function partsToText(parts) {
   return parts.map((p) => p.t === "emoji" ? `:${p.name}:` : p.v).join("");
@@ -581,7 +622,7 @@ function toMessage(m, media = new MediaRegistry(), findReply = () => void 0, sel
     const kind = attachmentKind(a);
     if (a.url) links.add(a.url);
     return {
-      name: a.filename ?? "fichier",
+      name: a.filename ?? (0, import_i18n2.tr)("file", "fichier"),
       size: a.size ?? 0,
       kind,
       url: a.url,
@@ -626,7 +667,7 @@ function toMessage(m, media = new MediaRegistry(), findReply = () => void 0, sel
       attachments,
       embeds,
       reactions,
-      reply: ref ? { author: ref.author, text: clip(ref.content || (ref.attachments.length ? (0, import_i18n2.tr)("\u{1F4CE} attachment", "\u{1F4CE} pi\xE8ce jointe") : ""), 120) ?? "" } : void 0,
+      reply: ref ? { author: ref.author, text: clip(maskSpoilers(ref.content) || (ref.attachments.length ? (0, import_i18n2.tr)("\u{1F4CE} attachment", "\u{1F4CE} pi\xE8ce jointe") : ""), 120) ?? "" } : void 0,
       timestamp: Number.isFinite(ts) ? ts : Date.now(),
       edited: !!m.edited_timestamp,
       bot: !!author.bot,
@@ -733,7 +774,7 @@ function dmPeer(messages, selfId) {
   return void 0;
 }
 function messagePreview(m) {
-  return clip(m.content.replace(/\s+/g, " ").trim() || (m.attachments.length ? (0, import_i18n2.tr)("\u{1F4CE} attachment", "\u{1F4CE} pi\xE8ce jointe") : m.embeds.length ? (0, import_i18n2.tr)("\u{1F517} link", "\u{1F517} lien") : ""), 200) ?? "";
+  return clip(maskSpoilers(m.content).replace(/\s+/g, " ").trim() || (m.attachments.length ? (0, import_i18n2.tr)("\u{1F4CE} attachment", "\u{1F4CE} pi\xE8ce jointe") : m.embeds.length ? (0, import_i18n2.tr)("\u{1F517} link", "\u{1F517} lien") : ""), 200) ?? "";
 }
 function parsePlace(v, allowDirect = false) {
   const p = v ?? {};
@@ -815,7 +856,7 @@ function toNotification(raw, media, now = Date.now()) {
     kind,
     channelId,
     title: clip(typeof v.title === "string" ? v.title : author ? displayName(author) : "Discord", 80) ?? "Discord",
-    body: clip(typeof v.body === "string" ? v.body : "", 200) ?? "",
+    body: clip(typeof v.body === "string" ? maskSpoilers(v.body) : "", 200) ?? "",
     icon,
     timestamp: Number.isFinite(ts) ? ts : now,
     direct
@@ -832,6 +873,7 @@ var RETRY_MS = 5e3;
 var REJECTED_RETRY_MS = 6e4;
 var REFRESH_MARGIN_MS = 24 * 36e5;
 var AUTHORIZE_TIMEOUT_MS = 5 * 6e4;
+var INVALID_TOKEN = 4009;
 var MAX_MESSAGES = 100;
 var PREVIEW_USERS = 6;
 var TOKEN_URL = "https://discord.com/api/oauth2/token";
@@ -857,6 +899,13 @@ function membersOf(ch, old, selfId) {
 var DM_CALLS_MAX = 15;
 var MAX_NOTIFICATIONS = 50;
 var RING_MS = 45e3;
+var OAuthError = class extends Error {
+  error;
+  constructor(error, message) {
+    super(message);
+    this.error = error;
+  }
+};
 var devices = (list) => list?.filter((d) => typeof d.id === "string" && typeof d.name === "string").map((d) => ({ id: d.id, name: d.name }));
 function createDiscordModule() {
   let ctx;
@@ -869,6 +918,7 @@ function createDiscordModule() {
   let tokens;
   let ipc;
   let connecting = false;
+  let setupFailures = 0;
   let stopped = false;
   let retryTimer;
   let reloadTimer;
@@ -902,6 +952,8 @@ function createDiscordModule() {
   let channelSeq = 0;
   const voiceStates = /* @__PURE__ */ new Map();
   const speaking = /* @__PURE__ */ new Set();
+  let writePlaces = async () => {
+  };
   let places = { favorites: [], recents: [], chat: null, pinnedGuilds: [], recentGuilds: [], dms: [] };
   let chat = null;
   let chatSubscribed;
@@ -957,6 +1009,8 @@ function createDiscordModule() {
     });
   }
   function resetVoice() {
+    clearTimeout(ringTimer);
+    state = { ...state, ringing: null, video: false, screenshare: false };
     channel = null;
     subscribedChannel = void 0;
     voiceStates.clear();
@@ -971,7 +1025,7 @@ function createDiscordModule() {
   async function loadConfig() {
     let text = "";
     try {
-      text = await import_promises.default.readFile(configPath, "utf8");
+      text = await import_promises2.default.readFile(configPath, "utf8");
     } catch {
     }
     if (text === configRaw && configRaw) return false;
@@ -991,7 +1045,7 @@ function createDiscordModule() {
     tokens = void 0;
     if (config) {
       try {
-        tokens = parseTokens(JSON.parse(await import_promises.default.readFile(tokensPath, "utf8")), config.clientId);
+        tokens = parseTokens(JSON.parse(await import_promises2.default.readFile(tokensPath, "utf8")), config.clientId);
       } catch {
       }
     }
@@ -1001,17 +1055,22 @@ function createDiscordModule() {
   async function saveTokens(next) {
     tokens = next;
     try {
-      if (next) await import_promises.default.writeFile(tokensPath, JSON.stringify(next), "utf8");
-      else await import_promises.default.rm(tokensPath, { force: true });
+      if (next) await writeWhole(tokensPath, JSON.stringify(next));
+      else await import_promises2.default.rm(tokensPath, { force: true });
     } catch (err) {
       ctx.log.warn(`cannot write ${tokensPath}: ${err.message}`);
     }
   }
-  async function writePlaces() {
+  async function loadPlaces() {
+    const text = await import_promises2.default.readFile(placesPath, "utf8").catch(() => void 0);
+    if (text === void 0) return;
     try {
-      await import_promises.default.writeFile(placesPath, JSON.stringify(places, null, 2), "utf8");
+      places = parsePlaces(JSON.parse(text));
     } catch (err) {
-      ctx.log.warn(`cannot write ${placesPath}: ${err.message}`);
+      const aside = `${placesPath}.broken`;
+      ctx.log.warn(`channels.json: ${err.message}; kept as ${aside}`);
+      await import_promises2.default.rename(placesPath, aside).catch(() => {
+      });
     }
   }
   async function savePlaces() {
@@ -1041,7 +1100,7 @@ function createDiscordModule() {
       signal: AbortSignal.timeout(15e3)
     });
     const body = await res.json().catch(() => ({}));
-    if (!res.ok) throw new Error(`OAuth2 Discord : ${String(body.error_description ?? body.error ?? `HTTP ${res.status}`)}`);
+    if (!res.ok) throw new OAuthError(String(body.error ?? ""), `OAuth2 Discord: ${String(body.error_description ?? body.error ?? `HTTP ${res.status}`)}`);
     return tokensFromResponse(cfg.clientId, body);
   }
   function scheduleRetry(ms = RETRY_MS) {
@@ -1082,7 +1141,9 @@ function createDiscordModule() {
       const e = err;
       if (ipc) {
         ctx.log.warn(`Discord setup failed: ${e.message}`);
-        set({ status: "error", message: e.message });
+        disconnect();
+        set({ status: "error", user: void 0, message: e.message });
+        scheduleRetry(Math.min(REJECTED_RETRY_MS, RETRY_MS * 2 ** setupFailures++));
       } else if (e.code >= 4e3) {
         ctx.log.warn(`Discord rejected the connection: ${e.code} ${e.message}`);
         set({ status: "error", message: (0, import_i18n3.tr)(`Discord refuses the application: ${e.message}`, `Discord refuse l'application : ${e.message}`) });
@@ -1094,6 +1155,7 @@ function createDiscordModule() {
       }
     } finally {
       connecting = false;
+      if (config !== cfg && !ipc) scheduleRetry(0);
     }
   }
   async function login(conn, interactive, force = false) {
@@ -1105,8 +1167,12 @@ function createDiscordModule() {
         await saveTokens(t);
       } catch (err) {
         ctx.log.warn(`token refresh failed: ${err.message}`);
-        t = void 0;
-        await saveTokens(void 0);
+        if (err instanceof OAuthError && err.error === "invalid_grant") {
+          t = void 0;
+          await saveTokens(void 0);
+        } else if (t.expiresAt <= Date.now()) {
+          throw new Error((0, import_i18n3.tr)("Cannot renew the authorization, trying again: ", "Impossible de renouveler l'autorisation, nouvel essai : ") + err.message);
+        }
       }
     }
     if (!t) {
@@ -1129,8 +1195,16 @@ function createDiscordModule() {
       auth = await conn.request("AUTHENTICATE", { access_token: t.accessToken });
     } catch (err) {
       if (conn.isClosed) throw err;
-      ctx.log.warn(`AUTHENTICATE failed: ${err.message}`);
-      await saveTokens(void 0);
+      const code = err instanceof RpcError ? err.code : -1;
+      ctx.log.warn(`AUTHENTICATE failed: ${code} ${err.message}`);
+      if (force) {
+        disconnect();
+        set({ status: "connecting" });
+        scheduleRetry(0);
+        return;
+      }
+      if (code < 0) throw err;
+      if (code === INVALID_TOKEN) await saveTokens(void 0);
       set({ status: "unauthorized", message: (0, import_i18n3.tr)("The authorization expired, authorize again.", "L'autorisation a expir\xE9, autorise \xE0 nouveau.") });
       return;
     }
@@ -1155,7 +1229,10 @@ function createDiscordModule() {
       if (!t.scopes.includes(scope)) continue;
       await conn.subscribe(evt).catch((err) => ctx.log.warn(`cannot subscribe ${evt}: ${err.message}`));
     }
-    await showChannel(conn, await conn.request("GET_SELECTED_VOICE_CHANNEL"));
+    const seq = channelSeq;
+    const selected = await conn.request("GET_SELECTED_VOICE_CHANNEL");
+    if (seq === channelSeq) await showChannel(conn, selected);
+    setupFailures = 0;
   }
   function stopRinging() {
     clearTimeout(ringTimer);
@@ -1168,16 +1245,16 @@ function createDiscordModule() {
     unreadIds.add(n.id);
     syncUnread();
     if (n.direct) {
-      const open = chat?.id === n.channelId;
       const known = places.dms.find((d) => d.id === n.channelId);
       rememberDm({
         id: n.channelId,
         // In a known group the title is the sender, not the conversation: keep the group's name.
         name: known?.group ? void 0 : n.title,
         icon: n.icon,
-        preview: n.kind === "call" ? (0, import_i18n3.tr)("\u{1F4DE} Call", "\u{1F4DE} Appel") : known?.group ? `${n.title} : ${n.body}` : n.body,
+        preview: n.kind === "call" ? (0, import_i18n3.tr)("\u{1F4DE} Call", "\u{1F4DE} Appel") : known?.group ? `${n.title}: ${n.body}` : n.body,
         lastAt: n.timestamp,
-        unread: open ? 0 : "+1"
+        // Counted even when it is the chat's conversation: the Edge may show something else ("seen" clears it).
+        unread: "+1"
       });
     }
     if (n.kind === "call") {
@@ -1229,14 +1306,16 @@ function createDiscordModule() {
       return {};
     }
   }
+  function leaveVoiceEvents(conn, keep) {
+    const old = subscribedChannel;
+    if (!old || old === keep) return;
+    subscribedChannel = void 0;
+    for (const evt of VOICE_EVENTS) conn.unsubscribe(evt, { channel_id: old }).catch(() => {
+    });
+  }
   async function showChannel(conn, ch) {
     const seq = ++channelSeq;
-    const old = subscribedChannel;
-    if (old && old !== ch?.id) {
-      subscribedChannel = void 0;
-      for (const evt of VOICE_EVENTS) conn.unsubscribe(evt, { channel_id: old }).catch(() => {
-      });
-    }
+    leaveVoiceEvents(conn, ch?.id);
     voiceStates.clear();
     speaking.clear();
     const since = channel && ch && channel.id === ch.id ? channel.since : Date.now();
@@ -1252,7 +1331,8 @@ function createDiscordModule() {
     scheduleBroadcast();
     if (ch && subscribedChannel !== ch.id) {
       subscribedChannel = ch.id;
-      for (const evt of VOICE_EVENTS) await conn.subscribe(evt, { channel_id: ch.id });
+      await Promise.all(VOICE_EVENTS.map((evt) => conn.subscribe(evt, { channel_id: ch.id })));
+      if (seq !== channelSeq) return;
     }
     updateChat(conn, ch).catch((err) => ctx.log.warn(`chat update failed: ${err.message}`));
     if (ch && direct) {
@@ -1281,6 +1361,7 @@ function createDiscordModule() {
   async function selectChannel(conn, channelId) {
     if (!channelId) return showChannel(conn, null);
     const seq = ++channelSeq;
+    leaveVoiceEvents(conn, channelId);
     const ch = await conn.request("GET_CHANNEL", { channel_id: channelId });
     if (seq === channelSeq && ipc === conn) await showChannel(conn, ch);
   }
@@ -1315,25 +1396,27 @@ function createDiscordModule() {
       for (const evt of MESSAGE_EVENTS) conn.unsubscribe(evt, { channel_id: old }).catch(() => {
       });
     }
-    chat = target;
+    chat = target && { ...target, loading: true };
     messages = [];
     messageLinks.clear();
     scheduleBroadcast();
-    if (!target) {
-      ctx.broadcast("messages", messages);
-      return;
-    }
+    ctx.broadcast("messages", messages);
+    if (!target) return;
     try {
       const raw = voiceCh?.id === target.id ? voiceCh.messages : (await conn.request("GET_CHANNEL", { channel_id: target.id })).messages;
       if (seq !== chatSeq) return;
       const sorted = [...raw ?? []].sort((a, b) => Date.parse(a.timestamp ?? "") - Date.parse(b.timestamp ?? ""));
       for (const m of sorted) addMessage(m);
       chatSubscribed = target.id;
-      for (const evt of MESSAGE_EVENTS) await conn.subscribe(evt, { channel_id: target.id });
+      await Promise.all(MESSAGE_EVENTS.map((evt) => conn.subscribe(evt, { channel_id: target.id })));
     } catch (err) {
       ctx.log.warn(`cannot read chat of ${target.kind} channel: ${err.message}`);
+      if (seq === chatSeq) chatSubscribed = void 0;
     }
-    if (seq === chatSeq) ctx.broadcast("messages", messages);
+    if (seq !== chatSeq) return;
+    if (chat) chat = { ...chat, loading: void 0 };
+    scheduleBroadcast();
+    ctx.broadcast("messages", messages);
   }
   function onMessage(evt, data) {
     if (!chat || data.channel_id !== chat.id) return;
@@ -1345,11 +1428,12 @@ function createDiscordModule() {
       ctx.broadcast("message-deleted", { id: raw.id });
       return;
     }
+    if (evt === "MESSAGE_UPDATE" && !(typeof raw.id === "string" && findMessage(raw.id))) return;
     const msg = addMessage(raw);
     if (!msg) return;
     ctx.broadcast("message", msg);
     if (chat.kind === "dm" && evt === "MESSAGE_CREATE") {
-      rememberDm({ id: chat.id, name: chat.name, lastAt: msg.timestamp, preview: messagePreview(msg), unread: 0 });
+      rememberDm({ id: chat.id, name: chat.name, lastAt: msg.timestamp, preview: messagePreview(msg), unread: msg.authorId === state.user?.id ? 0 : void 0 });
     }
   }
   function onDispatch(conn, evt, data) {
@@ -1754,14 +1838,14 @@ function createDiscordModule() {
     return job.then(() => null);
   }
   async function cachedImage(res, file, url) {
-    let data = await import_promises.default.readFile(file).catch(() => void 0);
+    let data = await import_promises2.default.readFile(file).catch(() => void 0);
     if (!data) {
       try {
         const r = await fetch(url, { signal: AbortSignal.timeout(8e3) });
         if (r.ok) {
           data = Buffer.from(await r.arrayBuffer());
-          await import_promises.default.mkdir(imageDir, { recursive: true });
-          await import_promises.default.writeFile(file, data);
+          await import_promises2.default.mkdir(imageDir, { recursive: true });
+          await import_promises2.default.writeFile(file, data);
         }
       } catch (err) {
         ctx.log.warn(`image download failed: ${err.message}`);
@@ -1784,13 +1868,15 @@ function createDiscordModule() {
       placesPath = import_node_path2.default.join(ctx.dir, "channels.json");
       imageDir = import_node_path2.default.join(ctx.dir, "images");
       if (!import_node_fs.default.existsSync(configPath)) {
-        await import_promises.default.writeFile(configPath, JSON.stringify(defaultDiscordConfig(), null, 2) + "\n", "utf8");
+        await import_promises2.default.writeFile(configPath, JSON.stringify(defaultDiscordConfig(), null, 2) + "\n", "utf8");
         ctx.log.info(`created ${configPath}`);
       }
-      try {
-        places = parsePlaces(JSON.parse(await import_promises.default.readFile(placesPath, "utf8")));
-      } catch {
-      }
+      writePlaces = createSaver(
+        placesPath,
+        () => JSON.stringify(places, null, 2),
+        (err) => ctx.log.warn(`cannot write ${placesPath}: ${err.message}`)
+      );
+      await loadPlaces();
       await loadConfig();
       void connect();
       watcher = import_node_fs.default.watch(import_node_path2.default.dirname(configPath), (_event, file) => {
@@ -1824,9 +1910,11 @@ function createDiscordModule() {
           if (state.status === "ready" && !state.missingScopes) return null;
           const conn = ipc;
           const again = state.status === "ready";
-          login(conn, true, again).catch((err) => {
+          const force = again || !!tokens;
+          login(conn, true, force).catch((err) => {
             if (ipc !== conn) return;
             ctx.log.warn(`authorization failed: ${err.message}`);
+            if (again) return set({ status: "ready", message: void 0 });
             const denied = err instanceof RpcError && err.code > 0;
             set({ status: "unauthorized", message: denied ? (0, import_i18n3.tr)("Authorization denied in Discord.", "Autorisation refus\xE9e dans Discord.") : err.message });
           });
