@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "repo": "raidoudou/raidtech-edge-modules",
-  "generated": "2026-12-24T01:08:18.899Z",
+  "generated": "2026-12-24T01:34:50.095Z",
   "modules": [
     {
       "id": "arc-raiders",
@@ -478,7 +478,7 @@
         "style": "view.css",
         "icon": "icon.svg"
       },
-      "commit": "31bd89dffa97d19d82b1c8c9ac9f92a996e6a3ce"
+      "commit": "7582918e96641e4834e6219c7f6b5e5a4900c4cc"
     },
     {
       "id": "cockpitswap",
@@ -534,43 +534,43 @@
         "style": "view.css",
         "icon": "icon.svg"
       },
-      "commit": "31bd89dffa97d19d82b1c8c9ac9f92a996e6a3ce"
+      "commit": "7582918e96641e4834e6219c7f6b5e5a4900c4cc"
     },
     {
       "id": "discord",
-      "version": "1.6.0",
+      "version": "1.6.1",
       "verified": true,
       "path": "modules/discord",
       "files": {
         "hub.js": {
-          "sha256": "6600a426ff5c167d8c13f190b1fde89f12b3ff62c7ddef4c0e29a5cd3a5f534c",
-          "size": 95863
+          "sha256": "b395760b259f9cac592e2865dae6224833597044f197482812ba186c5ad7d9fa",
+          "size": 95893
         },
         "icon.svg": {
-          "sha256": "dcc359bb85ef97efda433eecdd1845f61fef82668cdd4b677256733a11e0faf1",
-          "size": 1268
+          "sha256": "32b0f2e7eefbb16cc564a24489047dea0fea05164cab8569eda8be8cbb789418",
+          "size": 1831
         },
         "keys.ps1": {
           "sha256": "fd12eb07a6ae2a5d0fb6d279e55a5fb0be50c8324372b1e066b7cf37f5e88de8",
           "size": 12469
         },
         "manifest.json": {
-          "sha256": "aa3eea323baf6248396b3ebd774fccab2d7b46190c6ae8cb56ae18b88e665c07",
-          "size": 10224
+          "sha256": "17bc4330a83c4c820fd49227968b6c32e77aaa8d901f8d41735f7e4c5595b944",
+          "size": 10598
         },
         "view.css": {
           "sha256": "a9422b3ecd74bb7a8bfafa2ac8a9d0624ce32c7ade24df576fd92ff9cecca9e7",
           "size": 60738
         },
         "view.js": {
-          "sha256": "dbc6d53fb0ab555b4b11f43a55bedf9d711858a807eb8df6262b7be9de4b15fd",
-          "size": 83409
+          "sha256": "599e43101ab700df2543cc4af081e43792dad10c6d88d949ed65efb339b8488c",
+          "size": 83519
         }
       },
       "manifest": {
         "id": "discord",
         "name": "EdgeCord",
-        "version": "1.6.0",
+        "version": "1.6.1",
         "description": {
           "en": "An unofficial companion for Discord on your Xeneon: your voice channel, chat, DMs, soundboard and notifications by touch, with the Edge Island. Not affiliated with Discord.",
           "fr": "Un compagnon non officiel pour Discord sur ton Xeneon : ton salon vocal, le chat, les MP, la soundboard et les notifications au doigt, avec l'Edge Island. Sans lien avec Discord."
@@ -583,6 +583,15 @@
         "style": "view.css",
         "icon": "icon.svg",
         "changelog": [
+          {
+            "version": "1.6.1",
+            "notes": [
+              {
+                "en": "A new logo, in the same style as the other Edges: you in the green ring, your friends on each side, your voice under you.",
+                "fr": "Un nouveau logo, dans le même style que les autres Edges : toi dans l'anneau vert, tes amis de chaque côté, ta voix en dessous."
+              }
+            ]
+          },
           {
             "version": "1.6.0",
             "notes": [
@@ -743,7 +752,7 @@
           }
         ]
       },
-      "commit": "31bd89dffa97d19d82b1c8c9ac9f92a996e6a3ce"
+      "commit": "7582918e96641e4834e6219c7f6b5e5a4900c4cc"
     },
     {
       "id": "edge-tint",
@@ -813,7 +822,7 @@
           }
         ]
       },
-      "commit": "31bd89dffa97d19d82b1c8c9ac9f92a996e6a3ce"
+      "commit": "7582918e96641e4834e6219c7f6b5e5a4900c4cc"
     },
     {
       "id": "edgeplay",
@@ -985,7 +994,7 @@
         "style": "view.css",
         "icon": "icon.svg"
       },
-      "commit": "31bd89dffa97d19d82b1c8c9ac9f92a996e6a3ce"
+      "commit": "7582918e96641e4834e6219c7f6b5e5a4900c4cc"
     },
     {
       "id": "flaresync",
@@ -1159,7 +1168,7 @@
         "style": "view.css",
         "icon": "icon.svg"
       },
-      "commit": "31bd89dffa97d19d82b1c8c9ac9f92a996e6a3ce"
+      "commit": "7582918e96641e4834e6219c7f6b5e5a4900c4cc"
     },
     {
       "id": "liquid-glass",
@@ -1229,7 +1238,7 @@
           }
         ]
       },
-      "commit": "31bd89dffa97d19d82b1c8c9ac9f92a996e6a3ce"
+      "commit": "7582918e96641e4834e6219c7f6b5e5a4900c4cc"
     },
     {
       "id": "notch",
@@ -1299,7 +1308,7 @@
           }
         ]
       },
-      "commit": "31bd89dffa97d19d82b1c8c9ac9f92a996e6a3ce"
+      "commit": "7582918e96641e4834e6219c7f6b5e5a4900c4cc"
     },
     {
       "id": "sound-aura",
@@ -1369,7 +1378,7 @@
           }
         ]
       },
-      "commit": "31bd89dffa97d19d82b1c8c9ac9f92a996e6a3ce"
+      "commit": "7582918e96641e4834e6219c7f6b5e5a4900c4cc"
     }
   ],
   "revoked": []
