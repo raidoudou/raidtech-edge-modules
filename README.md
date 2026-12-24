@@ -16,6 +16,7 @@ Store reads: the files it installs, pinned and checked.
 | <img src="modules/helldivers/icon.svg" width="48" alt=""> | **[DiverLink](https://github.com/raidoudou/diverlink)** | Helldivers 2 | The Galactic War at a glance: the Major Order and its objectives, the planets fought over with their progress, the dispatches from Super Earth |
 | <img src="modules/jellyfin/icon.svg" width="48" alt=""> | **[EdgeFin](https://github.com/raidoudou/edgefin)** | Jellyfin | Your Jellyfin library on the Xeneon: play a film or an episode there or on another screen, with the remote, tracks and skip buttons |
 | <img src="modules/jellyfin-mpv/icon.svg" width="48" alt=""> | **[MPV Shim](https://github.com/raidoudou/edgefin#add-on-mpv-shim)** (add-on of EdgeFin) | Jellyfin MPV Shim | Starts and drives Jellyfin MPV Shim on the PC: a remote pad, and speed, delays and chapters with a direct link to mpv |
+| <img src="modules/appswap/icon.svg" width="48" alt=""> | **[AppSwap](https://github.com/raidoudou/appswap)** | Any app | Any open window full screen on the Xeneon: tap it in the list or drag it there with the mouse, swipe from the dock's edge to come back, and one tap puts it exactly where it was |
 
 They are unofficial, not affiliated with Discord Inc., Embark Studios, ArcTracker, CitizenSpooner, Cloud Imperium Games, Arrowhead Game Studios, Sony Interactive Entertainment, the Jellyfin project, mpv or the game stores. Their files here:
 
@@ -29,6 +30,7 @@ They are unofficial, not affiliated with Discord Inc., Embark Studios, ArcTracke
 | DiverLink | [`modules/helldivers`](modules/helldivers) |
 | EdgeFin | [`modules/jellyfin`](modules/jellyfin) |
 | MPV Shim | [`modules/jellyfin-mpv`](modules/jellyfin-mpv) |
+| AppSwap | [`modules/appswap`](modules/appswap) |
 
 EdgeCord, RaiderFlare and EdgeStart kept the ids of their first names, so updates reach every install.
 
