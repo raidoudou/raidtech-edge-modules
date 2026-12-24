@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "repo": "raidoudou/raidtech-edge-modules",
-  "generated": "2026-12-24T00:18:34.992Z",
+  "generated": "2026-12-24T00:47:22.451Z",
   "modules": [
     {
       "id": "arc-raiders",
@@ -478,7 +478,7 @@
         "style": "view.css",
         "icon": "icon.svg"
       },
-      "commit": "dd2be0b73fe1cae86c4b7752e5283e65f92e7ead"
+      "commit": "483d7c72bc8e6a5c69f19ae2424f75f3b4f5c0e8"
     },
     {
       "id": "cockpitswap",
@@ -534,17 +534,17 @@
         "style": "view.css",
         "icon": "icon.svg"
       },
-      "commit": "dd2be0b73fe1cae86c4b7752e5283e65f92e7ead"
+      "commit": "483d7c72bc8e6a5c69f19ae2424f75f3b4f5c0e8"
     },
     {
       "id": "discord",
-      "version": "1.4.2",
+      "version": "1.5.0",
       "verified": true,
       "path": "modules/discord",
       "files": {
         "hub.js": {
-          "sha256": "01be721c0d3c99679954390852cd8bdb1c0af402fd1f8577441bcbb87abaf6b3",
-          "size": 85686
+          "sha256": "815acc9753b78753733b9682c7447b423fb7f72f84841408c2968d1591dc7eab",
+          "size": 95131
         },
         "icon.svg": {
           "sha256": "dcc359bb85ef97efda433eecdd1845f61fef82668cdd4b677256733a11e0faf1",
@@ -555,22 +555,22 @@
           "size": 10383
         },
         "manifest.json": {
-          "sha256": "dd2926cc3dec86f34f26b9dd0b007d3c1f4f2dc97b402aa983cbe4ab930f2757",
-          "size": 6379
+          "sha256": "ac03c07e5dae77644095aae36174904f3e21d6e76c13c5dba45d226ead923b19",
+          "size": 8697
         },
         "view.css": {
-          "sha256": "3280aac5e670eb5d66ef1809f4c4654ca8ba52b2cfa7b1d4a18404eb8537cb35",
-          "size": 55562
+          "sha256": "0c0acca6b4842cb94d90d9408acbce7084f2f1f4bdc301cd4ab7da126a7b7d37",
+          "size": 60563
         },
         "view.js": {
-          "sha256": "8d280f5e78f02eb73abfcd833f870383b77c6f56a39b2f0396710d31be9f0c9e",
-          "size": 72887
+          "sha256": "d11bdc89db03f027b5e7bc0ed23c84ae6186fe9fb185c0b4ac536b4a974e6f4e",
+          "size": 82707
         }
       },
       "manifest": {
         "id": "discord",
         "name": "EdgeCord",
-        "version": "1.4.2",
+        "version": "1.5.0",
         "description": {
           "en": "An unofficial companion for Discord on your Xeneon: your voice channel, chat, DMs, soundboard and notifications by touch, with the Edge Island. Not affiliated with Discord.",
           "fr": "Un compagnon non officiel pour Discord sur ton Xeneon : ton salon vocal, le chat, les MP, la soundboard et les notifications au doigt, avec l'Edge Island. Sans lien avec Discord."
@@ -583,6 +583,43 @@
         "style": "view.css",
         "icon": "icon.svg",
         "changelog": [
+          {
+            "version": "1.5.0",
+            "notes": [
+              {
+                "en": "Hold someone's picture in a call to mute them for you, hold again to hear them: a ring fills around the picture, then the badge flies to its corner. Hold your own picture for your mic.",
+                "fr": "Maintiens la photo de quelqu'un dans un appel pour le couper pour toi, maintiens encore pour l'entendre : un anneau se remplit autour de la photo, puis le badge file dans son coin. Maintiens ta propre photo pour ton micro."
+              },
+              {
+                "en": "Volume profiles: save everyone's volume under a name (Game, Evening…) and put it all back with one tap under the call, also for those who join later.",
+                "fr": "Profils de volume : enregistre le volume de chacun sous un nom (Jeu, Soirée…) et remets tout d'un toucher sous l'appel, aussi pour ceux qui arrivent ensuite."
+              },
+              {
+                "en": "Your first 4 favorite sounds get their own key under the big keys.",
+                "fr": "Tes 4 premiers sons favoris ont leur propre touche sous les grandes touches."
+              },
+              {
+                "en": "Quick replies are yours: the pencil next to them adds, changes, sorts and removes them.",
+                "fr": "Les réponses rapides sont à toi : le crayon à côté permet d'en ajouter, de les changer, de les trier et d'en enlever."
+              },
+              {
+                "en": "An incoming call stops ringing on the Xeneon when the caller hangs up, if Discord says who is in the call.",
+                "fr": "Un appel entrant arrête de sonner sur le Xeneon quand la personne raccroche, si Discord indique qui est dans l'appel."
+              },
+              {
+                "en": "Channels named in a message show their real name instead of #channel.",
+                "fr": "Les salons cités dans un message affichent leur vrai nom au lieu de #salon."
+              },
+              {
+                "en": "A wrong Client ID, Client Secret or redirect says which one it is and where to fix it.",
+                "fr": "Un Client ID, un Client Secret ou une redirection incorrects : EdgeCord dit lequel et où le corriger."
+              },
+              {
+                "en": "Compact mode: the keys no longer pile up when the Xeneon is upright.",
+                "fr": "Mode compact : les touches ne s'empilent plus quand le Xeneon est à la verticale."
+              }
+            ]
+          },
           {
             "version": "1.4.2",
             "notes": [
@@ -680,7 +717,7 @@
           }
         ]
       },
-      "commit": "dd2be0b73fe1cae86c4b7752e5283e65f92e7ead"
+      "commit": "483d7c72bc8e6a5c69f19ae2424f75f3b4f5c0e8"
     },
     {
       "id": "edge-tint",
@@ -750,7 +787,7 @@
           }
         ]
       },
-      "commit": "dd2be0b73fe1cae86c4b7752e5283e65f92e7ead"
+      "commit": "483d7c72bc8e6a5c69f19ae2424f75f3b4f5c0e8"
     },
     {
       "id": "edgeplay",
@@ -922,7 +959,7 @@
         "style": "view.css",
         "icon": "icon.svg"
       },
-      "commit": "dd2be0b73fe1cae86c4b7752e5283e65f92e7ead"
+      "commit": "483d7c72bc8e6a5c69f19ae2424f75f3b4f5c0e8"
     },
     {
       "id": "flaresync",
@@ -1096,7 +1133,7 @@
         "style": "view.css",
         "icon": "icon.svg"
       },
-      "commit": "dd2be0b73fe1cae86c4b7752e5283e65f92e7ead"
+      "commit": "483d7c72bc8e6a5c69f19ae2424f75f3b4f5c0e8"
     },
     {
       "id": "liquid-glass",
@@ -1166,7 +1203,7 @@
           }
         ]
       },
-      "commit": "dd2be0b73fe1cae86c4b7752e5283e65f92e7ead"
+      "commit": "483d7c72bc8e6a5c69f19ae2424f75f3b4f5c0e8"
     },
     {
       "id": "notch",
@@ -1236,7 +1273,7 @@
           }
         ]
       },
-      "commit": "dd2be0b73fe1cae86c4b7752e5283e65f92e7ead"
+      "commit": "483d7c72bc8e6a5c69f19ae2424f75f3b4f5c0e8"
     },
     {
       "id": "sound-aura",
@@ -1306,7 +1343,7 @@
           }
         ]
       },
-      "commit": "dd2be0b73fe1cae86c4b7752e5283e65f92e7ead"
+      "commit": "483d7c72bc8e6a5c69f19ae2424f75f3b4f5c0e8"
     }
   ],
   "revoked": []
