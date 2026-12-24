@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "repo": "raidoudou/raidtech-edge-modules",
-  "generated": "2026-12-21T03:00:33.007Z",
+  "generated": "2026-12-24T00:18:34.992Z",
   "modules": [
     {
       "id": "arc-raiders",
@@ -478,7 +478,7 @@
         "style": "view.css",
         "icon": "icon.svg"
       },
-      "commit": "9b614397e97c2e71da283174c6247701ee59133f"
+      "commit": "dd2be0b73fe1cae86c4b7752e5283e65f92e7ead"
     },
     {
       "id": "cockpitswap",
@@ -534,43 +534,43 @@
         "style": "view.css",
         "icon": "icon.svg"
       },
-      "commit": "9b614397e97c2e71da283174c6247701ee59133f"
+      "commit": "dd2be0b73fe1cae86c4b7752e5283e65f92e7ead"
     },
     {
       "id": "discord",
-      "version": "1.4.1",
+      "version": "1.4.2",
       "verified": true,
       "path": "modules/discord",
       "files": {
         "hub.js": {
-          "sha256": "0abe20de43726be68c0b1b10eae89eea145dc587152d47c0f96cc3152194397a",
-          "size": 82274
+          "sha256": "01be721c0d3c99679954390852cd8bdb1c0af402fd1f8577441bcbb87abaf6b3",
+          "size": 85686
         },
         "icon.svg": {
           "sha256": "dcc359bb85ef97efda433eecdd1845f61fef82668cdd4b677256733a11e0faf1",
           "size": 1268
         },
         "keys.ps1": {
-          "sha256": "08bf5c17dbc27a537d639226843ecc0acace99df224388ca5006162b7808371c",
-          "size": 8983
+          "sha256": "fddc11a94bb77fd42517c42b2b8ff571880821d4e49e92116c556cb6d2506507",
+          "size": 10383
         },
         "manifest.json": {
-          "sha256": "2909c27e74c70faa6139feee8d5c3005a2bda5e1f26d3fc9ec308731e9d3de9d",
-          "size": 3702
+          "sha256": "dd2926cc3dec86f34f26b9dd0b007d3c1f4f2dc97b402aa983cbe4ab930f2757",
+          "size": 6379
         },
         "view.css": {
-          "sha256": "51ce665d58b34981e48a393769cdd2d6b50a77416f19254f6bd4ff0cc170e53f",
-          "size": 54250
+          "sha256": "3280aac5e670eb5d66ef1809f4c4654ca8ba52b2cfa7b1d4a18404eb8537cb35",
+          "size": 55562
         },
         "view.js": {
-          "sha256": "32fe16fe773d175ff28cfdc0a11bd510219c7f0447baaf705b85b588aeae2bd0",
-          "size": 69402
+          "sha256": "8d280f5e78f02eb73abfcd833f870383b77c6f56a39b2f0396710d31be9f0c9e",
+          "size": 72887
         }
       },
       "manifest": {
         "id": "discord",
         "name": "EdgeCord",
-        "version": "1.4.1",
+        "version": "1.4.2",
         "description": {
           "en": "An unofficial companion for Discord on your Xeneon: your voice channel, chat, DMs, soundboard and notifications by touch, with the Edge Island. Not affiliated with Discord.",
           "fr": "Un compagnon non officiel pour Discord sur ton Xeneon : ton salon vocal, le chat, les MP, la soundboard et les notifications au doigt, avec l'Edge Island. Sans lien avec Discord."
@@ -583,6 +583,47 @@
         "style": "view.css",
         "icon": "icon.svg",
         "changelog": [
+          {
+            "version": "1.4.2",
+            "notes": [
+              {
+                "en": "No network when the PC starts, or Discord slow to answer: EdgeCord keeps its authorization and tries again by itself.",
+                "fr": "Pas de réseau au démarrage du PC, ou Discord lent à répondre : EdgeCord garde son autorisation et réessaie tout seul."
+              },
+              {
+                "en": "Sending a message puts back your clipboard whatever it held (pictures and files too), and the message you had started to type in Discord.",
+                "fr": "Envoyer un message remet ton presse-papiers quel que soit son contenu (images et fichiers aussi), et le message que tu avais commencé à taper dans Discord."
+              },
+              {
+                "en": "What you type stays with its conversation: it can no longer be sent to another one.",
+                "fr": "Ce que tu écris reste dans sa conversation : ça ne peut plus partir dans une autre."
+              },
+              {
+                "en": "Hold Mic to talk: the mic closes if the view goes away while you hold.",
+                "fr": "Maintenir Micro pour parler : le micro se coupe si la vue disparaît pendant l'appui."
+              },
+              {
+                "en": "Changing voice channel quickly no longer shows people from the previous one.",
+                "fr": "Changer vite de salon vocal ne montre plus les gens du salon précédent."
+              },
+              {
+                "en": "Chat: Discord's formatting (bold, italic, code…) and spoilers hidden until you tap; reading older messages is no longer interrupted by new ones; switching chats no longer leaves the old messages; an edited old message no longer comes back as new.",
+                "fr": "Chat : la mise en forme de Discord (gras, italique, code…) et les spoilers masqués jusqu'au toucher ; lire d'anciens messages n'est plus interrompu par les nouveaux ; changer de chat ne laisse plus les anciens messages ; un vieux message modifié ne revient plus comme nouveau."
+              },
+              {
+                "en": "Unread DMs are counted even when their conversation is the one picked for the chat.",
+                "fr": "Les MP non lus sont comptés même si leur conversation est celle choisie pour le chat."
+              },
+              {
+                "en": "Streamer mode also hides names in DMs, calls, notifications and the island.",
+                "fr": "Le mode streamer masque aussi les noms dans les MP, les appels, les notifications et l'Island."
+              },
+              {
+                "en": "An incoming call can be declined from the compact island, and stops ringing when Discord closes.",
+                "fr": "Un appel entrant peut être refusé depuis l'Island compacte, et arrête de sonner quand Discord se ferme."
+              }
+            ]
+          },
           {
             "version": "1.4.1",
             "notes": [
@@ -639,7 +680,7 @@
           }
         ]
       },
-      "commit": "9b614397e97c2e71da283174c6247701ee59133f"
+      "commit": "dd2be0b73fe1cae86c4b7752e5283e65f92e7ead"
     },
     {
       "id": "edge-tint",
@@ -709,7 +750,7 @@
           }
         ]
       },
-      "commit": "9b614397e97c2e71da283174c6247701ee59133f"
+      "commit": "dd2be0b73fe1cae86c4b7752e5283e65f92e7ead"
     },
     {
       "id": "edgeplay",
@@ -881,7 +922,7 @@
         "style": "view.css",
         "icon": "icon.svg"
       },
-      "commit": "9b614397e97c2e71da283174c6247701ee59133f"
+      "commit": "dd2be0b73fe1cae86c4b7752e5283e65f92e7ead"
     },
     {
       "id": "flaresync",
@@ -1055,7 +1096,7 @@
         "style": "view.css",
         "icon": "icon.svg"
       },
-      "commit": "9b614397e97c2e71da283174c6247701ee59133f"
+      "commit": "dd2be0b73fe1cae86c4b7752e5283e65f92e7ead"
     },
     {
       "id": "liquid-glass",
@@ -1125,7 +1166,7 @@
           }
         ]
       },
-      "commit": "9b614397e97c2e71da283174c6247701ee59133f"
+      "commit": "dd2be0b73fe1cae86c4b7752e5283e65f92e7ead"
     },
     {
       "id": "notch",
@@ -1195,7 +1236,7 @@
           }
         ]
       },
-      "commit": "9b614397e97c2e71da283174c6247701ee59133f"
+      "commit": "dd2be0b73fe1cae86c4b7752e5283e65f92e7ead"
     },
     {
       "id": "sound-aura",
@@ -1265,7 +1306,7 @@
           }
         ]
       },
-      "commit": "9b614397e97c2e71da283174c6247701ee59133f"
+      "commit": "dd2be0b73fe1cae86c4b7752e5283e65f92e7ead"
     }
   ],
   "revoked": []
