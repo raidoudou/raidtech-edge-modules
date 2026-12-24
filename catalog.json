@@ -1,11 +1,11 @@
 {
   "schema": 1,
   "repo": "raidoudou/raidtech-edge-modules",
-  "generated": "2026-12-24T01:49:20.158Z",
+  "generated": "2026-12-24T15:44:53.290Z",
   "modules": [
     {
       "id": "arc-raiders",
-      "version": "1.13.2",
+      "version": "1.13.3",
       "verified": true,
       "path": "modules/arc-raiders",
       "files": {
@@ -338,26 +338,26 @@
           "size": 27852
         },
         "icon.svg": {
-          "sha256": "bdb53496a3b007245ddca34d0353d4db41762f4e204befff55b30aaa8b71dc88",
-          "size": 970
+          "sha256": "a9853c7878e339ff3561592329715c3fe0c6eaa4a49ba364a30b935989e51d74",
+          "size": 876
         },
         "manifest.json": {
-          "sha256": "5793a0763d984c64a464b2ba03c9941ef281c4fb57d4e839c804e06e6d1222e2",
-          "size": 6638
+          "sha256": "fcba6d97b5441250d0dfe52609f503e6ce17959e1c462b9e09eed5cadf8b210c",
+          "size": 7078
         },
         "view.css": {
           "sha256": "df134b9b3fc1e41c87181923f44f9fd664f92e08f6b592c0c54c7ee9dda66f98",
           "size": 51691
         },
         "view.js": {
-          "sha256": "70d67ca070ced4ed7f798fa3e9debdafbf1a6d0d284d46b12f2fb6d93a217972",
-          "size": 78811
+          "sha256": "1cfd581c05980df0907132fd061f37991470c5643c4e2a5e4753a81fd380a41a",
+          "size": 79279
         }
       },
       "manifest": {
         "id": "arc-raiders",
         "name": "RaiderFlare",
-        "version": "1.13.2",
+        "version": "1.13.3",
         "description": {
           "en": "An unofficial Edge for ARC Raiders on your Xeneon: in a raid, your health, shield, stamina, ammo and carry load, with the flashlight, map, inventory, push-to-talk and emote keys; between raids, the map conditions of your region with a reminder before your favorites, and the 24 ARC met on each map (how tough, how many, weak point, XP). Map conditions from Embark (MetaForge as a backup), ARC data from arctracker.io and RaidTheory's arcraiders-data. Not affiliated with Embark Studios.",
           "fr": "Un Edge non officiel pour ARC Raiders sur ton Xeneon : en raid, ta santé, ton bouclier, ton endurance, tes munitions et ton poids porté, avec les touches lampe, carte, inventaire, push-to-talk et emotes ; entre deux raids, les conditions des cartes de ta région avec un rappel avant tes favoris, et les 24 ARC de chaque carte (résistance, nombre, point faible, XP). Conditions des cartes par Embark (MetaForge en secours), données des ARC par arctracker.io et arcraiders-data de RaidTheory. Sans lien avec Embark Studios."
@@ -366,6 +366,15 @@
         "sdk": 1,
         "minHub": "0.14.0",
         "changelog": [
+          {
+            "version": "1.13.3",
+            "notes": [
+              {
+                "en": "A new logo, in the same style as the other Edges: the flare, its trail and the light it casts on the ground, on copper. Its mark in the dock follows.",
+                "fr": "Un nouveau logo, dans le même style que les autres Edges : la fusée, sa traînée et la lumière qu'elle jette au sol, sur fond cuivre. Son icône dans le dock suit."
+              }
+            ]
+          },
           {
             "version": "1.13.2",
             "notes": [
@@ -478,7 +487,7 @@
         "style": "view.css",
         "icon": "icon.svg"
       },
-      "commit": "d0f401b92074d4b08e56ae14b4106cf66a00608c"
+      "commit": "5e6e249492e3b6d6deb25eaf80eb14445caada89"
     },
     {
       "id": "cockpitswap",
@@ -543,7 +552,7 @@
         "style": "view.css",
         "icon": "icon.svg"
       },
-      "commit": "d0f401b92074d4b08e56ae14b4106cf66a00608c"
+      "commit": "5e6e249492e3b6d6deb25eaf80eb14445caada89"
     },
     {
       "id": "discord",
@@ -782,7 +791,7 @@
           }
         ]
       },
-      "commit": "d0f401b92074d4b08e56ae14b4106cf66a00608c"
+      "commit": "5e6e249492e3b6d6deb25eaf80eb14445caada89"
     },
     {
       "id": "edge-tint",
@@ -852,7 +861,7 @@
           }
         ]
       },
-      "commit": "d0f401b92074d4b08e56ae14b4106cf66a00608c"
+      "commit": "5e6e249492e3b6d6deb25eaf80eb14445caada89"
     },
     {
       "id": "edgeplay",
@@ -1024,11 +1033,11 @@
         "style": "view.css",
         "icon": "icon.svg"
       },
-      "commit": "d0f401b92074d4b08e56ae14b4106cf66a00608c"
+      "commit": "5e6e249492e3b6d6deb25eaf80eb14445caada89"
     },
     {
       "id": "flaresync",
-      "version": "1.8.1",
+      "version": "1.8.2",
       "verified": true,
       "path": "modules/flaresync",
       "files": {
@@ -1065,12 +1074,12 @@
           "size": 102111
         },
         "icon.svg": {
-          "sha256": "d414b04db9ae679954d8e0879b81f7933c7425e3f5191bc2a2047c01336af9bd",
-          "size": 807
+          "sha256": "6d2b2c8803e47670e356fe7f1a803e8dbbbcc77d40736caf57f3b057bc8d3984",
+          "size": 1473
         },
         "manifest.json": {
-          "sha256": "b9167ef3986c318fe646f03303d266070c392f3cb53bee8be903df397ceaada9",
-          "size": 5758
+          "sha256": "67ca3414277c155c6b23317cd5051e6352298578f67b2904d5a0d2041730fcc8",
+          "size": 6121
         },
         "view.css": {
           "sha256": "91555181125e5a4340670279a26d5a8fe003b33ec9cd4b2597efeef6c8ca8a7e",
@@ -1084,7 +1093,7 @@
       "manifest": {
         "id": "flaresync",
         "name": "FlareSync",
-        "version": "1.8.1",
+        "version": "1.8.2",
         "description": {
           "en": "An unofficial add-on to RaiderFlare for ArcTracker users: your ArcTracker account in a FlareSync tab on your Xeneon. Items still needed for quests, workshop and projects (with the stash room they take, what you can craft now and where to find them), weapon upgrades you can make, quests in progress, research, stash, recent raids and workshop levels, with a pop-up when a sync brings progress. Uses your own ArcTracker app and personal keys, kept on your PC. Not affiliated with ArcTracker or Embark Studios.",
           "fr": "Un module complémentaire non officiel de RaiderFlare pour les utilisateurs d'ArcTracker : ton compte ArcTracker dans un onglet FlareSync sur ton Xeneon. Objets encore à trouver pour les quêtes, l'atelier et les projets (avec la place qu'ils prennent, ce que tu peux fabriquer tout de suite et où les trouver), améliorations d'armes possibles, quêtes en cours, recherche, réserve, derniers raids et niveaux de l'atelier, avec une notification quand une synchro apporte du progrès. Utilise ta propre app et tes clés ArcTracker, gardées sur ton PC. Sans lien avec ArcTracker ni Embark Studios."
@@ -1095,6 +1104,15 @@
         "addonOf": "arc-raiders",
         "addonOfMin": "1.12.0",
         "changelog": [
+          {
+            "version": "1.8.2",
+            "notes": [
+              {
+                "en": "A new logo, in the same style as the other Edges: a raider's backpack, with the sync arrows around a check.",
+                "fr": "Un nouveau logo, dans le même style que les autres Edges : un sac à dos de Raider, avec les flèches de synchro autour d'une coche."
+              }
+            ]
+          },
           {
             "version": "1.8.1",
             "notes": [
@@ -1198,7 +1216,63 @@
         "style": "view.css",
         "icon": "icon.svg"
       },
-      "commit": "d0f401b92074d4b08e56ae14b4106cf66a00608c"
+      "commit": "5e6e249492e3b6d6deb25eaf80eb14445caada89"
+    },
+    {
+      "id": "helldivers",
+      "version": "1.0.0",
+      "verified": true,
+      "path": "modules/helldivers",
+      "files": {
+        "hub.js": {
+          "sha256": "1ea161de7f1dea150893ed7384a101c150f46174028595a562d85911f9e2dab4",
+          "size": 31176
+        },
+        "icon.svg": {
+          "sha256": "c049640998db68b7e3e1d5c3d0f2762e0c6781e6eb4baba3d806613e37a79c6e",
+          "size": 828
+        },
+        "manifest.json": {
+          "sha256": "80ac85d176ba1dde2e13feb515777618a8c6edd51d9711deb124216a7adba46e",
+          "size": 1816
+        },
+        "view.css": {
+          "sha256": "95601981effb1f704b734e6567050ef2b79ff46bb83ba39e08acf28ff00b28ac",
+          "size": 12882
+        },
+        "view.js": {
+          "sha256": "da9c6b154c8269fd06860279893a8c6a7bdf2beb7c6880af92fd334b3194152e",
+          "size": 20148
+        }
+      },
+      "manifest": {
+        "id": "helldivers",
+        "name": "DiverLink",
+        "version": "1.0.0",
+        "description": {
+          "en": "An unofficial Edge for Helldivers 2 on your Xeneon: the Galactic War at a glance. The Major Order with each objective and its time left, the planets fought over now (liberation or defense, how far along, Helldivers there, time before a defense is lost), and the dispatches from Super Earth, in English or French. The Edge Island tells you when a new order comes, a defense starts, or a planet is liberated, held or lost. War data from the game's servers. Not affiliated with Arrowhead Game Studios or Sony Interactive Entertainment.",
+          "fr": "Un Edge non officiel pour Helldivers 2 sur ton Xeneon : la Guerre galactique en un coup d'œil. L'ordre prioritaire avec chaque objectif et le temps restant, les planètes où l'on se bat (libération ou défense, avancée, Helldivers présents, temps avant qu'une défense soit perdue), et les dépêches de Super-Terre, en français ou en anglais. L'Edge Island te prévient d'un nouvel ordre, d'une défense qui commence, ou d'une planète libérée, tenue ou perdue. Données de la guerre depuis les serveurs du jeu. Sans lien avec Arrowhead Game Studios ni Sony Interactive Entertainment."
+        },
+        "author": "raidoudou",
+        "sdk": 1,
+        "minHub": "0.16.5",
+        "changelog": [
+          {
+            "version": "1.0.0",
+            "notes": [
+              {
+                "en": "First version: the Major Order, the fronts, the dispatches, and Edge Island pop-ups for new orders, defenses and results.",
+                "fr": "Première version : l'ordre prioritaire, les fronts, les dépêches, et des pop-ups dans l'Edge Island pour les nouveaux ordres, les défenses et les résultats."
+              }
+            ]
+          }
+        ],
+        "hub": "hub.js",
+        "view": "view.js",
+        "style": "view.css",
+        "icon": "icon.svg"
+      },
+      "commit": "5e6e249492e3b6d6deb25eaf80eb14445caada89"
     },
     {
       "id": "liquid-glass",
@@ -1268,7 +1342,7 @@
           }
         ]
       },
-      "commit": "d0f401b92074d4b08e56ae14b4106cf66a00608c"
+      "commit": "5e6e249492e3b6d6deb25eaf80eb14445caada89"
     },
     {
       "id": "notch",
@@ -1338,7 +1412,7 @@
           }
         ]
       },
-      "commit": "d0f401b92074d4b08e56ae14b4106cf66a00608c"
+      "commit": "5e6e249492e3b6d6deb25eaf80eb14445caada89"
     },
     {
       "id": "sound-aura",
@@ -1408,7 +1482,7 @@
           }
         ]
       },
-      "commit": "d0f401b92074d4b08e56ae14b4106cf66a00608c"
+      "commit": "5e6e249492e3b6d6deb25eaf80eb14445caada89"
     }
   ],
   "revoked": []
