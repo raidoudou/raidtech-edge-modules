@@ -29,23 +29,23 @@ var __toESM = (mod, isNodeMode, target) => (target = mod != null ? __create(__ge
 ));
 var __toCommonJS = (mod) => __copyProps(__defProp({}, "__esModule", { value: true }), mod);
 
-// hub-lib:x:\dev\raidtech edge\.claude\worktrees\edgecord-logo\apps\hub\src\module.ts
+// hub-lib:x:\dev\raidtech edge\.claude\worktrees\edgecord\apps\hub\src\module.ts
 var require_module = __commonJS({
-  "hub-lib:x:\\dev\\raidtech edge\\.claude\\worktrees\\edgecord-logo\\apps\\hub\\src\\module.ts"(exports2, module2) {
+  "hub-lib:x:\\dev\\raidtech edge\\.claude\\worktrees\\edgecord\\apps\\hub\\src\\module.ts"(exports2, module2) {
     module2.exports = globalThis.RaidtechEdgeHub.module;
   }
 });
 
-// hub-lib:x:\dev\raidtech edge\.claude\worktrees\edgecord-logo\apps\hub\src\i18n.ts
+// hub-lib:x:\dev\raidtech edge\.claude\worktrees\edgecord\apps\hub\src\i18n.ts
 var require_i18n = __commonJS({
-  "hub-lib:x:\\dev\\raidtech edge\\.claude\\worktrees\\edgecord-logo\\apps\\hub\\src\\i18n.ts"(exports2, module2) {
+  "hub-lib:x:\\dev\\raidtech edge\\.claude\\worktrees\\edgecord\\apps\\hub\\src\\i18n.ts"(exports2, module2) {
     module2.exports = globalThis.RaidtechEdgeHub.i18n;
   }
 });
 
-// hub-lib:x:\dev\raidtech edge\.claude\worktrees\edgecord-logo\apps\hub\src\runtime.ts
+// hub-lib:x:\dev\raidtech edge\.claude\worktrees\edgecord\apps\hub\src\runtime.ts
 var require_runtime = __commonJS({
-  "hub-lib:x:\\dev\\raidtech edge\\.claude\\worktrees\\edgecord-logo\\apps\\hub\\src\\runtime.ts"(exports2, module2) {
+  "hub-lib:x:\\dev\\raidtech edge\\.claude\\worktrees\\edgecord\\apps\\hub\\src\\runtime.ts"(exports2, module2) {
     module2.exports = { ...globalThis.RaidtechEdgeHub.runtime, resourcePath: (name) => require("node:path").join(__dirname, name) };
   }
 });
@@ -386,6 +386,96 @@ function createSaver(file, text, onError) {
     });
     return last;
   };
+}
+
+// apps/hub/src/modules/discord/voicewatch.ts
+var BACK_MS = 2 * 6e4;
+var VoiceWatch = class {
+  people = /* @__PURE__ */ new Map();
+  leftAt = /* @__PURE__ */ new Map();
+  counts = /* @__PURE__ */ new Map();
+  emptiedAt = /* @__PURE__ */ new Map();
+  /** Servers read at least once: the first time tells who was already there, not who just came. */
+  known = /* @__PURE__ */ new Set();
+  /** Forgets everything (Discord closed, or nobody watched for a while): the next round is a first one. */
+  reset() {
+    this.people.clear();
+    this.leftAt.clear();
+    this.counts.clear();
+    this.emptiedAt.clear();
+    this.known.clear();
+  }
+  where(id) {
+    return this.people.get(id)?.spot;
+  }
+  person(id) {
+    return this.people.get(id)?.person;
+  }
+  inChannel(channelId) {
+    return [...this.people.values()].filter((p) => p.spot.channelId === channelId).map((p) => p.person);
+  }
+  everyone() {
+    return [...this.people.values()];
+  }
+  /** What one server's voice channels hold now. Returns the alerts; `changed`: the friends who came, moved or left. */
+  update(guildId, rooms, w) {
+    const now = w.now ?? Date.now();
+    const first = !this.known.has(guildId);
+    this.known.add(guildId);
+    const alerts = [];
+    const changed = [];
+    const here = /* @__PURE__ */ new Set();
+    const unknown = new Set(rooms.filter((r) => !r.people).map((r) => r.spot.channelId));
+    for (const [id, at] of this.leftAt) if (now - at > BACK_MS) this.leftAt.delete(id);
+    for (const { spot, people } of rooms) {
+      if (!people) continue;
+      let told = false;
+      for (const person of people) {
+        here.add(person.id);
+        const before = this.people.get(person.id);
+        this.people.set(person.id, { person, spot });
+        if (!w.friends.has(person.id) || person.id === w.selfId) continue;
+        if (before?.spot.channelId !== spot.channelId) changed.push(person.id);
+        if (before || first || this.leftAt.has(person.id) || spot.channelId === w.myChannel) continue;
+        alerts.push({ kind: "friend", person, spot });
+        told = true;
+      }
+      const was = this.counts.get(spot.channelId);
+      this.counts.set(spot.channelId, people.length);
+      if (was && !people.length) this.emptiedAt.set(spot.channelId, now);
+      const opener = people.find((p) => p.id !== w.selfId);
+      const emptied = this.emptiedAt.get(spot.channelId);
+      if (told || first || was !== 0 || !opener || !w.channels.has(spot.channelId) || spot.channelId === w.myChannel) continue;
+      if (emptied !== void 0 && now - emptied < BACK_MS) continue;
+      alerts.push({ kind: "channel", person: opener, spot });
+    }
+    for (const [id, p] of this.people) {
+      if (p.spot.guildId !== guildId || here.has(id) || unknown.has(p.spot.channelId)) continue;
+      this.people.delete(id);
+      this.leftAt.set(id, now);
+      if (w.friends.has(id)) changed.push(id);
+    }
+    return { alerts, changed };
+  }
+  /** Servers we left: nobody is seen there any more. Returns the friends who were. */
+  keepOnly(guildIds, friends) {
+    const gone = [];
+    for (const id of this.known) if (!guildIds.has(id)) this.known.delete(id);
+    for (const [id, p] of this.people) {
+      if (guildIds.has(p.spot.guildId)) continue;
+      this.people.delete(id);
+      if (friends.has(id)) gone.push(id);
+    }
+    return gone;
+  }
+};
+var fold = (s) => s.normalize("NFD").replace(new RegExp("\\p{M}", "gu"), "").toLowerCase().trim();
+function matchRank(names, query) {
+  const q = fold(query);
+  if (!q) return 0;
+  let best = 0;
+  for (const n of names.map(fold)) best = Math.max(best, n.startsWith(q) ? 3 : n.includes(` ${q}`) ? 2 : n.includes(q) ? 1 : 0);
+  return best;
 }
 
 // apps/hub/src/modules/discord/state.ts
@@ -731,6 +821,7 @@ function rosterFromMessages(messages = []) {
   const all = [...last.values()];
   return { seen: all.filter((x) => x.in).map((x) => x.member), gone: all.filter((x) => !x.in).map((x) => x.member.id) };
 }
+var MAX_FRIENDS = 100;
 var MAX_RECENTS = 8;
 var MAX_RECENT_GUILDS = 8;
 function pushRecentGuild(recent, guildId) {
@@ -807,6 +898,17 @@ function parsePlace(v, allowDirect = false) {
     guildIcon: typeof p.guildIcon === "string" && p.guildIcon.startsWith(`/m/${DISCORD_ID}/icons/`) ? p.guildIcon : void 0
   };
 }
+function parseFriends(raw) {
+  const seen = /* @__PURE__ */ new Set();
+  const out = [];
+  for (const x of Array.isArray(raw) ? raw : []) {
+    const p = x ?? {};
+    if (!isSnowflake(p.id) || typeof p.name !== "string" || !p.name || seen.has(p.id)) continue;
+    seen.add(p.id);
+    out.push({ id: p.id, name: p.name.slice(0, 80), avatar: isAvatarPath(p.avatar) ? p.avatar : void 0 });
+  }
+  return out.slice(0, MAX_FRIENDS);
+}
 function parsePlaces(raw) {
   const v = raw ?? {};
   const list = (x) => {
@@ -826,7 +928,9 @@ function parsePlaces(raw) {
     chat: parsePlace(v.chat, true) ?? null,
     pinnedGuilds: pinned,
     recentGuilds,
-    dms
+    dms,
+    friends: parseFriends(v.friends),
+    quietChannels: Array.isArray(v.quietChannels) ? [...new Set(v.quietChannels.filter(isSnowflake))] : []
   };
 }
 function moveById(list, id, offset) {
@@ -934,6 +1038,7 @@ var MESSAGE_EVENTS = ["MESSAGE_CREATE", "MESSAGE_UPDATE", "MESSAGE_DELETE"];
 var GUILD_TEXT = 0;
 var GUILD_VOICE = 2;
 var GUILD_ANNOUNCEMENT = 5;
+var GUILD_STAGE = 13;
 var DM = 1;
 var GROUP_DM = 3;
 function membersOf(ch, old, selfId) {
@@ -948,6 +1053,12 @@ function membersOf(ch, old, selfId) {
   return mergeMembers(old, seen, selfId).filter((m) => inCall.has(m.id) || !gone.includes(m.id));
 }
 var DM_CALLS_MAX = 15;
+var WATCH_ROUND_MS = 15e3;
+var WATCH_STEP_MIN_MS = 60;
+var WATCH_STEP_MAX_MS = 5e3;
+var WATCH_STALE_MS = 6e4;
+var SCAN_FRESH_MS = 1e4;
+var MAX_PEOPLE = 60;
 var MAX_NOTIFICATIONS = 50;
 var RING_MS = 45e3;
 var RING_CHECK_MS = 1500;
@@ -1013,7 +1124,14 @@ function createDiscordModule() {
   const speaking = /* @__PURE__ */ new Set();
   let writePlaces = async () => {
   };
-  let places = { favorites: [], recents: [], chat: null, pinnedGuilds: [], recentGuilds: [], dms: [] };
+  let places = { favorites: [], recents: [], chat: null, pinnedGuilds: [], recentGuilds: [], dms: [], friends: [], quietChannels: [] };
+  const watch = new VoiceWatch();
+  let watchTimer;
+  let watchQueue = [];
+  let watchStep = WATCH_STEP_MIN_MS;
+  let watchedAt = 0;
+  let scannedAt = 0;
+  let scanning;
   let chat = null;
   let chatSubscribed;
   let chatSeq = 0;
@@ -1035,6 +1153,7 @@ function createDiscordModule() {
       },
       chat,
       favorites: places.favorites.map((p) => p.id),
+      quietChannels: places.quietChannels,
       pinnedGuilds: places.pinnedGuilds,
       recentGuilds: places.recentGuilds
     };
@@ -1069,6 +1188,7 @@ function createDiscordModule() {
     });
   }
   function resetVoice() {
+    stopWatch();
     clearTimeout(ringTimer);
     clearTimeout(ringCheck);
     volumeDone.clear();
@@ -1298,6 +1418,7 @@ function createDiscordModule() {
     const selected = await conn.request("GET_SELECTED_VOICE_CHANNEL");
     if (seq === channelSeq) await showChannel(conn, selected);
     setupFailures = 0;
+    startWatch();
   }
   function watchRinging(n, seen = false) {
     clearTimeout(ringCheck);
@@ -1363,6 +1484,187 @@ function createDiscordModule() {
       ctx.broadcast("dms-changed", null);
       void writePlaces();
     }
+    return null;
+  }
+  function clearNotifications(payload) {
+    const { channelId: id, direct } = payload ?? {};
+    if (id !== void 0 && !isSnowflake(id)) throw new import_module.ModuleError((0, import_i18n3.tr)("invalid conversation", "conversation invalide"));
+    const mine = (channelId) => id === void 0 || channelId === id;
+    const next = notifications.filter((n) => !mine(n.channelId) || direct === true && !n.direct || n.id === state.ringing?.id);
+    if (next.length !== notifications.length) {
+      notifications = next;
+      syncUnread();
+      ctx.broadcast("notifications", notifications);
+    }
+    if (places.dms.some((d) => d.unread && mine(d.id))) {
+      places.dms = places.dms.map((d) => d.unread && mine(d.id) ? { ...d, unread: 0 } : d);
+      ctx.broadcast("dms-changed", null);
+      void writePlaces();
+    }
+    return null;
+  }
+  const friendIds = () => new Set(places.friends.map((f) => f.id));
+  const alertChannels = () => new Set(places.favorites.map((p) => p.id).filter((id) => !places.quietChannels.includes(id)));
+  function friendList() {
+    return places.friends.map((f) => ({ ...f, voice: watch.where(f.id) }));
+  }
+  function stopWatch() {
+    clearTimeout(watchTimer);
+    watchTimer = void 0;
+    watchQueue = [];
+    scannedAt = 0;
+    const had = places.friends.some((f) => watch.where(f.id));
+    watch.reset();
+    if (had) ctx.broadcast("friends", friendList());
+  }
+  function startWatch() {
+    if (watchTimer || stopped) return;
+    if (!places.friends.length && !alertChannels().size) return;
+    const conn = ipc;
+    const step = async () => {
+      if (!conn || ipc !== conn || state.status !== "ready") return void (watchTimer = void 0);
+      if (!places.friends.length && !alertChannels().size) return stopWatch();
+      try {
+        if (ctx.clientCount() > 0) {
+          if (watchedAt && Date.now() - watchedAt > WATCH_STALE_MS) watch.reset();
+          watchedAt = Date.now();
+          if (!watchQueue.length) await newRound(conn);
+          const g = watchQueue.shift();
+          if (g) await readGuild(conn, g);
+        }
+      } catch {
+      }
+      if (ipc === conn && watchTimer) watchTimer = setTimeout(step, watchStep);
+    };
+    watchTimer = setTimeout(step, 0);
+  }
+  async function newRound(conn) {
+    const res = await conn.request("GET_GUILDS");
+    watchQueue = (res?.guilds ?? []).filter((g) => isSnowflake(g.id));
+    watchStep = Math.max(WATCH_STEP_MIN_MS, Math.min(WATCH_STEP_MAX_MS, WATCH_ROUND_MS / Math.max(1, watchQueue.length)));
+    if (watch.keepOnly(new Set(watchQueue.map((g) => g.id)), friendIds()).length) ctx.broadcast("friends", friendList());
+  }
+  async function readGuild(conn, g) {
+    const guildId = g.id;
+    const guildIcon = guildIconPath(guildId, g.icon_url);
+    const res = await conn.request("GET_CHANNELS", { guild_id: guildId });
+    const rooms = await Promise.all(
+      (res?.channels ?? []).filter((c) => c.type === GUILD_VOICE || c.type === GUILD_STAGE).map(async (c) => {
+        const spot = { channelId: c.id, channel: c.name, guildId, guild: g.name, guildIcon };
+        try {
+          const ch = await conn.request("GET_CHANNEL", { channel_id: c.id });
+          return { spot, people: (ch?.voice_states ?? []).map(seenPerson).filter((p) => p !== void 0) };
+        } catch {
+          return { spot };
+        }
+      })
+    );
+    if (ipc !== conn) return;
+    const { alerts, changed } = watch.update(guildId, rooms, {
+      friends: friendIds(),
+      channels: alertChannels(),
+      selfId: state.user?.id,
+      myChannel: channel?.id
+    });
+    if (changed.length) {
+      refreshFriends(changed);
+      ctx.broadcast("friends", friendList());
+    }
+    for (const { kind, person, spot } of alerts) {
+      const n = {
+        id: `voice-${person.id}-${Date.now()}`,
+        kind: "voice",
+        channelId: spot.channelId,
+        title: person.name,
+        body: "",
+        icon: person.avatar,
+        timestamp: Date.now(),
+        direct: false,
+        voice: { ...spot, userId: person.id, friend: kind === "friend" }
+      };
+      ctx.broadcast("voice-alert", n);
+    }
+  }
+  function seenPerson(vs) {
+    const u = vs.user;
+    if (!u?.id || u.bot) return void 0;
+    const names = [vs.nick, u.global_name, u.username].filter((x) => !!x);
+    return { id: u.id, name: displayName(u), avatar: avatarPath(u.id, u.avatar), names };
+  }
+  function refreshFriends(ids) {
+    let any = false;
+    places.friends = places.friends.map((f) => {
+      const p = ids.includes(f.id) ? watch.person(f.id) : void 0;
+      if (!p || p.name === f.name && (!p.avatar || p.avatar === f.avatar)) return f;
+      any = true;
+      return { id: f.id, name: p.name.slice(0, 80), avatar: p.avatar ?? f.avatar };
+    });
+    if (any) void writePlaces();
+  }
+  function knownPeople() {
+    const out = /* @__PURE__ */ new Map();
+    const add = (p) => {
+      if (p && p.id !== state.user?.id && !out.has(p.id)) out.set(p.id, { ...p, names: p.names ?? [p.name] });
+    };
+    for (const vs of voiceStates.values()) add(seenPerson(vs));
+    for (const d of places.dms) {
+      d.members?.forEach(add);
+      const id = d.group ? void 0 : /\/avatars\/(\d+)\//.exec(d.icon ?? "")?.[1];
+      if (isSnowflake(id)) add({ id, name: d.name, avatar: d.icon });
+    }
+    for (const p of [...places.favorites, ...places.recents]) watch.inChannel(p.id).forEach(add);
+    return [...out.values()];
+  }
+  function scanAll() {
+    if (Date.now() - scannedAt < SCAN_FRESH_MS) return Promise.resolve();
+    return scanning ??= (async () => {
+      const conn = readyConnection();
+      const res = await conn.request("GET_GUILDS");
+      for (const g of res?.guilds ?? []) {
+        if (ipc !== conn) return;
+        if (isSnowflake(g.id)) await readGuild(conn, g).catch(() => {
+        });
+      }
+      scannedAt = watchedAt = Date.now();
+    })().finally(() => scanning = void 0);
+  }
+  async function listPeople(payload) {
+    const raw = payload?.query;
+    const query = typeof raw === "string" ? raw.trim().slice(0, 40) : "";
+    await scanAll();
+    const known = knownPeople();
+    const list = query ? new Map([...watch.everyone().map((x) => x.person), ...known].map((p) => [p.id, p])) : void 0;
+    const found = list ? [...list.values()].filter((p) => p.id !== state.user?.id).map((p) => ({ p, r: matchRank(p.names, query) + (known.some((k) => k.id === p.id) ? 0.5 : 0) })).filter((x) => x.r >= 1).sort((a, b) => b.r - a.r || a.p.name.localeCompare(b.p.name)).map((x) => x.p) : known;
+    return found.slice(0, MAX_PEOPLE).map((p) => ({ id: p.id, name: p.name, avatar: p.avatar, voice: watch.where(p.id) }));
+  }
+  async function setFriend(payload) {
+    const p = payload ?? {};
+    if (!isSnowflake(p.userId) || p.userId === state.user?.id) throw new import_module.ModuleError((0, import_i18n3.tr)("invalid person", "personne invalide"));
+    const has = places.friends.some((f) => f.id === p.userId);
+    const value = typeof p.value === "boolean" ? p.value : !has;
+    if (value === has) return null;
+    if (value) {
+      if (places.friends.length >= MAX_FRIENDS) throw new import_module.ModuleError((0, import_i18n3.tr)("too many favorite friends", "trop d'amis favoris"));
+      const who = watch.person(p.userId) ?? knownPeople().find((k) => k.id === p.userId);
+      if (!who) throw new import_module.ModuleError((0, import_i18n3.tr)("person not found", "personne introuvable"));
+      places.friends = [...places.friends, { id: who.id, name: who.name.slice(0, 80), avatar: who.avatar }];
+    } else {
+      places.friends = places.friends.filter((f) => f.id !== p.userId);
+    }
+    await writePlaces();
+    ctx.broadcast("friends", friendList());
+    startWatch();
+    return null;
+  }
+  async function setChannelAlert(payload) {
+    const p = payload ?? {};
+    if (!isSnowflake(p.channelId) || !places.favorites.some((f) => f.id === p.channelId)) throw new import_module.ModuleError((0, import_i18n3.tr)("invalid channel", "salon invalide"));
+    const on = typeof p.value === "boolean" ? p.value : places.quietChannels.includes(p.channelId);
+    const others = places.quietChannels.filter((id) => id !== p.channelId);
+    places.quietChannels = on ? others : [...others, p.channelId];
+    await writePlaces();
+    scheduleBroadcast();
+    startWatch();
     return null;
   }
   async function declineCall() {
@@ -1799,8 +2101,10 @@ function createDiscordModule() {
       places.favorites = [...places.favorites, place];
     } else {
       places.favorites = places.favorites.filter((f) => f.id !== p.channelId);
+      places.quietChannels = places.quietChannels.filter((id) => id !== p.channelId);
     }
     await savePlaces();
+    startWatch();
     return null;
   }
   async function setChat(payload) {
@@ -2096,6 +2400,7 @@ function createDiscordModule() {
       clearTimeout(broadcastTimer);
       clearTimeout(ringTimer);
       clearTimeout(ringCheck);
+      clearTimeout(watchTimer);
       keyboard.close();
       disconnect();
     },
@@ -2176,6 +2481,16 @@ function createDiscordModule() {
           return null;
         case "seen":
           return markSeen(payload);
+        case "clear-notifications":
+          return clearNotifications(payload);
+        case "friends":
+          return friendList();
+        case "friend":
+          return setFriend(payload);
+        case "people":
+          return listPeople(payload);
+        case "channel-alert":
+          return setChannelAlert(payload);
         case "answer":
           return answer(payload);
         case "ignore-call":
