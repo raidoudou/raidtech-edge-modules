@@ -1,8 +1,64 @@
 {
   "schema": 1,
   "repo": "raidoudou/raidtech-edge-modules",
-  "generated": "2026-12-24T22:30:22.374Z",
+  "generated": "2026-12-24T22:47:33.913Z",
   "modules": [
+    {
+      "id": "appswap",
+      "version": "1.0.0",
+      "verified": true,
+      "path": "modules/appswap",
+      "files": {
+        "hub.js": {
+          "sha256": "e8e9253901c80a7cecb9bfaca32dcf8c7a1e1b44b895ee8ff68edc7d0f0641c3",
+          "size": 7028
+        },
+        "icon.svg": {
+          "sha256": "c86157c31a8b1563fa87d3c645d3a7545763d276d41b70529c9a9ab6b1ffb9ad",
+          "size": 773
+        },
+        "manifest.json": {
+          "sha256": "67d4ad0bde251f4bf3f86d1593f9495f649f906a463e245d7d0f2bd43734c501",
+          "size": 1203
+        },
+        "view.css": {
+          "sha256": "d3d55b40b9914ef12c8fcaed216480a2e808f40e6e08e3b3fc830fd3f8ab6972",
+          "size": 3378
+        },
+        "view.js": {
+          "sha256": "d48de74b317135d1c731258efb2bdc9a4c3f75d59dd0c901e24b823e5c3050a3",
+          "size": 6642
+        }
+      },
+      "manifest": {
+        "id": "appswap",
+        "name": "AppSwap",
+        "version": "1.0.0",
+        "description": {
+          "en": "Any window of your PC, full screen on the Xeneon: tap it in the list, or drag it there with the mouse. A swipe from the dock's edge brings Raidtech Edge back, and one more tap puts the window exactly where it was.",
+          "fr": "N'importe quelle fenêtre du PC en plein écran sur le Xeneon : touche-la dans la liste, ou glisse-la à la souris. Un glissé depuis le bord du dock ramène Raidtech Edge, et un tap de plus remet la fenêtre exactement où elle était."
+        },
+        "author": "raidoudou",
+        "sdk": 1,
+        "minHub": "0.16.34",
+        "changelog": [
+          {
+            "version": "1.0.0",
+            "notes": [
+              {
+                "en": "First version: the list of open windows, one tap sends one full screen to the Xeneon, drag and drop with the mouse, and the window put back exactly where it was.",
+                "fr": "Première version : la liste des fenêtres ouvertes, un tap en envoie une en plein écran sur le Xeneon, le glisser-déposer à la souris, et la fenêtre remise exactement où elle était."
+              }
+            ]
+          }
+        ],
+        "hub": "hub.js",
+        "view": "view.js",
+        "style": "view.css",
+        "icon": "icon.svg"
+      },
+      "commit": "3578a44ec264764136b3df84622c7ddffc207a17"
+    },
     {
       "id": "arc-raiders",
       "version": "1.13.4",
@@ -496,7 +552,7 @@
         "style": "view.css",
         "icon": "icon.svg"
       },
-      "commit": "fadc8e1e64e36c647ba2a9eb956124370d650a80"
+      "commit": "3578a44ec264764136b3df84622c7ddffc207a17"
     },
     {
       "id": "cockpitswap",
@@ -561,7 +617,7 @@
         "style": "view.css",
         "icon": "icon.svg"
       },
-      "commit": "fadc8e1e64e36c647ba2a9eb956124370d650a80"
+      "commit": "3578a44ec264764136b3df84622c7ddffc207a17"
     },
     {
       "id": "discord",
@@ -800,7 +856,7 @@
           }
         ]
       },
-      "commit": "fadc8e1e64e36c647ba2a9eb956124370d650a80"
+      "commit": "3578a44ec264764136b3df84622c7ddffc207a17"
     },
     {
       "id": "edge-tint",
@@ -870,7 +926,7 @@
           }
         ]
       },
-      "commit": "fadc8e1e64e36c647ba2a9eb956124370d650a80"
+      "commit": "3578a44ec264764136b3df84622c7ddffc207a17"
     },
     {
       "id": "edgeplay",
@@ -1042,7 +1098,7 @@
         "style": "view.css",
         "icon": "icon.svg"
       },
-      "commit": "fadc8e1e64e36c647ba2a9eb956124370d650a80"
+      "commit": "3578a44ec264764136b3df84622c7ddffc207a17"
     },
     {
       "id": "flaresync",
@@ -1225,7 +1281,7 @@
         "style": "view.css",
         "icon": "icon.svg"
       },
-      "commit": "fadc8e1e64e36c647ba2a9eb956124370d650a80"
+      "commit": "3578a44ec264764136b3df84622c7ddffc207a17"
     },
     {
       "id": "helldivers",
@@ -1290,7 +1346,7 @@
         "style": "view.css",
         "icon": "icon.svg"
       },
-      "commit": "fadc8e1e64e36c647ba2a9eb956124370d650a80"
+      "commit": "3578a44ec264764136b3df84622c7ddffc207a17"
     },
     {
       "id": "jellyfin",
@@ -1354,7 +1410,7 @@
         "style": "view.css",
         "icon": "icon.svg"
       },
-      "commit": "fadc8e1e64e36c647ba2a9eb956124370d650a80"
+      "commit": "3578a44ec264764136b3df84622c7ddffc207a17"
     },
     {
       "id": "jellyfin-mpv",
@@ -1412,7 +1468,7 @@
         "style": "view.css",
         "icon": "icon.svg"
       },
-      "commit": "fadc8e1e64e36c647ba2a9eb956124370d650a80"
+      "commit": "3578a44ec264764136b3df84622c7ddffc207a17"
     },
     {
       "id": "liquid-glass",
@@ -1482,7 +1538,7 @@
           }
         ]
       },
-      "commit": "fadc8e1e64e36c647ba2a9eb956124370d650a80"
+      "commit": "3578a44ec264764136b3df84622c7ddffc207a17"
     },
     {
       "id": "notch",
@@ -1552,7 +1608,7 @@
           }
         ]
       },
-      "commit": "fadc8e1e64e36c647ba2a9eb956124370d650a80"
+      "commit": "3578a44ec264764136b3df84622c7ddffc207a17"
     },
     {
       "id": "sound-aura",
@@ -1622,7 +1678,7 @@
           }
         ]
       },
-      "commit": "fadc8e1e64e36c647ba2a9eb956124370d650a80"
+      "commit": "3578a44ec264764136b3df84622c7ddffc207a17"
     }
   ],
   "revoked": []
