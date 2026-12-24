@@ -29,16 +29,16 @@ var __toESM = (mod, isNodeMode, target) => (target = mod != null ? __create(__ge
 ));
 var __toCommonJS = (mod) => __copyProps(__defProp({}, "__esModule", { value: true }), mod);
 
-// hub-lib:x:\dev\raidtech edge\.claude\worktrees\cockpitswap-logo\apps\hub\src\i18n.ts
+// hub-lib:x:\dev\raidtech edge\.claude\worktrees\window-edge-009aa2\apps\hub\src\i18n.ts
 var require_i18n = __commonJS({
-  "hub-lib:x:\\dev\\raidtech edge\\.claude\\worktrees\\cockpitswap-logo\\apps\\hub\\src\\i18n.ts"(exports2, module2) {
+  "hub-lib:x:\\dev\\raidtech edge\\.claude\\worktrees\\window-edge-009aa2\\apps\\hub\\src\\i18n.ts"(exports2, module2) {
     module2.exports = globalThis.RaidtechEdgeHub.i18n;
   }
 });
 
-// hub-lib:x:\dev\raidtech edge\.claude\worktrees\cockpitswap-logo\apps\hub\src\module.ts
+// hub-lib:x:\dev\raidtech edge\.claude\worktrees\window-edge-009aa2\apps\hub\src\module.ts
 var require_module = __commonJS({
-  "hub-lib:x:\\dev\\raidtech edge\\.claude\\worktrees\\cockpitswap-logo\\apps\\hub\\src\\module.ts"(exports2, module2) {
+  "hub-lib:x:\\dev\\raidtech edge\\.claude\\worktrees\\window-edge-009aa2\\apps\\hub\\src\\module.ts"(exports2, module2) {
     module2.exports = globalThis.RaidtechEdgeHub.module;
   }
 });
@@ -116,6 +116,7 @@ var COCKPITSWAP_ID = "cockpitswap";
 var POLL_MS = 3e3;
 var START_WAIT_MS = 3e4;
 var SETTLE_MS = 1500;
+var WINDOW_WAIT_MS = 15e3;
 function run(file, args, ms = 8e3) {
   return new Promise(
     (resolve, reject) => (0, import_node_child_process.execFile)(file, args, { windowsHide: true, timeout: ms }, (err, out) => err ? reject(err) : resolve(String(out)))
@@ -129,6 +130,7 @@ if ($d.ShowDialog($owner) -eq 'OK') { [Console]::Out.Write($d.FileName) }
 $owner.Close()`;
 var realDeps = {
   screen: () => globalThis.RaidtechEdgeHub?.screen,
+  windows: () => globalThis.RaidtechEdgeHub?.windows,
   async running() {
     return listsSpooner(await run("tasklist.exe", ["/FI", "IMAGENAME eq SpoonerSystems.exe", "/FO", "CSV", "/NH"]));
   },
@@ -173,7 +175,7 @@ function createCockpitSwapModule(deps = realDeps) {
   let starting = false;
   let clients = 0;
   let timer;
-  let unsubscribe;
+  const unsubscribe = [];
   let missed = 0;
   const file = () => ctx ? import_node_path2.default.join(ctx.dir, "cockpitswap.json") : "";
   const save = () => {
@@ -192,12 +194,15 @@ function createCockpitSwapModule(deps = realDeps) {
     const s = deps.screen()?.state();
     return !!s?.aside && s.owner === COCKPITSWAP_ID;
   };
+  const canPlace = () => !!deps.windows()?.available();
   const state = () => ({
     screen: !!deps.screen()?.available(),
     found: !!exe,
     ...exe ? { folder: import_node_path2.default.basename(appRoot(exe)) } : {},
     running,
     ...exe ? { mode: deps.readMode(exe) } : {},
+    canPlace: canPlace(),
+    placed: deps.windows()?.state().owner === COCKPITSWAP_ID,
     aside: aside(),
     starting
   });
@@ -243,6 +248,17 @@ function createCockpitSwapModule(deps = realDeps) {
       timer = void 0;
     }
   };
+  const placeWindow = async (windows, from) => {
+    if (windows.show(COCKPITSWAP_ID)) return;
+    const until = deps.now() + WINDOW_WAIT_MS;
+    for (; ; ) {
+      const mine = (await windows.list()).find((w) => w.exe?.toLowerCase() === from.toLowerCase());
+      if (mine) return void await windows.send(COCKPITSWAP_ID, mine.id);
+      if (deps.now() >= until)
+        throw new import_module.ModuleError((0, import_i18n.tr)("The window of Spooner Systems did not open.", "La fen\xEAtre de Spooner Systems ne s'est pas ouverte."));
+      await deps.wait(500);
+    }
+  };
   const swap = async () => {
     const screen = deps.screen();
     if (!screen?.available())
@@ -255,7 +271,9 @@ function createCockpitSwapModule(deps = realDeps) {
     await locate();
     if (!exe)
       throw new import_module.ModuleError((0, import_i18n.tr)("Spooner Systems is not on this PC yet.", "Spooner Systems n'est pas encore sur ce PC."));
-    if (deps.readMode(exe) === "window")
+    const floating = deps.readMode(exe) === "window";
+    const windows = floating && canPlace() ? deps.windows() : void 0;
+    if (floating && !windows)
       throw new import_module.ModuleError(
         (0, import_i18n.tr)(
           "Spooner Systems is set to a floating window: in its Settings > GENERAL > SCREEN, choose FILL THE SCREEN or AUTOMATIC.",
@@ -284,31 +302,36 @@ function createCockpitSwapModule(deps = realDeps) {
         }
         if (!running)
           throw new import_module.ModuleError((0, import_i18n.tr)("Spooner Systems did not start.", "Spooner Systems ne s'est pas lanc\xE9."));
-        await deps.wait(SETTLE_MS);
+        if (!floating) await deps.wait(SETTLE_MS);
       } finally {
         starting = false;
       }
     }
     missed = 0;
-    screen.stepAside(COCKPITSWAP_ID);
+    if (windows) await placeWindow(windows, exe);
+    else screen.stepAside(COCKPITSWAP_ID);
     schedule();
     push();
     return state();
   };
   return {
-    info: { id: COCKPITSWAP_ID, name: "CockpitSwap", version: "1.0.0" },
+    info: { id: COCKPITSWAP_ID, name: "CockpitSwap", version: "1.1.0" },
     start(context) {
       ctx = context;
       load();
-      unsubscribe = deps.screen()?.onChange(() => {
+      const changed = () => {
         schedule();
         push();
-      });
+      };
+      const offs = [deps.screen()?.onChange(changed), deps.windows()?.onChange(changed)];
+      for (const off of offs) if (off) unsubscribe.push(off);
     },
-    stop() {
+    async stop() {
       if (timer) clearInterval(timer);
       timer = void 0;
-      unsubscribe?.();
+      for (const off of unsubscribe.splice(0)) off();
+      await deps.windows()?.giveBack(COCKPITSWAP_ID).catch(() => {
+      });
       if (aside()) deps.screen()?.comeBack(COCKPITSWAP_ID);
     },
     onClientsChanged(count) {
@@ -322,6 +345,9 @@ function createCockpitSwapModule(deps = realDeps) {
           return state();
         case "swap":
           return swap();
+        case "back":
+          await deps.windows()?.giveBack(COCKPITSWAP_ID);
+          return state();
         case "site":
           deps.openSite();
           return state();

@@ -2,7 +2,8 @@
 
 Hands the XENEON EDGE over to **Spooner Systems**, the free Star Citizen cockpit dashboard, and back: one tap starts it
 and steps Raidtech Edge's window aside for its window, a swipe from the dock's edge brings Raidtech Edge back. Needs
-Raidtech Edge Hub 0.16.31 or newer, with the hub's own window on the Xeneon (not inside iCUE).
+Raidtech Edge Hub 0.16.31 or newer, with the hub's own window on the Xeneon (not inside iCUE);
+set to a floating window, Spooner Systems needs hub 0.16.34 or newer.
 
 Spooner Systems is not included: it is a separate free app by CitizenSpooner, installed from its official page
 (https://systems.citizenspooner.com). CockpitSwap only starts the copy the user installed. Not affiliated with
