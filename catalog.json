@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "repo": "raidoudou/raidtech-edge-modules",
-  "generated": "2026-12-24T22:16:13.525Z",
+  "generated": "2026-12-24T22:30:22.374Z",
   "modules": [
     {
       "id": "arc-raiders",
@@ -496,7 +496,7 @@
         "style": "view.css",
         "icon": "icon.svg"
       },
-      "commit": "6563f889ae9e483dcfb2ec2d4817b7bcd82e6618"
+      "commit": "fadc8e1e64e36c647ba2a9eb956124370d650a80"
     },
     {
       "id": "cockpitswap",
@@ -561,7 +561,7 @@
         "style": "view.css",
         "icon": "icon.svg"
       },
-      "commit": "6563f889ae9e483dcfb2ec2d4817b7bcd82e6618"
+      "commit": "fadc8e1e64e36c647ba2a9eb956124370d650a80"
     },
     {
       "id": "discord",
@@ -800,7 +800,7 @@
           }
         ]
       },
-      "commit": "6563f889ae9e483dcfb2ec2d4817b7bcd82e6618"
+      "commit": "fadc8e1e64e36c647ba2a9eb956124370d650a80"
     },
     {
       "id": "edge-tint",
@@ -870,7 +870,7 @@
           }
         ]
       },
-      "commit": "6563f889ae9e483dcfb2ec2d4817b7bcd82e6618"
+      "commit": "fadc8e1e64e36c647ba2a9eb956124370d650a80"
     },
     {
       "id": "edgeplay",
@@ -1042,7 +1042,7 @@
         "style": "view.css",
         "icon": "icon.svg"
       },
-      "commit": "6563f889ae9e483dcfb2ec2d4817b7bcd82e6618"
+      "commit": "fadc8e1e64e36c647ba2a9eb956124370d650a80"
     },
     {
       "id": "flaresync",
@@ -1225,7 +1225,7 @@
         "style": "view.css",
         "icon": "icon.svg"
       },
-      "commit": "6563f889ae9e483dcfb2ec2d4817b7bcd82e6618"
+      "commit": "fadc8e1e64e36c647ba2a9eb956124370d650a80"
     },
     {
       "id": "helldivers",
@@ -1290,7 +1290,7 @@
         "style": "view.css",
         "icon": "icon.svg"
       },
-      "commit": "6563f889ae9e483dcfb2ec2d4817b7bcd82e6618"
+      "commit": "fadc8e1e64e36c647ba2a9eb956124370d650a80"
     },
     {
       "id": "jellyfin",
@@ -1354,7 +1354,7 @@
         "style": "view.css",
         "icon": "icon.svg"
       },
-      "commit": "6563f889ae9e483dcfb2ec2d4817b7bcd82e6618"
+      "commit": "fadc8e1e64e36c647ba2a9eb956124370d650a80"
     },
     {
       "id": "jellyfin-mpv",
@@ -1412,7 +1412,7 @@
         "style": "view.css",
         "icon": "icon.svg"
       },
-      "commit": "6563f889ae9e483dcfb2ec2d4817b7bcd82e6618"
+      "commit": "fadc8e1e64e36c647ba2a9eb956124370d650a80"
     },
     {
       "id": "liquid-glass",
@@ -1482,7 +1482,7 @@
           }
         ]
       },
-      "commit": "6563f889ae9e483dcfb2ec2d4817b7bcd82e6618"
+      "commit": "fadc8e1e64e36c647ba2a9eb956124370d650a80"
     },
     {
       "id": "notch",
@@ -1552,7 +1552,7 @@
           }
         ]
       },
-      "commit": "6563f889ae9e483dcfb2ec2d4817b7bcd82e6618"
+      "commit": "fadc8e1e64e36c647ba2a9eb956124370d650a80"
     },
     {
       "id": "sound-aura",
@@ -1622,7 +1622,7 @@
           }
         ]
       },
-      "commit": "6563f889ae9e483dcfb2ec2d4817b7bcd82e6618"
+      "commit": "fadc8e1e64e36c647ba2a9eb956124370d650a80"
     }
   ],
   "revoked": []
