@@ -1,11 +1,67 @@
 {
   "schema": 1,
   "repo": "raidoudou/raidtech-edge-modules",
-  "generated": "2026-12-24T20:33:53.626Z",
+  "generated": "2026-12-24T22:47:59.096Z",
   "modules": [
     {
+      "id": "appswap",
+      "version": "1.0.0",
+      "verified": true,
+      "path": "modules/appswap",
+      "files": {
+        "hub.js": {
+          "sha256": "e8e9253901c80a7cecb9bfaca32dcf8c7a1e1b44b895ee8ff68edc7d0f0641c3",
+          "size": 7028
+        },
+        "icon.svg": {
+          "sha256": "c86157c31a8b1563fa87d3c645d3a7545763d276d41b70529c9a9ab6b1ffb9ad",
+          "size": 773
+        },
+        "manifest.json": {
+          "sha256": "67d4ad0bde251f4bf3f86d1593f9495f649f906a463e245d7d0f2bd43734c501",
+          "size": 1203
+        },
+        "view.css": {
+          "sha256": "d3d55b40b9914ef12c8fcaed216480a2e808f40e6e08e3b3fc830fd3f8ab6972",
+          "size": 3378
+        },
+        "view.js": {
+          "sha256": "d48de74b317135d1c731258efb2bdc9a4c3f75d59dd0c901e24b823e5c3050a3",
+          "size": 6642
+        }
+      },
+      "manifest": {
+        "id": "appswap",
+        "name": "AppSwap",
+        "version": "1.0.0",
+        "description": {
+          "en": "Any window of your PC, full screen on the Xeneon: tap it in the list, or drag it there with the mouse. A swipe from the dock's edge brings Raidtech Edge back, and one more tap puts the window exactly where it was.",
+          "fr": "N'importe quelle fenêtre du PC en plein écran sur le Xeneon : touche-la dans la liste, ou glisse-la à la souris. Un glissé depuis le bord du dock ramène Raidtech Edge, et un tap de plus remet la fenêtre exactement où elle était."
+        },
+        "author": "raidoudou",
+        "sdk": 1,
+        "minHub": "0.16.34",
+        "changelog": [
+          {
+            "version": "1.0.0",
+            "notes": [
+              {
+                "en": "First version: the list of open windows, one tap sends one full screen to the Xeneon, drag and drop with the mouse, and the window put back exactly where it was.",
+                "fr": "Première version : la liste des fenêtres ouvertes, un tap en envoie une en plein écran sur le Xeneon, le glisser-déposer à la souris, et la fenêtre remise exactement où elle était."
+              }
+            ]
+          }
+        ],
+        "hub": "hub.js",
+        "view": "view.js",
+        "style": "view.css",
+        "icon": "icon.svg"
+      },
+      "commit": "e61c269a401117cff315fbdd7557cc87ebaa18f4"
+    },
+    {
       "id": "arc-raiders",
-      "version": "1.13.3",
+      "version": "1.13.4",
       "verified": true,
       "path": "modules/arc-raiders",
       "files": {
@@ -334,16 +390,16 @@
           "size": 251979
         },
         "hub.js": {
-          "sha256": "4eb3d34ce97fc269762adf1187ca2e608d61cf3289db050d12b30f3c17450dd9",
-          "size": 27852
+          "sha256": "36eccaffc382499fdab3f52a00fc5be7b619b3c9293e9714c9813c1dbd4f4747",
+          "size": 28002
         },
         "icon.svg": {
           "sha256": "a9853c7878e339ff3561592329715c3fe0c6eaa4a49ba364a30b935989e51d74",
           "size": 876
         },
         "manifest.json": {
-          "sha256": "fcba6d97b5441250d0dfe52609f503e6ce17959e1c462b9e09eed5cadf8b210c",
-          "size": 7078
+          "sha256": "bd26413f6b838c51bdcdc597685ce4a4eacb747eb2ad9f4e0214ca3095c1e78f",
+          "size": 7540
         },
         "view.css": {
           "sha256": "df134b9b3fc1e41c87181923f44f9fd664f92e08f6b592c0c54c7ee9dda66f98",
@@ -357,7 +413,7 @@
       "manifest": {
         "id": "arc-raiders",
         "name": "RaiderFlare",
-        "version": "1.13.3",
+        "version": "1.13.4",
         "description": {
           "en": "An unofficial Edge for ARC Raiders on your Xeneon: in a raid, your health, shield, stamina, ammo and carry load, with the flashlight, map, inventory, push-to-talk and emote keys; between raids, the map conditions of your region with a reminder before your favorites, and the 24 ARC met on each map (how tough, how many, weak point, XP). Map conditions from Embark (MetaForge as a backup), ARC data from arctracker.io and RaidTheory's arcraiders-data. Not affiliated with Embark Studios.",
           "fr": "Un Edge non officiel pour ARC Raiders sur ton Xeneon : en raid, ta santé, ton bouclier, ton endurance, tes munitions et ton poids porté, avec les touches lampe, carte, inventaire, push-to-talk et emotes ; entre deux raids, les conditions des cartes de ta région avec un rappel avant tes favoris, et les 24 ARC de chaque carte (résistance, nombre, point faible, XP). Conditions des cartes par Embark (MetaForge en secours), données des ARC par arctracker.io et arcraiders-data de RaidTheory. Sans lien avec Embark Studios."
@@ -366,6 +422,15 @@
         "sdk": 1,
         "minHub": "0.14.0",
         "changelog": [
+          {
+            "version": "1.13.4",
+            "notes": [
+              {
+                "en": "Updated or uninstalled while it was downloading the map conditions, RaiderFlare no longer goes on downloading them in the background until the hub restarts.",
+                "fr": "Mis à jour ou désinstallé pendant qu'il téléchargeait les conditions des cartes, RaiderFlare ne continue plus de les télécharger en arrière-plan jusqu'au redémarrage du hub."
+              }
+            ]
+          },
           {
             "version": "1.13.3",
             "notes": [
@@ -487,39 +552,39 @@
         "style": "view.css",
         "icon": "icon.svg"
       },
-      "commit": "b4aa1f873804a56ca0f39137aec728cc14669c19"
+      "commit": "e61c269a401117cff315fbdd7557cc87ebaa18f4"
     },
     {
       "id": "cockpitswap",
-      "version": "1.0.1",
+      "version": "1.1.0",
       "verified": true,
       "path": "modules/cockpitswap",
       "files": {
         "hub.js": {
-          "sha256": "c630f43922e4667cafabc2e788ee242d624ef5202c3ad09b9f9012ae3a9193e7",
-          "size": 12882
+          "sha256": "22a41dc5ca524b436b45606d9d88cf7811dc60eb9ea462b07376d56681b42aa5",
+          "size": 14226
         },
         "icon.svg": {
           "sha256": "c019853fc480bd7685e7c9bf444b0c3b36ceb36fc8d90af78b39793f39022d0a",
           "size": 1846
         },
         "manifest.json": {
-          "sha256": "1d38b0cddb40c9c5b043d321f8d1bf35d68a1d2acddbc3e444fee4ef32591a0b",
-          "size": 1837
+          "sha256": "41a2eb24ffd209c2015ff343416ebab5af508b58f50181523ba6496a72943a3a",
+          "size": 2304
         },
         "view.css": {
           "sha256": "6550b00d1e59751bc37573648122f64912d4ee2978c56a2c54817fb01e767c1d",
           "size": 1832
         },
         "view.js": {
-          "sha256": "f4346646887a37d990e46fec70ff76ccbc43e3e8c41c1a0b8f20d59cfaeb49be",
-          "size": 9129
+          "sha256": "50c37cecf1756a7af81b90250d49175f35aeea1551870d104f7cd52abe9eea60",
+          "size": 9294
         }
       },
       "manifest": {
         "id": "cockpitswap",
         "name": "CockpitSwap",
-        "version": "1.0.1",
+        "version": "1.1.0",
         "description": {
           "en": "Hands your Xeneon over to Spooner Systems, the free Star Citizen cockpit dashboard, and back: one tap starts it and makes room for its window, a swipe from the dock's edge brings Raidtech Edge back. Works with the copy of Spooner Systems you installed (not included, not affiliated).",
           "fr": "Passe ton Xeneon à Spooner Systems, le tableau de bord de cockpit gratuit pour Star Citizen, et revient : un tap le lance et fait de la place à sa fenêtre, un glissé depuis le bord du dock ramène Raidtech Edge. Marche avec la copie de Spooner Systems que tu as installée (non incluse, sans lien avec ses auteurs)."
@@ -528,6 +593,15 @@
         "sdk": 1,
         "minHub": "0.16.31",
         "changelog": [
+          {
+            "version": "1.1.0",
+            "notes": [
+              {
+                "en": "Spooner Systems set to a floating window works too: the hub puts its window full screen on the Xeneon, and a button puts it back where it was (hub 0.16.34 or newer).",
+                "fr": "Spooner Systems réglé en fenêtre flottante marche aussi : le hub met sa fenêtre en plein écran sur le Xeneon, et un bouton la remet à sa place (hub 0.16.34 ou plus récent)."
+              }
+            ]
+          },
           {
             "version": "1.0.1",
             "notes": [
@@ -552,7 +626,7 @@
         "style": "view.css",
         "icon": "icon.svg"
       },
-      "commit": "b4aa1f873804a56ca0f39137aec728cc14669c19"
+      "commit": "e61c269a401117cff315fbdd7557cc87ebaa18f4"
     },
     {
       "id": "discord",
@@ -791,7 +865,7 @@
           }
         ]
       },
-      "commit": "b4aa1f873804a56ca0f39137aec728cc14669c19"
+      "commit": "e61c269a401117cff315fbdd7557cc87ebaa18f4"
     },
     {
       "id": "edge-tint",
@@ -861,7 +935,7 @@
           }
         ]
       },
-      "commit": "b4aa1f873804a56ca0f39137aec728cc14669c19"
+      "commit": "e61c269a401117cff315fbdd7557cc87ebaa18f4"
     },
     {
       "id": "edgeplay",
@@ -1033,7 +1107,7 @@
         "style": "view.css",
         "icon": "icon.svg"
       },
-      "commit": "b4aa1f873804a56ca0f39137aec728cc14669c19"
+      "commit": "e61c269a401117cff315fbdd7557cc87ebaa18f4"
     },
     {
       "id": "flaresync",
@@ -1216,25 +1290,25 @@
         "style": "view.css",
         "icon": "icon.svg"
       },
-      "commit": "b4aa1f873804a56ca0f39137aec728cc14669c19"
+      "commit": "e61c269a401117cff315fbdd7557cc87ebaa18f4"
     },
     {
       "id": "helldivers",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "verified": true,
       "path": "modules/helldivers",
       "files": {
         "hub.js": {
-          "sha256": "1ea161de7f1dea150893ed7384a101c150f46174028595a562d85911f9e2dab4",
-          "size": 31176
+          "sha256": "c75090e7a77088b6bdef0f1b2cf48637ad20c3745647838bcad0e3d1d6943d73",
+          "size": 31366
         },
         "icon.svg": {
           "sha256": "c049640998db68b7e3e1d5c3d0f2762e0c6781e6eb4baba3d806613e37a79c6e",
           "size": 828
         },
         "manifest.json": {
-          "sha256": "80ac85d176ba1dde2e13feb515777618a8c6edd51d9711deb124216a7adba46e",
-          "size": 1816
+          "sha256": "42d449f26605301eb5c555ee4012ddaf3e7beb1e8859ad8f1b67c5dc62a7536c",
+          "size": 2254
         },
         "view.css": {
           "sha256": "95601981effb1f704b734e6567050ef2b79ff46bb83ba39e08acf28ff00b28ac",
@@ -1248,7 +1322,7 @@
       "manifest": {
         "id": "helldivers",
         "name": "DiverLink",
-        "version": "1.0.0",
+        "version": "1.0.1",
         "description": {
           "en": "An unofficial Edge for Helldivers 2 on your Xeneon: the Galactic War at a glance. The Major Order with each objective and its time left, the planets fought over now (liberation or defense, how far along, Helldivers there, time before a defense is lost), and the dispatches from Super Earth, in English or French. The Edge Island tells you when a new order comes, a defense starts, or a planet is liberated, held or lost. War data from the game's servers. Not affiliated with Arrowhead Game Studios or Sony Interactive Entertainment.",
           "fr": "Un Edge non officiel pour Helldivers 2 sur ton Xeneon : la Guerre galactique en un coup d'œil. L'ordre prioritaire avec chaque objectif et le temps restant, les planètes où l'on se bat (libération ou défense, avancée, Helldivers présents, temps avant qu'une défense soit perdue), et les dépêches de Super-Terre, en français ou en anglais. L'Edge Island te prévient d'un nouvel ordre, d'une défense qui commence, ou d'une planète libérée, tenue ou perdue. Données de la guerre depuis les serveurs du jeu. Sans lien avec Arrowhead Game Studios ni Sony Interactive Entertainment."
@@ -1257,6 +1331,15 @@
         "sdk": 1,
         "minHub": "0.16.5",
         "changelog": [
+          {
+            "version": "1.0.1",
+            "notes": [
+              {
+                "en": "Updated or uninstalled while it was reading the war, DiverLink no longer goes on asking the game's servers in the background until the hub restarts.",
+                "fr": "Mis à jour ou désinstallé pendant qu'il lisait la guerre, DiverLink ne continue plus d'interroger les serveurs du jeu en arrière-plan jusqu'au redémarrage du hub."
+              }
+            ]
+          },
           {
             "version": "1.0.0",
             "notes": [
@@ -1272,7 +1355,7 @@
         "style": "view.css",
         "icon": "icon.svg"
       },
-      "commit": "b4aa1f873804a56ca0f39137aec728cc14669c19"
+      "commit": "e61c269a401117cff315fbdd7557cc87ebaa18f4"
     },
     {
       "id": "jellyfin",
@@ -1336,7 +1419,7 @@
         "style": "view.css",
         "icon": "icon.svg"
       },
-      "commit": "b4aa1f873804a56ca0f39137aec728cc14669c19"
+      "commit": "e61c269a401117cff315fbdd7557cc87ebaa18f4"
     },
     {
       "id": "jellyfin-mpv",
@@ -1394,7 +1477,7 @@
         "style": "view.css",
         "icon": "icon.svg"
       },
-      "commit": "b4aa1f873804a56ca0f39137aec728cc14669c19"
+      "commit": "e61c269a401117cff315fbdd7557cc87ebaa18f4"
     },
     {
       "id": "liquid-glass",
@@ -1464,7 +1547,7 @@
           }
         ]
       },
-      "commit": "b4aa1f873804a56ca0f39137aec728cc14669c19"
+      "commit": "e61c269a401117cff315fbdd7557cc87ebaa18f4"
     },
     {
       "id": "notch",
@@ -1534,7 +1617,7 @@
           }
         ]
       },
-      "commit": "b4aa1f873804a56ca0f39137aec728cc14669c19"
+      "commit": "e61c269a401117cff315fbdd7557cc87ebaa18f4"
     },
     {
       "id": "sound-aura",
@@ -1604,7 +1687,7 @@
           }
         ]
       },
-      "commit": "b4aa1f873804a56ca0f39137aec728cc14669c19"
+      "commit": "e61c269a401117cff315fbdd7557cc87ebaa18f4"
     }
   ],
   "revoked": []
