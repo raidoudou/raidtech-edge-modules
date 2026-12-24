@@ -59,6 +59,7 @@ module.exports = __toCommonJS(hub_exports);
 
 // apps/hub/src/modules/discord/index.ts
 var import_node_child_process2 = require("node:child_process");
+var import_node_crypto4 = require("node:crypto");
 var import_node_fs = __toESM(require("node:fs"), 1);
 var import_promises2 = __toESM(require("node:fs/promises"), 1);
 var import_node_path2 = __toESM(require("node:path"), 1);
@@ -412,10 +413,17 @@ function parseDiscordConfig(raw) {
   const redirectUri = typeof v.redirectUri === "string" && v.redirectUri.trim() ? v.redirectUri.trim() : "http://localhost";
   if (!clientId && !clientSecret) return { warnings: [] };
   const warnings = [];
-  if (!SNOWFLAKE_RE.test(clientId)) warnings.push('"clientId" must be the numeric Application ID');
-  if (!clientSecret) warnings.push('"clientSecret" is required');
+  if (!SNOWFLAKE_RE.test(clientId)) warnings.push((0, import_i18n2.tr)("The Client ID must be the long number shown as \u201CApplication ID\u201D on the Discord developer page", "Le Client ID doit \xEAtre le long nombre affich\xE9 comme \xAB Application ID \xBB sur la page d\xE9veloppeur de Discord"));
+  if (!clientSecret) warnings.push((0, import_i18n2.tr)("The Client Secret is missing", "Le Client Secret manque"));
   if (warnings.length) return { warnings };
   return { config: { clientId, clientSecret, redirectUri }, warnings };
+}
+function configProblem(oauthError, message) {
+  const where = (0, import_i18n2.tr)(" Fix it in \u201CDiscord settings\u2026\u201D (right-click the hub's icon).", " Corrige-le dans \xAB Configurer Discord\u2026 \xBB (clic droit sur l'ic\xF4ne du hub).");
+  if (/redirect/i.test(message)) return (0, import_i18n2.tr)("Add http://localhost in OAuth2 \u203A Redirects of your Discord application, then try again.", "Ajoute http://localhost dans OAuth2 \u203A Redirects de ton application Discord, puis r\xE9essaie.");
+  if (oauthError === "invalid_client") return (0, import_i18n2.tr)("Discord refuses the Client Secret: it is wrong, or was reset.", "Discord refuse le Client Secret : il est faux, ou a \xE9t\xE9 r\xE9initialis\xE9.") + where;
+  if (/client.?id/i.test(message)) return (0, import_i18n2.tr)("Discord does not know this Client ID.", "Discord ne conna\xEEt pas ce Client ID.") + where;
+  return void 0;
 }
 function parseTokens(raw, clientId) {
   const v = raw && typeof raw === "object" ? raw : {};
@@ -557,7 +565,7 @@ function emojiPath(id) {
   return isSnowflake(id) ? `/m/${DISCORD_ID}/emojis/${id}.png` : void 0;
 }
 var TOKEN_RE = /<@!?(\d+)>|<@&\d+>|<#\d+>|<(a?):(\w+):(\d+)>|<t:(\d+)(?::\w)?>|<?(https?:\/\/(?:(?!\|\|)[^\s<>])*[^\s<>.,;:!?)\]'"|*~])>?/g;
-function parseParts(content, mentions = []) {
+function parseParts(content, mentions = [], channelName = () => void 0) {
   const names = new Map(mentions.map((u) => [u.id, displayName(u)]));
   const parts = [];
   const text = (v) => {
@@ -573,7 +581,7 @@ function parseParts(content, mentions = []) {
     const [whole, userId, , emojiName, emojiId, unix, url] = m;
     if (userId) parts.push({ t: "mention", v: `@${names.get(userId) ?? (0, import_i18n2.tr)("user", "utilisateur")}` });
     else if (whole.startsWith("<@&")) parts.push({ t: "mention", v: (0, import_i18n2.tr)("@role", "@r\xF4le") });
-    else if (whole.startsWith("<#")) parts.push({ t: "mention", v: (0, import_i18n2.tr)("#channel", "#salon") });
+    else if (whole.startsWith("<#")) parts.push({ t: "mention", v: `#${channelName(whole.slice(2, -1)) ?? (0, import_i18n2.tr)("channel", "salon")}` });
     else if (emojiId && emojiName) parts.push({ t: "emoji", name: emojiName, src: emojiPath(emojiId) });
     else if (unix)
       text(new Date(Number(unix) * 1e3).toLocaleString((0, import_i18n2.getLang)() === "fr" ? "fr-FR" : "en-GB", { day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit" }));
@@ -611,12 +619,12 @@ function clip(text, max) {
   if (!text) return void 0;
   return text.length > max ? `${text.slice(0, max - 1)}\u2026` : text;
 }
-function toMessage(m, media = new MediaRegistry(), findReply = () => void 0, selfId) {
+function toMessage(m, media = new MediaRegistry(), findReply = () => void 0, selfId, channelName) {
   const author = m.author;
   if (typeof m.id !== "string" || !author || typeof author.id !== "string") return void 0;
   const ts = Date.parse(m.timestamp ?? "");
   const links = /* @__PURE__ */ new Set();
-  const parts = parseParts(m.content ?? "", m.mentions);
+  const parts = parseParts(m.content ?? "", m.mentions, channelName);
   for (const p of parts) if (p.t === "link") links.add(p.v);
   const attachments = (m.attachments ?? []).map((a) => {
     const kind = attachmentKind(a);
@@ -868,6 +876,38 @@ function cleanOutgoing(text) {
   return t ? t.slice(0, 2e3) : void 0;
 }
 
+// apps/hub/src/modules/discord/profiles.ts
+var MAX_PROFILES = 8;
+var MAX_PROFILE_PEOPLE = 200;
+function cleanProfileName(name) {
+  return typeof name === "string" && name.replace(/\s+/g, " ").trim().slice(0, 24) || void 0;
+}
+function peopleOf(users) {
+  return users.filter((u) => !u.self).map((u) => ({ id: u.id, name: u.name, avatar: u.avatar, volume: u.volume, localMute: u.localMute }));
+}
+function mergePeople(old, now) {
+  const here = new Set(now.map((p) => p.id));
+  return [...now, ...old.filter((p) => !here.has(p.id))].slice(0, MAX_PROFILE_PEOPLE);
+}
+function parseProfiles(raw) {
+  const seen = /* @__PURE__ */ new Set();
+  const out = [];
+  for (const v of Array.isArray(raw) ? raw : []) {
+    const p = v ?? {};
+    const name = cleanProfileName(p.name);
+    if (typeof p.id !== "string" || !p.id || seen.has(p.id) || !name) continue;
+    seen.add(p.id);
+    const people = (Array.isArray(p.people) ? p.people : []).flatMap((x) => {
+      const q = x ?? {};
+      const volume = clamp(q.volume, 0, 200);
+      if (!isSnowflake(q.id) || volume === void 0) return [];
+      return [{ id: q.id, name: typeof q.name === "string" ? q.name.slice(0, 80) : "?", avatar: isAvatarPath(q.avatar) ? q.avatar : void 0, volume, localMute: q.localMute === true }];
+    });
+    out.push({ id: p.id, name, people: mergePeople([], people) });
+  }
+  return out.slice(0, MAX_PROFILES);
+}
+
 // apps/hub/src/modules/discord/index.ts
 var RETRY_MS = 5e3;
 var REJECTED_RETRY_MS = 6e4;
@@ -899,6 +939,7 @@ function membersOf(ch, old, selfId) {
 var DM_CALLS_MAX = 15;
 var MAX_NOTIFICATIONS = 50;
 var RING_MS = 45e3;
+var RING_CHECK_MS = 1500;
 var OAuthError = class extends Error {
   error;
   constructor(error, message) {
@@ -946,7 +987,14 @@ function createDiscordModule() {
   const unreadIds = /* @__PURE__ */ new Set();
   let ringTimer;
   const keyboard = new DiscordKeyboard();
+  let ringCheck;
   const guildNames = /* @__PURE__ */ new Map();
+  const channelNames = /* @__PURE__ */ new Map();
+  const namedGuilds = /* @__PURE__ */ new Set();
+  let profiles = [];
+  let writeProfiles = async () => {
+  };
+  const volumeDone = /* @__PURE__ */ new Set();
   let channel = null;
   let subscribedChannel;
   let channelSeq = 0;
@@ -960,6 +1008,7 @@ function createDiscordModule() {
   let chatSeq = 0;
   let messages = [];
   const messageLinks = /* @__PURE__ */ new Map();
+  const unnamed = /* @__PURE__ */ new Map();
   const media = new MediaRegistry();
   function snapshot() {
     return {
@@ -1010,7 +1059,10 @@ function createDiscordModule() {
   }
   function resetVoice() {
     clearTimeout(ringTimer);
-    state = { ...state, ringing: null, video: false, screenshare: false };
+    clearTimeout(ringCheck);
+    volumeDone.clear();
+    unnamed.clear();
+    state = { ...state, ringing: null, video: false, screenshare: false, volumeProfile: void 0 };
     channel = null;
     subscribedChannel = void 0;
     voiceStates.clear();
@@ -1146,7 +1198,7 @@ function createDiscordModule() {
         scheduleRetry(Math.min(REJECTED_RETRY_MS, RETRY_MS * 2 ** setupFailures++));
       } else if (e.code >= 4e3) {
         ctx.log.warn(`Discord rejected the connection: ${e.code} ${e.message}`);
-        set({ status: "error", message: (0, import_i18n3.tr)(`Discord refuses the application: ${e.message}`, `Discord refuse l'application : ${e.message}`) });
+        set({ status: "error", message: configProblem("", e.message) ?? (0, import_i18n3.tr)(`Discord refuses the application: ${e.message}`, `Discord refuse l'application : ${e.message}`) });
         scheduleRetry(REJECTED_RETRY_MS);
       } else {
         if (state.status !== "offline") ctx.log.info("Discord not running, waiting for it\u2026");
@@ -1171,7 +1223,8 @@ function createDiscordModule() {
           t = void 0;
           await saveTokens(void 0);
         } else if (t.expiresAt <= Date.now()) {
-          throw new Error((0, import_i18n3.tr)("Cannot renew the authorization, trying again: ", "Impossible de renouveler l'autorisation, nouvel essai : ") + err.message);
+          const wrong = err instanceof OAuthError ? configProblem(err.error, err.message) : void 0;
+          throw new Error(wrong ?? (0, import_i18n3.tr)("Cannot renew the authorization, trying again: ", "Impossible de renouveler l'autorisation, nouvel essai : ") + err.message);
         }
       }
     }
@@ -1234,7 +1287,20 @@ function createDiscordModule() {
     if (seq === channelSeq) await showChannel(conn, selected);
     setupFailures = 0;
   }
+  function watchRinging(n, seen = false) {
+    clearTimeout(ringCheck);
+    ringCheck = setTimeout(async () => {
+      const conn = ipc;
+      if (!conn || state.ringing?.id !== n.id) return;
+      const ch = await conn.request("GET_CHANNEL", { channel_id: n.channelId }, { timeoutMs: 5e3 }).catch(() => void 0);
+      if (ipc !== conn || state.ringing?.id !== n.id) return;
+      const there = !!ch?.voice_states?.length;
+      if (ch && seen && !there) return stopRinging();
+      watchRinging(n, seen || there);
+    }, RING_CHECK_MS);
+  }
   function stopRinging() {
+    clearTimeout(ringCheck);
     clearTimeout(ringTimer);
     if (state.ringing) set({ ringing: null });
   }
@@ -1261,6 +1327,7 @@ function createDiscordModule() {
       clearTimeout(ringTimer);
       set({ ringing: n });
       ringTimer = setTimeout(stopRinging, RING_MS);
+      watchRinging(n);
     }
     ctx.broadcast("notification", n);
   }
@@ -1318,6 +1385,10 @@ function createDiscordModule() {
     leaveVoiceEvents(conn, ch?.id);
     voiceStates.clear();
     speaking.clear();
+    if (channel?.id !== ch?.id) {
+      volumeDone.clear();
+      state = { ...state, volumeProfile: void 0 };
+    }
     const since = channel && ch && channel.id === ch.id ? channel.since : Date.now();
     for (const vs of ch?.voice_states ?? []) if (vs.user?.id) voiceStates.set(vs.user.id, vs);
     const direct = !!ch && (ch.type === DM || ch.type === GROUP_DM);
@@ -1369,8 +1440,15 @@ function createDiscordModule() {
     return messages.find((m) => m.id === id);
   }
   function addMessage(raw) {
-    const parsed = toMessage(raw, media, findMessage, state.user?.id);
+    let missing = false;
+    const parsed = toMessage(raw, media, findMessage, state.user?.id, (id) => {
+      const name = channelNames.get(id);
+      missing ||= !name;
+      return name;
+    });
     if (!parsed) return void 0;
+    if (missing) unnamed.set(parsed.message.id, raw);
+    else unnamed.delete(parsed.message.id);
     const { message, links } = parsed;
     messageLinks.set(message.id, links);
     const i = messages.findIndex((m) => m.id === message.id);
@@ -1380,6 +1458,23 @@ function createDiscordModule() {
       while (messages.length > MAX_MESSAGES) messageLinks.delete(messages.shift().id);
     }
     return message;
+  }
+  async function nameChannels(conn, guildId) {
+    if (!guildId || namedGuilds.has(guildId)) return;
+    namedGuilds.add(guildId);
+    try {
+      const res = await conn.request("GET_CHANNELS", { guild_id: guildId });
+      for (const c of res?.channels ?? []) if (c.id && c.name) channelNames.set(c.id, c.name);
+    } catch {
+      namedGuilds.delete(guildId);
+      return;
+    }
+    if (ipc !== conn) return;
+    for (const raw of [...unnamed.values()]) {
+      if (!raw.id || !findMessage(raw.id)) continue;
+      const msg = addMessage(raw);
+      if (msg && !unnamed.has(msg.id)) ctx.broadcast("message", msg);
+    }
   }
   async function updateChat(conn, voiceCh) {
     const pinned = places.chat;
@@ -1399,9 +1494,11 @@ function createDiscordModule() {
     chat = target && { ...target, loading: true };
     messages = [];
     messageLinks.clear();
+    unnamed.clear();
     scheduleBroadcast();
     ctx.broadcast("messages", messages);
     if (!target) return;
+    void nameChannels(conn, pinned ? pinned.guildId : channel?.guildId);
     try {
       const raw = voiceCh?.id === target.id ? voiceCh.messages : (await conn.request("GET_CHANNEL", { channel_id: target.id })).messages;
       if (seq !== chatSeq) return;
@@ -1463,7 +1560,11 @@ function createDiscordModule() {
       case "VOICE_STATE_CREATE":
       case "VOICE_STATE_UPDATE": {
         const vs = data;
-        if (channel && vs.user?.id) voiceStates.set(vs.user.id, vs);
+        if (channel && vs.user?.id) {
+          voiceStates.set(vs.user.id, vs);
+          applyProfileTo(conn, vs.user.id).catch(() => {
+          });
+        }
         break;
       }
       case "VOICE_STATE_DELETE": {
@@ -1526,6 +1627,11 @@ function createDiscordModule() {
     const conn = readyConnection();
     const p = payload ?? {};
     if (!isSnowflake(p.userId)) throw new import_module.ModuleError((0, import_i18n3.tr)("invalid user", "utilisateur invalide"));
+    volumeDone.add(p.userId);
+    await setUserVoice(conn, p);
+    return null;
+  }
+  async function setUserVoice(conn, p) {
     const args = { user_id: p.userId };
     const perceptual = clamp(p.volume, 0, 200);
     const amplitude = perceptual === void 0 ? void 0 : perceptualToAmplitude(perceptual);
@@ -1537,6 +1643,65 @@ function createDiscordModule() {
       voiceStates.set(p.userId, { ...vs, volume: res?.volume ?? amplitude ?? vs.volume, mute: res?.mute ?? p.localMute ?? vs.mute });
       scheduleBroadcast();
     }
+  }
+  function profile(payload) {
+    const p = profiles.find((x) => x.id === payload?.id);
+    if (!p) throw new import_module.ModuleError((0, import_i18n3.tr)("This profile no longer exists", "Ce profil n'existe plus"));
+    return p;
+  }
+  async function saveProfiles(next) {
+    profiles = next;
+    await writeProfiles();
+    ctx.broadcast("volume-profiles-changed", null);
+  }
+  async function saveProfile(payload) {
+    const p = payload ?? {};
+    const old = p.id === void 0 ? void 0 : profile(p);
+    const name = cleanProfileName(p.name) ?? old?.name;
+    if (!name) throw new import_module.ModuleError((0, import_i18n3.tr)("Give the profile a name", "Donne un nom au profil"));
+    let people = old?.people ?? [];
+    if (!old || p.capture) {
+      readyConnection();
+      const now = peopleOf(snapshot().channel?.users ?? []);
+      if (!now.length) throw new import_module.ModuleError((0, import_i18n3.tr)("Nobody else in the call: join one with the people to save", "Personne d'autre dans l'appel : rejoins-en un avec les personnes \xE0 enregistrer"));
+      people = mergePeople(people, now);
+    }
+    if (!old && profiles.length >= MAX_PROFILES) throw new import_module.ModuleError((0, import_i18n3.tr)(`${MAX_PROFILES} profiles at most`, `${MAX_PROFILES} profils au maximum`));
+    const next = { id: old?.id ?? (0, import_node_crypto4.randomUUID)(), name, people };
+    await saveProfiles(old ? profiles.map((x) => x.id === next.id ? next : x) : [...profiles, next]);
+    if (!old || p.capture) {
+      for (const x of people) if (voiceStates.has(x.id)) volumeDone.add(x.id);
+      set({ volumeProfile: next.id });
+    }
+    return next;
+  }
+  async function applyProfileTo(conn, userId) {
+    const p = state.volumeProfile && !volumeDone.has(userId) ? profiles.find((x) => x.id === state.volumeProfile)?.people.find((x) => x.id === userId) : void 0;
+    if (!p) return;
+    volumeDone.add(userId);
+    try {
+      await setUserVoice(conn, { userId, volume: p.volume, localMute: p.localMute });
+    } catch (err) {
+      ctx.log.warn(`cannot set a profile's volume: ${err.message}`);
+      throw err;
+    }
+  }
+  async function applyProfile(payload) {
+    const conn = readyConnection();
+    const p = profile(payload);
+    if (!channel) throw new import_module.ModuleError((0, import_i18n3.tr)("Join a voice channel first", "Rejoins d'abord un salon vocal"));
+    volumeDone.clear();
+    set({ volumeProfile: p.id });
+    const here = p.people.filter((x) => voiceStates.has(x.id));
+    const done = await Promise.allSettled(here.map((x) => applyProfileTo(conn, x.id)));
+    const failed = done.filter((r) => r.status === "rejected").length;
+    if (failed) throw new import_module.ModuleError((0, import_i18n3.tr)(`Discord refused the volume of ${failed} of ${here.length} people`, `Discord a refus\xE9 le volume de ${failed} personne(s) sur ${here.length}`));
+    return null;
+  }
+  async function deleteProfile(payload) {
+    const p = profile(payload);
+    if (state.volumeProfile === p.id) set({ volumeProfile: void 0 });
+    await saveProfiles(profiles.filter((x) => x !== p));
     return null;
   }
   async function listGuilds() {
@@ -1583,6 +1748,7 @@ function createDiscordModule() {
       getGuild(conn, guildId)
     ]);
     const all = res?.channels ?? [];
+    for (const c of all) channelNames.set(c.id, c.name);
     const voice = await Promise.all(
       all.filter((c) => c.type === GUILD_VOICE).map((c) => voiceInfo(conn, { id: c.id, name: c.name, guildId, guild: g.name, guildIcon: g.icon }))
     );
@@ -1877,6 +2043,22 @@ function createDiscordModule() {
         (err) => ctx.log.warn(`cannot write ${placesPath}: ${err.message}`)
       );
       await loadPlaces();
+      const profilesPath = import_node_path2.default.join(ctx.dir, "volume-profiles.json");
+      writeProfiles = createSaver(
+        profilesPath,
+        () => JSON.stringify(profiles, null, 2),
+        (err) => ctx.log.warn(`cannot write ${profilesPath}: ${err.message}`)
+      );
+      const saved = await import_promises2.default.readFile(profilesPath, "utf8").catch(() => void 0);
+      if (saved !== void 0) {
+        try {
+          profiles = parseProfiles(JSON.parse(saved));
+        } catch (err) {
+          ctx.log.warn(`volume-profiles.json: ${err.message}; kept as ${profilesPath}.broken`);
+          await import_promises2.default.rename(profilesPath, `${profilesPath}.broken`).catch(() => {
+          });
+        }
+      }
       await loadConfig();
       void connect();
       watcher = import_node_fs.default.watch(import_node_path2.default.dirname(configPath), (_event, file) => {
@@ -1896,6 +2078,7 @@ function createDiscordModule() {
       clearTimeout(reloadTimer);
       clearTimeout(broadcastTimer);
       clearTimeout(ringTimer);
+      clearTimeout(ringCheck);
       keyboard.close();
       disconnect();
     },
@@ -1916,7 +2099,8 @@ function createDiscordModule() {
             ctx.log.warn(`authorization failed: ${err.message}`);
             if (again) return set({ status: "ready", message: void 0 });
             const denied = err instanceof RpcError && err.code > 0;
-            set({ status: "unauthorized", message: denied ? (0, import_i18n3.tr)("Authorization denied in Discord.", "Autorisation refus\xE9e dans Discord.") : err.message });
+            const wrong = configProblem(err instanceof OAuthError ? err.error : "", err.message);
+            set({ status: "unauthorized", message: wrong ? wrong : denied ? (0, import_i18n3.tr)("Authorization denied in Discord.", "Autorisation refus\xE9e dans Discord.") : err.message });
           });
           return null;
         }
@@ -1928,6 +2112,14 @@ function createDiscordModule() {
           return setAudio(payload);
         case "user":
           return setUser(payload);
+        case "volume-profiles":
+          return profiles;
+        case "save-volume-profile":
+          return saveProfile(payload);
+        case "apply-volume-profile":
+          return applyProfile(payload);
+        case "delete-volume-profile":
+          return deleteProfile(payload);
         case "leave":
           return selectVoice(null);
         case "join": {
